@@ -15,7 +15,7 @@
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:#070c16;color:var(--ink);font-family:var(--sans);overflow:hidden}
   #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-  #stage{width:1600px;height:900px;position:relative;background:var(--bg);transform-origin:center center;
+  #stage{width:1600px;height:900px;flex:none;position:relative;background:var(--bg);transform-origin:center center;
     background-image:radial-gradient(circle at 85% 10%, rgba(62,224,176,.08), transparent 40%),
     linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
     background-size:auto,40px 40px,40px 40px;overflow:hidden}
@@ -571,5 +571,6 @@ addEventListener("hashchange", fromHash);
 fromHash();
 </script>
 <script src="../mobiel.js"></script>
+<script src="../colofon.js" data-doel="#start"></script>
 </body>
 </html>
