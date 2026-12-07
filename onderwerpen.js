@@ -110,5 +110,16 @@ const ONDERWERPEN = [
     lessen: {
       sd: [ { hash: "sd-en", titel: "Verhoudingen 1", sub: "per · beeldverhouding · 1 : 23 = 1 op de 24", en: "ratio · aspect ratio · conversion rate" } ]
     }
+  },
+  {
+    periode: "Periode 2 · Verhoudingen herkennen en gebruiken",
+    week: 5,
+    map: "verhoudingen-2-niveau-2",
+    lessen: {
+      mi: [
+        { hash: "mi-1", titel: "Les 1 · Prijs per eenheid",          sub: "kiloprijs · per stuk · eenheid gelijk maken" },
+        { hash: "mi-2", titel: "Les 2 · Brandstofverbruik en snelheid", sub: "1 op 15 · km/u · ½ uur = 30 min" }
+      ]
+    }
   }
 ];

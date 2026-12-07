@@ -29,5 +29,6 @@ De opleidingspagina's en de startpagina lezen hun inhoud uit `onderwerpen.js`. N
 | Week 4 · Verhoudingen 1 (niveau 3) | [verhoudingen-niveau-3/](https://marcelteraa.github.io/rekenen/verhoudingen-niveau-3/) |
 | Week 4 · Verhoudingen 1 (niveau 4, SE) | [verhoudingen-niveau-4-se/](https://marcelteraa.github.io/rekenen/verhoudingen-niveau-4-se/) |
 | Week 4 · Verhoudingen 1 (niveau 4, SD + TTO) | [verhoudingen-niveau-4-sd/](https://marcelteraa.github.io/rekenen/verhoudingen-niveau-4-sd/) |
+| Week 5 · Verhoudingen 2 (niveau 2) | [verhoudingen-2-niveau-2/](https://marcelteraa.github.io/rekenen/verhoudingen-2-niveau-2/) |
 
 Elke lesintro is één zelfstandig HTML-bestand. Geopend vanaf een opleidingspagina (`?o=mi` enz.) gaan `Home`, "⌂ overzicht" en "klaar ✓" terug naar die opleidingspagina. Bediening: pijltjestoetsen / spatie / klikken, `F` volledig scherm, `T` timer, `Home` klas kiezen / overzicht, `N` docentnotities (alleen in de nieuwere intro's).
