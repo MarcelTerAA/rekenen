@@ -448,121 +448,6 @@ const LESSONS = {
   ]
 },
 
-/* ---------------- NIVEAU 4 – SE ---------------- */
-"se": {
-  code:"ID.26SE.A · 27016 ICT system engineer",
-  words:["omtrek <i>m</i>","oppervlakte <i>m²</i>","straal <i>r</i>","π ≈ 3,14"],
-  slides:[
-    {step:0, html:`${BG("monitors")}<div class="kicker">Klopt dit?</div><h1>27 inch is 3 inch meer dan 24 inch…</h1>${SVG_MONITORS}
-      <p class="big">…dus het scherm is ongeveer <span class="hl">12% groter</span>.</p>
-      <p class="muted">Klopt dit? Ja of nee?</p>${CREDIT("monitors")}`},
-    {step:1, html:`<div class="kicker">Hersenen aan · eerst stil opschrijven</div><h1>Opwarmen ${TIMER}</h1>
-      <div class="qa">
-        ${Q("1","Straal 5 cm. Diameter?","10 cm")}
-        ${Q("2","7² &nbsp;en&nbsp; 12²","49 · 144")}
-        ${Q("3","Driehoek: basis 6, hoogte 4. Oppervlakte?","12")}
-        ${Q("4","Hoeveel m² is 1 ha?","10.000")}
-        ${Q("5","3,14 × 100","314")}
-      </div>`},
-    {step:2, html:`<div class="kicker">Uitleg</div><h1>Oppervlakte groeit met het kwadraat</h1>
-      <div class="row"><div class="col">
-        ${R(`<p>Omtrek = rand (<b>m</b>) · oppervlakte = vlak (<b>m²</b>)</p>`)}
-        ${R(`<p><span class="hl">Driehoek</span> ${C("(b × h) : 2")}</p>`)}
-        ${R(`<p><span class="hl">Cirkel</span> ${C("omtrek = π × d")} &nbsp; ${C("opp. = π × r × r")}</p>`)}
-      </div><div class="col">
-        ${R(`<div class="card"><p style="margin:0" class="hl">En de monitor?</p>
-        <p>${C("(27 : 24)² = 1,125² ≈ 1,27")}</p>
-        <p class="ok">≈ 27% meer scherm, geen 12%!</p>
-        <p class="muted" style="font-size:24px">2× zo breed én 2× zo hoog = 4× zoveel oppervlakte.</p>
-        <p class="muted" style="font-size:24px">Daarom zegt het kopieerapparaat bij A4 → A3: <b>141%</b>. ${C("1,41 × 1,41 ≈ 2")}</p></div>`)}
-      </div></div>`},
-    {step:3, html:`<div class="kicker">Netwerkontwerp</div><h1>Vraag van de klant</h1>
-      <div class="ticket" style="max-width:930px"><div class="hd"><span>DESIGN-REQUEST #0815</span><span>Wifi kantine</span><span class="st">ANALYSE</span></div>
-      <h3>Is één access point genoeg?</h3>
-      <p>Kantine: <b>20 m × 15 m</b>.</p>
-      <p>Eén access point <b>midden in de ruimte</b>.</p>
-      <p>Bereik volgens leverancier: <b>10 m</b>.</p>
-      <p class="muted" style="font-size:24px">Vereenvoudigd: in het echt hangt bereik af van muren,<br>materialen en storing.</p></div>
-      ${PH_IMG("cafe",480,320,"position:absolute;right:60px;top:20px;transform:rotate(2deg)")}
-      ${R(PH_IMG("ap",250,250,"transform:rotate(-3deg)"),"","position:absolute;right:300px;top:370px")}
-      ${CREDIT("cafe","ap")}`},
-    {step:4, phased:true, html:`<div class="kicker">Samen oplossen · design-request #0815</div>${phases()}
-      <div class="row" style="gap:30px"><div class="col"><div class="think">
-        ${PH(1)}${L("q","Welke berekeningen passen hierbij?")}
-        ${L("d","Rechthoek (kantine) vergelijken met cirkel (bereik).")}
-        ${estimateBox()}
-        ${PH(2)}${L("d",`Kantine: ${C("20 × 15 = 300 m²")}`)}
-        ${L("d",`Bereik: ${C("3,14 × 10 × 10 = 314 m²")}`)}
-        ${L("d","314 > 300 … dus het past?")}
-        ${PH(3)}${L("q","<b>Is mijn antwoord juist?</b> Teken het!")}
-        ${R(apSvg(false),"","position:absolute;right:50px;top:150px;background:var(--bg)")}
-        ${L("d",`<span class="bad">Nee!</span> De cirkel raakt precies de korte muren → <b>de hoeken vallen erbuiten</b>.`)}
-        ${R(apSvg(true),"","position:absolute;right:50px;top:150px;background:var(--bg)")}
-        ${R(`<div class="answer">✔ Advies: <b>2 access points</b>, elk midden in een helft van 10 × 15 m<br><span class="muted" style="font-size:24px">Maar in de pauze: 200 studenten, ± 30 apparaten per AP → ${C("200 : 30 ≈ 7")} AP's. Capaciteit telt ook!</span></div>`)}
-      </div></div>
-      <div style="width:520px"></div></div>`},
-    {step:5, html: COMMON_FF(4,"Oppervlakte",["Omtrek en oppervlakte","Oppervlakte driehoeken","Oppervlakte cirkel"],
-      "<b>Straal of diameter?</b><br>En test je antwoord: kán het eigenlijk wel?")}
-  ]
-},
-
-/* ---------------- NIVEAU 4 – SD ---------------- */
-"sd": {
-  code:"ID.26SD · 25998 Software developer",
-  words:["omtrek <i>m</i>","oppervlakte <i>m²</i>","straal <i>r</i>","π ≈ 3,14"],
-  wordsEN:["perimeter","area","radius","diameter","circumference"],
-  slides:[
-    {step:0, html:`${BG("monitors")}<div class="kicker">Klopt dit?</div><h1>27 inch is 3 inch meer dan 24 inch…</h1>${SVG_MONITORS}
-      <p class="big">…dus het scherm is ongeveer <span class="hl">12% groter</span>.</p>
-      <p class="muted">Klopt dit? Ja of nee? Het antwoord komt bij de uitleg.</p>${CREDIT("monitors")}`},
-    {step:1, html:`<div class="kicker">Hersenen aan</div><h1>Opwarmen ${TIMER}</h1>
-      <div class="qa">
-        ${Q("1","Straal 5 cm. Diameter?","10 cm")}
-        ${Q("2","7² &nbsp;en&nbsp; 12²","49 · 144")}
-        ${Q("3","Driehoek: basis 6, hoogte 4. Oppervlakte?","12")}
-        ${Q("4","Hoeveel m² is 1 ha?","10.000")}
-        ${Q("5","3,14 × 100","314")}
-      </div>`},
-    {step:2, html:`<div class="kicker">Uitleg</div><h1>Oppervlakte groeit met het kwadraat</h1>
-      <div class="row"><div class="col">
-        ${R(`<p>Omtrek = rand (<b>m</b>) · oppervlakte = vlak (<b>m²</b>)</p>`)}
-        ${R(`<p><span class="hl">Driehoek</span> ${C("(b × h) : 2")}</p>`)}
-        ${R(`<p><span class="hl">Cirkel</span> ${C("omtrek = π × d")} &nbsp; ${C("opp. = π × r × r")}</p>`)}
-      </div><div class="col">
-        ${R(`<div class="card"><p style="margin:0" class="hl">Antwoord monitor-vraag</p>
-        <p>${C("(27 : 24)² = 1,125² ≈ 1,27")}</p>
-        <p class="ok">Nee, het klopt niet: ≈ 27% meer scherm, geen 12%.</p>
-        <p class="muted" style="font-size:24px">Breedte én hoogte worden groter. Dus de oppervlakte groeit dubbel mee.</p>
-        <p class="muted" style="font-size:24px">Zelfde bij foto's: 4000 × 3000 → thumbnail 400 × 300 is 10× kleiner, maar <b>100× minder pixels</b>.</p></div>`)}
-      </div></div>`},
-    {step:3, html:`${BG("code")}<div class="kicker">Backlog</div><h1>Nieuwe user story</h1>
-      <div class="row"><div class="col"><div class="ticket"><div class="hd"><span>STORY #142</span><span>Upload</span><span class="st">TO DO</span></div>
-      <h3>Als gebruiker wil ik zien hoe ver mijn upload is</h3>
-      <p>Ontwerp: een <b>ronde voortgangsbalk</b> met straal <b>54 px</b>.</p>
-      <p>In SVG teken je de rand als één lange streep:</p>
-      <div class="code" style="font-size:22px">&lt;circle r="54" stroke-dasharray="<span class="f">???</span>"
-        stroke-dashoffset="<span class="f">???</span>"/&gt;</div>
-      <p class="hl">Welke getallen horen erbij als de upload op 75% staat?</p>
-      <p class="muted" style="font-size:24px">dasharray = lengte van de hele rand · dashoffset = het stuk dat je (nog) niet tekent</p></div></div>
-      <div>${SVG_RING(false)}</div></div>${CREDIT("code")}`},
-    {step:4, phased:true, html:`<div class="kicker">Samen oplossen · story #142</div>${phases()}
-      <div class="row" style="gap:30px"><div class="col"><div class="think">
-        ${PH(1)}${L("q","Omtrek of oppervlakte?")}
-        ${L("d","Ik teken alleen de <b>rand</b> → omtrek. Straal 54, dus diameter 108.")}
-        ${L("q","Wat schatten jullie: hoe lang is die rand?")}
-        ${estimateBox()}
-        ${PH(2)}${L("d",`Omtrek: ${C("3,14 × 108 ≈ 339")} → ${C('dasharray="339"')}`)}
-        ${L("d",`75% tekenen: ${C("0,75 × 339 ≈ 254")}`)}
-        ${L("d",`Niet tekenen: ${C("339 − 254 = 85")} → ${C('dashoffset="85"')}`)}
-        ${PH(3)}${L("q","Hoe test je dit? Welke waarden horen bij 0% en 100%?")}
-        ${L("d","0% → offset 339 (niks te zien) · 100% → offset 0 (hele cirkel) ✔")}
-        ${L("d",`Met ${C("3,14 × 54 ≈ 170")} krijg je maar een <span class="bad">halve cirkel</span>. Straal of diameter!`)}
-        ${R(`<div class="answer">✔ <b>dasharray = 339</b> · bij 75%: <b>dashoffset = 85</b></div>`)}
-      </div></div><div>${SVG_RING(true)}</div></div>`},
-    {step:5, html: COMMON_FF(4,"Oppervlakte",["Omtrek en oppervlakte","Oppervlakte driehoeken","Oppervlakte cirkel"],
-      "<b>Straal of diameter?</b><br>En test je antwoord: kán het eigenlijk wel?")}
-  ]
-}
 };
 
 /* ============ start screen ============ */
@@ -574,9 +459,6 @@ const START_HTML = `<div id="start">
     <div class="cls" style="cursor:default"><div class="c">25999 · niveau 2 · 2F</div><div class="t">Medewerker ICT</div><div class="s">ID.26MI.A · Oppervlakte 1</div>
       <div class="lesbtns"><button class="btn primary" data-go="mi-1">Les 1 · m²</button><button class="btn" data-go="mi-2">Les 2 · ha en km²</button></div></div>
     <button class="cls" data-go="st"><div class="c">27015 · niveau 3 · 2F</div><div class="t">ICT support technician</div><div class="s">ID.26ST.A · Oppervlakte 2</div></button>
-    <button class="cls" data-go="se"><div class="c">27016 · niveau 4 · 3F</div><div class="t">ICT system engineer</div><div class="s">ID.26SE.A · cloud · cyber · network</div></button>
-    <button class="cls" data-go="sd"><div class="c">25998 · niveau 4 · 3F</div><div class="t">Software developer</div><div class="s">ID.26SD.A · software · full stack · game</div></button>
-    <button class="cls" data-go="sd" data-en="1"><div class="c">25998 · niveau 4 · 3F · TTO</div><div class="t">Software developer (EN)</div><div class="s">ID.26SD.E · met Engelse vaktermen</div></button>
   </div>
   <button class="btn" id="resetAll" style="position:absolute;left:60px;bottom:90px">↺ alles resetten</button>
   <div class="help">

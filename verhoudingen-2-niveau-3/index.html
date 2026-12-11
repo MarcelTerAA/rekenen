@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rekenen – Verhoudingen 1 niveau 4 SE | Lesintro digibord</title>
+<title>Rekenen – Verhoudingen 2 niveau 3 | Lesintro digibord</title>
 <style>
   :root{
     --bg:#0e1626; --panel:#16223a; --panel2:#1d2c4a; --line:#2c3f63;
@@ -194,7 +194,9 @@ const NL = (...li) => `<ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 /* ============ foto's (Wikimedia Commons) ============ */
 const WM = "https://upload.wikimedia.org/wikipedia/commons/thumb/";
 const PHOTOS = {
-  dc:   {src:WM+"0/0c/Google_Data_Center%2C_Council_Bluffs_Iowa_%2849062863796%29.jpg/1280px-Google_Data_Center%2C_Council_Bluffs_Iowa_%2849062863796%29.jpg", by:"Chad Davis", lic:"CC BY 2.0", page:"https://commons.wikimedia.org/wiki/File:Google_Data_Center,_Council_Bluffs_Iowa_(49062863796).jpg"}
+  dc:   {src:WM+"0/0c/Google_Data_Center%2C_Council_Bluffs_Iowa_%2849062863796%29.jpg/1280px-Google_Data_Center%2C_Council_Bluffs_Iowa_%2849062863796%29.jpg", by:"Chad Davis", lic:"CC BY 2.0", page:"https://commons.wikimedia.org/wiki/File:Google_Data_Center,_Council_Bluffs_Iowa_(49062863796).jpg"},
+  code: {src:WM+"7/7f/Code_on_computer_monitor_%28Unsplash%29.jpg/1280px-Code_on_computer_monitor_%28Unsplash%29.jpg", by:"Markus Spiske", lic:"CC0", page:"https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg"},
+  lab:  {src:WM+"4/40/Computer_lab_showing_desktop_PCs_warwick.jpg/1280px-Computer_lab_showing_desktop_PCs_warwick.jpg", by:"Mike1024", lic:"publiek domein", page:"https://commons.wikimedia.org/wiki/File:Computer_lab_showing_desktop_PCs_warwick.jpg"}
 };
 const BG = k => `<div class="bgphoto" style="background-image:url('${PHOTOS[k].src}')"></div>`;
 const PH_IMG = (k, w, h, extra="") => `<img class="photo" src="${PHOTOS[k].src}" alt="" style="width:${w}px;height:${h}px;${extra}" onerror="this.style.display='none'">`;
@@ -222,31 +224,20 @@ const VT = (labels, first, steps=[], o={}) => {
 };
 
 /* ============ SVG's ============ */
-/* twee back-ups als balken (schaal: 300 GB = 560 px) */
-const SVG_BACKUP = (ans="? min") => `<svg viewBox="0 0 600 300" width="600" height="300">
-  <text x="0" y="36" fill="#9fb0cc" font-size="26">back-up gisteren</text>
-  <rect x="0" y="50" width="224" height="54" rx="8" fill="#3ee0b0"/>
-  <text x="112" y="87" fill="#06121f" font-size="28" font-weight="700" text-anchor="middle">120 GB</text>
-  <text x="244" y="88" fill="#eef3fb" font-size="30" font-weight="700">40 min</text>
-  <text x="0" y="166" fill="#9fb0cc" font-size="26">back-up vannacht</text>
-  <rect x="0" y="180" width="560" height="54" rx="8" fill="#5aa9ff"/>
-  <text x="280" y="217" fill="#06121f" font-size="28" font-weight="700" text-anchor="middle">300 GB</text>
-  <text x="560" y="286" fill="#ffcf4a" font-size="32" font-weight="700" text-anchor="end">tijd: ${ans}</text>
+/* glasvezel-router */
+const SVG_ROUTER = `<svg viewBox="0 0 420 250" width="420" height="250">
+  <g stroke="#9fb0cc" stroke-width="6" stroke-linecap="round"><line x1="100" y1="120" x2="80" y2="40"/><line x1="320" y1="120" x2="340" y2="40"/></g>
+  <rect x="40" y="120" width="340" height="80" rx="14" fill="#2c3f63" stroke="#eef3fb" stroke-width="3"/>
+  ${[0,1,2,3].map(i=>`<circle cx="${80+i*30}" cy="160" r="7" fill="#3ee0b0"/>`).join("")}
+  <text x="290" y="170" fill="#ffcf4a" font-size="28" font-weight="700" text-anchor="middle" font-family="monospace">1 Gbit/s</text>
+  <text x="210" y="238" fill="#9fb0cc" font-size="24" text-anchor="middle">glasvezel</text>
 </svg>`;
 
-/* host met 2 CPU's van 16 cores */
-const SVG_HOST = (w=440) => {
-  const cores = [0,1].map(s=>Array.from({length:16},(_,i)=>
-    `<rect x="${34+s*206+(i%4)*44}" y="${66+Math.floor(i/4)*44}" width="36" height="36" rx="5" fill="#1d2c4a" stroke="#5aa9ff" stroke-width="2"/>`).join("")).join("");
-  return `<svg viewBox="0 0 450 340" width="${w}" height="${Math.round(w*340/450)}">
-  <rect x="8" y="8" width="434" height="270" rx="14" fill="#16223a" stroke="#eef3fb" stroke-width="3"/>
-  <text x="225" y="46" fill="#eef3fb" font-size="24" font-weight="700" text-anchor="middle">host · 2 CPU's × 16 cores</text>
-  ${cores}
-  <text x="118" y="262" fill="#9fb0cc" font-size="20" text-anchor="middle">CPU 1</text>
-  <text x="324" y="262" fill="#9fb0cc" font-size="20" text-anchor="middle">CPU 2</text>
-  <text x="225" y="320" fill="#ffcf4a" font-size="28" font-weight="700" text-anchor="middle">32 cores · 384 GB RAM</text>
-</svg>`;
-};
+/* downloadbalk */
+const DOWNLOAD = (naam, pct=8) => `<div class="card" style="padding:18px 24px">
+  <p style="margin:0 0 10px;font-size:28px">⬇ <b>${naam}</b></p>
+  <div style="height:26px;border:2px solid var(--line);border-radius:8px;background:#0b1220;overflow:hidden"><div style="width:${pct}%;height:100%;background:var(--blue)"></div></div>
+</div>`;
 
 /* ============ Aan de slag ============ */
 const COMMON_FF = (niv, onderdeel, items, letop, extra="") => `
@@ -275,111 +266,120 @@ const COMMON_FF = (niv, onderdeel, items, letop, extra="") => `
   </div>`;
 
 const NOTE_FF = (...extra) => N(NH("Aan de slag · ± 1 min"),
-  NL("Wijs de onderdelen aan in ffRekenen (hoofdstuk <b>Verhoudingen herkennen en gebruiken › Verhoudingen 1</b>). Herhaal: video kijken, dan zelf kiezen tussen toets of lesopgaves.",
+  NL("Wijs de onderdelen aan in ffRekenen (hoofdstuk <b>Verhoudingen herkennen en gebruiken › Verhoudingen 2</b>: Prijsinformatie/eenheid, Brandstofverbruik, Snelheid, Wat je ook ziet). Herhaal: video kijken, dan zelf kiezen tussen toets of lesopgaves.",
+     "Rechts in ffRekenen staat de video <b>Verhoudingen in de praktijk</b> (In het echt). Leuk als afsluiter of voor wie klaar is.",
      "Daarna rondlopen en het werk van vorige week bespreken.",
      ...extra));
 
 /* ============ lessen per klas ============ */
 const LESSONS = {
 
-/* ---------------- NIVEAU 4 – SE ---------------- */
-"se": {
-  code:"ID.26SE.A · 27016 ICT system engineer",
-  words:["per <i>= voor elke 1</i>","verhoudingstabel","3 : 1 <i>= 3 per core</i>","1 op de 8 <i>= 12,5%</i>"],
+/* ---------------- NIVEAU 3 – ST ---------------- */
+"st": {
+  code:"ID.26ST.A · 27015 ICT support technician",
+  words:["prijs per eenheid","1 op 15 <i>= 15 km per liter</i>","l/100 km","km/u","Mbit/s <i>≠</i> MB/s","8 bit = 1 byte"],
   slides:[
-    {step:0, html:`<div class="kicker">Klopt dit?</div><h1>De back-up van 120 GB duurde 40 minuten.</h1>
-      <div class="row"><div style="padding-top:20px">${SVG_BACKUP()}</div>
-      <div class="col" style="padding-top:10px"><div class="bubble">Vannacht is het 300 GB. Dat is 180 GB meer, dus 40 + 180 = 220 minuten.</div>
-      <p class="big" style="margin-top:50px">Klopt dit?</p><p class="muted">Hoe lang duurt de back-up van 300 GB echt?</p></div></div>`,
+    {step:0, html:`<div class="kicker">Klopt dit?</div><h1>Thuis heb je glasvezel van <span class="hl">1 Gbit/s</span>.</h1>
+      <div class="row" style="gap:40px;align-items:center"><div>${SVG_ROUTER}</div>
+      <div class="col">${DOWNLOAD("Nieuwe game · 50 GB")}</div></div>
+      <div class="row" style="gap:40px;margin-top:30px;align-items:center"><div class="bubble">1 Gbit per seconde? Dan heb ik 50 GB binnen in 50 seconden!</div>
+      <p class="big" style="margin:0">Klopt dit?</p></div>`,
      notes:N(NH("Deur · bij binnenkomst · ± 2 min"),
-      NL("Antwoord: <b>nee</b>. 120 GB in 40 minuten is <b>3 GB per minuut</b>. 300 : 3 = <b>100 minuten</b>. Nog niet verklappen, komt terug bij de uitleg.",
-         "<b>Valkuil 1:</b> optellen, zoals de collega: 180 GB extra wordt 180 minuten extra. Dan reken je alsof er 1 GB per minuut gaat. Bij een verhouding doe je × of :, nooit + of −.",
-         "<b>Valkuil 2:</b> 300 : 120 = 2,5 en dan 40 : 2,5 = 16 minuten. Vraag: wordt het meer of minder data? Meer, dus het duurt langer. Goed is 40 × 2,5 = 100.",
-         "Klopt het in het echt? 3 GB per minuut is 50 MB per seconde. Dat is een normale snelheid voor een back-up over een 1 Gbit-netwerk (max. 125 MB/s) met wat overhead.",
-         "Extra vraag: hoe lang duurt een volledige back-up van 1,5 TB (1.500 GB) met dezelfde snelheid? (1.500 : 3 = 500 min = <b>8 uur en 20 minuten</b>. Past dat nog in de nacht?)"))},
-    {step:1, html:`<div class="kicker">Hersenen aan · eerst stil opschrijven</div><h1>Opwarmen ${TIMER()}</h1>
+      NL("Antwoord: <b>nee</b>. Gbit is giga<b>bit</b>, GB is giga<b>byte</b>. 8 bit = 1 byte. 1 Gbit/s = 1.000 Mbit/s : 8 = <b>125 MB/s</b>. 50 GB = 50.000 MB : 125 = <b>400 seconden</b>, dus 6 minuten en 40 seconden. Nog niet verklappen, komt terug bij de uitleg.",
+         "<b>Valkuil 1:</b> bit en byte door elkaar. Kleine <b>b</b> = bit, grote <b>B</b> = byte. Providers adverteren in bits: dat klinkt 8 keer zo snel.",
+         "<b>Valkuil 2:</b> 400 seconden = 4 minuten. Een minuut is 60 seconden: 400 : 60 = 6 rest 40.",
+         "In het echt gaat het nog iets langzamer: wifi, de server van de game en overhead kosten snelheid.",
+         "Extra vraag: hoe lang duurt het met een abonnement van 200 Mbit/s? (25 MB/s, 50.000 : 25 = 2.000 s = <b>33 min en 20 s</b>)"))},
+    {step:1, html:`<div class="kicker">Hersenen aan</div><h1>Opwarmen ${TIMER()}</h1>
       <div class="row"><div class="col"><div class="qa">
-        ${Q("1","3 GB per minuut = … GB per uur","180")}
-        ${Q("2","96 : 4","24")}
-        ${Q("3","1 op de 8 = … %","12,5")}
+        ${Q("1","750 g kost €3,60. Kiloprijs?","€4,80")}
+        ${Q("2","Rijdt 1 op 16. Liters voor 400 km?","25 L")}
+        ${Q("3","90 km/u. Hoeveel km in 20 min?","30 km")}
       </div></div><div class="col"><div class="qa">
-        ${Q("4","Maak eenvoudiger: 48 : 32","3 : 2")}
-        ${Q("5","8 servers kosten €2.000 per maand. Wat kosten er 14?","€3.500")}
-        ${Q("6","vCPU : core = 3 : 1. 16 cores = … vCPU","48")}
+        ${Q("4","2 uur en 15 min = … min","135")}
+        ${Q("5","6 l/100 km. Liters voor 250 km?","15 L")}
+        ${Q("6","80 Mbit = … MB","10 MB")}
       </div></div></div>`,
      notes:N(NH("Opwarmen · 3 min"),
       NL("Iedereen schrijft het antwoord op. Pas daarna het antwoord laten zien.",
-         "Antwoorden: 180 · 24 · 12,5% · 3 : 2 · €3.500 · 48.",
-         "<b>Valkuil 1:</b> vraag 5: 8 → 14 is + 6, dus €2.000 + 6 = €2.006. Goed: via 1 server: 2.000 : 8 = €250, × 14 = €3.500. Of 8 → 2 (: 4) → 14 (× 7): 500 × 7 = 3.500.",
-         "<b>Valkuil 2:</b> vraag 3: 1 op de 8 = 8%. Dan lees je de 8 als percentage. 100 : 8 = 12,5.",
-         "Vraag 6 komt terug in het ticket: per core mag je 3 vCPU uitdelen. 16 × 3 = 48.",
-         "Extra vraag: 1 Gbit/s = 1.000 Mbit/s. Hoeveel MB per seconde is dat? (8 bit = 1 byte, dus 1.000 : 8 = <b>125 MB/s</b>)"))},
-    {step:3, html:`${BG("dc")}<div class="kicker">Virtualisatie</div><h1>Er komt een change binnen…</h1>
-      <div class="row" style="gap:30px"><div class="col"><div class="ticket"><div class="hd"><span>CHANGE #2291</span><span>Virtualisatie</span><span class="st">AANVRAAG</span></div>
-      <h3>Kunnen er 10 VM's bij op host HV-03?</h3>
-      <p>Host: <b>2 CPU's × 16 cores</b> en <b>384 GB</b> RAM.</p>
-      <p>Beleid: vCPU : core = maximaal <b>3 : 1</b>.</p>
-      <p>De hypervisor houdt <b>1 op de 8 GB</b> RAM voor zichzelf.</p>
-      <p>Elke VM krijgt <b>4 vCPU</b> en <b>16 GB</b> RAM. Er draaien nu <b>18 VM's</b>.</p>
-      <p class="hl">Hoeveel VM's kunnen er nog bij? Is 10 genoeg ruimte?</p></div></div>
-      <div style="padding-top:30px;flex:none">${SVG_HOST(400)}</div></div>${CREDIT("dc")}`,
-     notes:N(NH("ICT-koppeling · 1 min"),
-      NL("Een <b>vCPU</b> is een virtuele processor die een VM krijgt. Niet elke VM gebruikt de hele tijd al zijn CPU. Daarom mag je meer vCPU uitdelen dan er cores zijn: <b>overcommit</b>. 3 : 1 betekent: per fysieke core maximaal 3 vCPU.",
-         "Een verhouding van 3 : 1 tot 4 : 1 is een gangbare richtlijn voor gewone servers. Hyperthreading laten we hier weg.",
-         "RAM wordt meestal níet overcommit: geheugen dat een VM krijgt, moet er echt zijn.",
-         "Lees de change samen. Vraag: welke getallen heb je nodig voor de CPU? En voor het RAM?",
-         "<b>Valkuil 1:</b> 3 : 1 omdraaien: 32 : 3 ≈ 11 vCPU. Check: overcommit = méér vCPU dan cores.",
-         "<b>Valkuil 2:</b> alleen naar de CPU kijken. Komt terug bij het controleren.",
-         "Extra vraag: waarom houdt de hypervisor RAM voor zichzelf? (het besturingssysteem van de host, beheer, en tabellen om het geheugen van de VM's bij te houden)"))},
-    {step:2, html:`<div class="kicker">Uitleg</div><h1>Reken via 1: het woordje <span class="hl">per</span></h1>
+         "Antwoorden: €4,80 · 25 liter · 30 km · 135 min · 15 liter · 10 MB.",
+         "Vraag 1: 750 g : 3 = 250 g voor €1,20, × 4 = 1.000 g voor <b>€4,80</b>.",
+         "Vraag 3: 20 min is ⅓ uur, dus 90 : 3 = 30 km.",
+         "<b>Valkuil 1:</b> vraag 2 en 5 door elkaar. 1 op 16 = km <b>per liter</b> (400 : 16). 6 l/100 km = liter <b>per 100 km</b> (2,5 × 6).",
+         "<b>Valkuil 2:</b> vraag 4: 2 uur 15 = 2,15 uur = 215 min. Nee: 2 × 60 + 15 = 135.",
+         "Extra vraag: 1 op 20 is hoeveel liter per 100 km? (100 : 20 = <b>5 l/100 km</b>)"))},
+    {step:2, html:`<div class="kicker">Uitleg</div><h1>Verhoudingen: kijk naar de <span class="hl">eenheid</span></h1>
       <div class="row" style="gap:44px"><div class="col">
-        ${R(`<p style="margin-top:0">120 GB in 40 min = <b>3 GB per minuut</b></p>`)}
-        ${R(VT(["GB","minuten"],[120,40],[{op:": 40",v:[3,1]},{op:"× 100",v:[300,100]}]))}
-        ${R(`<p style="margin-top:14px">Wat je <b>boven</b> doet, doe je ook <b>onder</b>. Alleen × en :.</p>`)}
-        ${R(`<p class="ok">Deurvraag: 100 minuten, niet 220.</p>`)}
-      </div><div class="col" style="flex:1.05">
-        ${R(`<div class="card" style="padding:20px 26px"><p style="margin:0 0 8px" class="hl">Wat je ook hoort</p>
-          <p style="margin:0;font-size:27px">vCPU : core = <b>3 : 1</b> → <b>3 per core</b><br><span class="muted" style="font-size:22px">twee verschillende dingen</span></p>
-          <p style="margin:10px 0 0;font-size:27px">gereserveerd : vrij = <b>1 : 7</b><br><span class="muted" style="font-size:22px">deel tegen deel</span></p>
-          <p style="margin:10px 0 0;font-size:27px"><b>1 op de 8</b> = 12,5%<br><span class="muted" style="font-size:22px">deel van het geheel</span></p>
-          <p style="margin:10px 0 0;font-size:27px">1 : 7 en 1 op de 8: allebei <b>1</b> + <b>7</b> = <b>8</b> samen.</p></div>`)}
-        ${R(`<p class="bad" style="font-size:28px;margin-top:14px">Let op: 1 : 7 is níet 1 op de 7!</p>`)}
+        ${R(`<p style="margin:0 0 8px;font-size:28px"><span class="hl">Prijs per eenheid</span> · pak A: 750 g voor €3,60</p>`)}
+        ${R(VT(["gram","prijs"],[750,"€3,60"],[{op:": 3",v:[250,"€1,20"]},{op:"× 4",v:["1.000","€4,80"]}],{rev:true}),"small")}
+        ${R(`<p style="margin:10px 0 0;font-size:27px">Pak B: 1 kg voor €4,50 → <b class="ok">B is goedkoper per kilo</b></p>`)}
+        ${R(`<p style="margin:22px 0 8px;font-size:28px"><span class="hl">Snelheid</span> · deurvraag: 125 MB per seconde</p>`)}
+        ${R(VT(["MB","seconden"],[125,1],[{op:"× 400",v:["50.000",400]}],{rev:true}),"small")}
+      </div><div class="col" style="flex:.9">
+        ${R(`<div class="card" style="padding:20px 26px"><p style="margin:0 0 10px" class="hl">Wat je ook ziet</p>
+          <p style="margin:0;font-size:26px"><b>€4,80/kg</b> = €4,80 per kilo</p>
+          <p style="margin:6px 0 0;font-size:26px"><b>90 km/u</b> = 90 km per uur</p>
+          <p style="margin:6px 0 0;font-size:26px"><b>1 op 16</b> = 16 km per liter</p>
+          <p style="margin:6px 0 0;font-size:26px"><b>6 l/100 km</b> = 6 liter per 100 km</p>
+          <p style="margin:6px 0 0;font-size:26px"><b>100 Mbit/s</b> = 100 megabit per seconde<br><span class="muted">8 bit = 1 byte → 12,5 MB/s</span></p></div>`)}
+        ${R(`<p class="bad" style="font-size:28px;margin-top:14px">De streep <b>/</b> betekent <b>per</b>.<br>Kleine b = bit, grote B = byte!</p>`)}
       </div></div>`,
-     notes:N(NH("Uitleg · 3 min"),
-      NL("Links: de deurvraag in een verhoudingstabel. Eerst naar 1 minuut (: 40): <b>3 GB per minuut</b>. Dan × 100 naar 300 GB: <b>100 minuten</b>. Andere stappen mogen ook: 120 → 60 (: 2) → 300 (× 5) geeft 40 → 20 → 100.",
-         "Rechts: <b>wat je ook hoort</b>. Een dubbele punt kan drie dingen betekenen. Bij vCPU : core gaat het over twee verschillende dingen (3 per core). Bij gereserveerd : vrij gaat het over twee delen. Bij <b>op de</b> staat achteraan het geheel.",
-         "Teken op het bord 8 blokjes van 1 GB, 1 gekleurd: 1 gereserveerd, 7 vrij, 8 samen.",
-         "<b>Valkuil 1:</b> 1 : 7 lezen als 1 op de 7. Dan reken je met 7 in plaats van 8.",
-         "<b>Valkuil 2:</b> boven : 40 en onder − 40 doen. Wijs de pijlen aan: boven en onder <b>hetzelfde</b>.",
-         "Rekentaal: verhouding, staat tot, per, op de, deel, geheel, verhoudingstabel.",
-         "Extra vraag: de hypervisor houdt 1 op de 8 GB. Hoeveel GB is dat bij 384 GB? (384 : 8 = <b>48 GB</b>)"))},
-    {step:4, phased:true, html:`<div class="kicker">Samen oplossen · change #2291</div>${phases()}
-      <div class="row" style="gap:24px"><div class="col"><div class="think">
-        ${PH(1)}${L("q","Hoeveel VM's van <b>4 vCPU</b> en <b>16 GB</b> passen er? Nu draaien er <b>18</b>.")}
-        ${L("d","3 : 1 betekent: <b>3 vCPU per core</b>. Eerst: hoeveel vCPU mag de host in totaal?")}
+     notes:N(NH("Uitleg · 4 min"),
+      NL("Alles van deze week is <b>per</b>: euro per kilo, km per liter, km per uur, MB per seconde. Steeds dezelfde verhoudingstabel. Zet er altijd de eenheid voor.",
+         "Links boven: prijzen vergelijken lukt alleen als de eenheid gelijk is. Pak A kost €4,80 per kilo, pak B €4,50.",
+         "Links onder: de deurvraag. 1 Gbit/s : 8 = 125 MB/s. 50 GB = 50.000 MB. 50.000 : 125 = <b>400 s</b> = 6 min 40 s.",
+         "Rechts: <b>wat je ook ziet</b>. Schrijf de notaties uit in woorden. Let op het verschil tussen <b>1 op 16</b> (km per liter: hoger = zuiniger) en <b>6 l/100 km</b> (liter per 100 km: lager = zuiniger).",
+         "<b>Valkuil 1:</b> l/100 km lezen als 'liter per km'. Het gaat om 100 km.",
+         "<b>Valkuil 2:</b> Mbit en MB door elkaar. Kijk naar de hoofdletter of het woord bit.",
+         "Rekentaal: per, eenheid, verbruik, gemiddelde snelheid, bit, byte.",
+         "Extra vraag: een SSD schrijft 500 MB/s. Hoe lang duurt 1 TB kopiëren? (1.000.000 : 500 = 2.000 s = <b>33 min en 20 s</b>)"))},
+    {step:3, html:`${BG("dc")}<div class="kicker">Storing</div><h1>Er komt een ticket binnen…</h1>
+      <div class="row" style="gap:30px"><div class="col"><div class="ticket"><div class="hd"><span>TICKET #4902</span><span>Herstel</span><span class="st">SPOED</span></div>
+      <h3>Fileserver vestiging Deurne is gecrasht</h3>
+      <p>De back-up is <b>180 GB</b>. Hoe zet je hem het snelst terug?</p>
+      <p><b>Optie A</b>: via de glasvezel, <b>400 Mbit/s</b>.</p>
+      <p><b>Optie B</b>: de back-up staat al op een externe SSD. Je rijdt <b>30 km</b>, gemiddeld <b>60 km/u</b>. Terugzetten van de SSD duurt <b>20 minuten</b>.</p>
+      <p class="hl">Welke optie is sneller klaar?</p></div></div>
+      </div>${CREDIT("dc")}`,
+     notes:N(NH("ICT-koppeling · 1 min"),
+      NL("Bij een crash telt elke minuut: medewerkers kunnen niet bij hun bestanden. Een support technician kiest de snelste manier om de back-up terug te zetten.",
+         "Lees het ticket samen. Vraag: welke getallen heb je nodig? (180 GB, 400 Mbit/s, 30 km, 60 km/u, 20 min)",
+         "<b>Valkuil 1:</b> 400 Mbit/s als 400 MB/s lezen. Dan lijkt optie A 8 keer zo snel.",
+         "<b>Valkuil 2:</b> bij optie B het terugzetten (20 min) vergeten.",
+         "Een SSD met de auto wegbrengen heet ook wel <i>sneakernet</i>. Bij heel grote back-ups is dat soms echt sneller dan internet.",
+         "Extra vraag: wat moet je regelen voordat je met een back-up op een SSD de weg op gaat? (SSD versleutelen: er staan bedrijfsgegevens op)"))},
+    {step:4, phased:true, html:`<div class="kicker">Samen oplossen · ticket #4902</div>${phases()}
+      <div class="row" style="gap:40px"><div class="col"><div class="think">
+        ${PH(1)}${L("q","Welke optie is sneller? A: <b>180 GB</b> via <b>400 Mbit/s</b>. B: <b>30 km</b> rijden met <b>60 km/u</b> + <b>20 min</b>.")}
+        ${L("d","Bij A eerst bits naar bytes: 8 bit = 1 byte. Dan reken ik beide tijden uit in minuten.")}
         ${estimateBox()}
-        ${PH(2)}${R(VT(["cores","vCPU"],[1,3],[{op:"× 32",v:[32,96],q:true}],{rev:true}),"small","margin:2px 0 2px 54px")}
-        ${L("d",`CPU: ${C("96 : 4 = 24 VM's")} → ${C("24 − 18 = 6")} erbij`)}
-        ${PH(3)}${L("q","Klopt het? En is er genoeg RAM?")}
-        ${L("d",`${C("384 : 8 = 48 GB")} voor de hypervisor → ${C("384 − 48 = 336 GB")}`)}
-        ${L("d",`RAM: ${C("336 : 16 = 21 VM's")} → ${C("21 − 18 = 3")} erbij`)}
-        ${R(`<div class="answer">✔ Advies: er passen er maar <b>3</b> bij, geen 10. Het <b>RAM</b> is de grens.</div>`)}
-      </div></div><div style="padding-top:10px;flex:none">${SVG_HOST(380)}</div></div>`,
+        ${PH(2)}${L("d",`A: ${C("400 Mbit/s : 8 = 50 MB/s")} en 180 GB = 180.000 MB`)}
+        ${R(VT(["MB","seconden"],[50,1],[{op:"× 3.600",v:["180.000","3.600"]}],{rev:true}),"small","margin:2px 0 2px 54px")}
+        ${L("d",`${C("3.600 s = 60 min")}`)}
+      </div></div><div class="col"><div class="think">
+        ${L("d","B: eerst de reistijd.")}
+        ${R(VT(["km","minuten"],[60,60],[{op:": 2",v:[30,30]}],{rev:true}),"small","margin:2px 0 2px 54px")}
+        ${L("d",`${C("30 + 20 = 50 min")}`)}
+        ${PH(3)}${L("q","Klopt het?")}
+        ${L("d","60 km/u = 1 km per minuut, dus 30 km = 30 min ✔")}
+        ${L("d",`${C("50 MB × 60 = 3.000 MB per min")} → 180.000 : 3.000 = 60 min ✔`)}
+        ${R(`<div class="answer">✔ <b>Optie B</b> is <b>10 minuten</b> sneller: 50 min tegen 60 min.</div>`)}
+      </div></div></div>`,
      notes:N(NH("Samen oplossen · 5 min · hardop denken"),
-      "<p><b>Zeg:</b> 'Ik zoek eerst de grens. Hoeveel vCPU mag deze host hebben? Dan reken ik naar VM's. En voordat ik ja zeg, check ik ook het geheugen.'</p>",
-      NL("Laat de klas eerst schatten. Veel studenten zeggen na de CPU: 'Ja, er kunnen er 6 bij.' Laat dat even staan, en vraag dan: is CPU het enige wat een VM nodig heeft?",
-         "Antwoorden: 96 vCPU → <b>24 VM's</b> (CPU). 336 GB → <b>21 VM's</b> (RAM). Dus <b>3</b> VM's erbij.",
-         "<b>Valkuil 1:</b> 1 op de 8 GB lezen als '8 GB eraf': 384 − 8 = 376 GB. Goed: 1 van elke 8 GB, dus 384 : 8 = 48 GB.",
-         "<b>Valkuil 2:</b> 3 : 1 omdraaien of vergeten: 32 cores : 4 = 8 VM's. Dat is zonder overcommit.",
-         "<b>Valkuil 3:</b> stoppen na de CPU (6 erbij). Net als bij een netwerk: de traagste schakel bepaalt het.",
-         "Andere manier voor het RAM: 7 op de 8 GB is vrij. 384 : 8 × 7 = 336.",
-         "Extra vraag: wat is er nodig voor 28 VM's (10 erbij)? (CPU: 28 × 4 = 112 vCPU, 112 : 3 ≈ 37,3, dus <b>38 cores</b>. RAM: 28 × 16 = 448 GB vrij, dat is 7 op de 8, dus 448 : 7 × 8 = <b>512 GB</b> in de host)"))},
-    {step:5, html: COMMON_FF(4,"Verhoudingen 1",["Het woordje per","Vaste verbanden","Rekenen met een verhoudingstabel","Vaste verhoudingen","Wat je ook hoort"],
-      "Zie je een <b>:</b>? Vraag je af: <b>per</b>, <b>deel tegen deel</b> of <b>deel van het geheel</b>?<br>1 : 7 = 1 <b>op de 8</b>."),
-     notes:NOTE_FF("Vijf onderdelen is veel. Wie per en de verhoudingstabel al goed snapt, mag bij die onderdelen meteen de toets proberen.",
+      "<p><b>Zeg:</b> 'Twee opties, twee soorten snelheid. Ik maak de eenheid gelijk: alles in minuten. En bij internet eerst bits naar bytes.'</p>",
+      NL("Laat de klas eerst schatten. Veel studenten denken dat internet altijd sneller is.",
+         "Antwoorden: A = 50 MB/s → 3.600 s = <b>60 min</b>. B = 30 + 20 = <b>50 min</b>. B is 10 minuten sneller.",
+         "<b>Valkuil 1:</b> 400 : 8 vergeten: 180.000 : 400 = 450 s = 7,5 min. Dan wint A ruim, maar dat klopt niet.",
+         "<b>Valkuil 2:</b> 180 GB = 180 MB. 1 GB = 1.000 MB.",
+         "<b>Valkuil 3:</b> 3.600 s = 36 min. Delen door 60, niet door 100.",
+         "Bespreek: wat kies je echt? Bij A kan de technician ondertussen ander werk doen. Bij B zit hij een uur in de bus. Rekenen helpt kiezen, maar is niet het enige argument.",
+         "Extra vraag (brandstof): de bus rijdt 1 op 15, diesel kost €1,80 per liter. Wat kost heen en terug? (60 km : 15 = 4 liter × €1,80 = <b>€7,20</b>)"))},
+    {step:5, html: COMMON_FF(3,"Verhoudingen 2",["Prijsinformatie / eenheid","Brandstofverbruik","Snelheid","Wat je ook ziet"],
+      "Kijk goed naar de <b>eenheid</b>: per kg of per 100 g? 1 op 15 of 6 l/100 km?<br><b>b</b> = bit, <b>B</b> = byte: 8 bit = 1 byte."),
+     notes:NOTE_FF("Vier onderdelen. Wie snel is met prijs per eenheid, mag bij dat onderdeel meteen de toets proberen.",
                    "<b>Valkuil 1:</b> de video overslaan en meteen de toets doen. Dan zakt het vaak. Video eerst.",
-                   "<b>Valkuil 2:</b> bij 'Wat je ook hoort' het getal achter <b>:</b> als totaal gebruiken. Laat ze steeds opschrijven: deel, deel, samen.",
-                   "Extra vraag voor wie klaar is: een NAS heeft 12 schijven. Bij RAID 6 gaan 2 op de 12 schijven naar pariteit. Schijven zijn 8 TB. Hoeveel TB is bruikbaar? (10 × 8 = <b>80 TB</b>)")}
+                   "<b>Valkuil 2:</b> uren en minuten als komma-getal: 1,5 uur = 1 uur 50. Laat ze minuten apart uitschrijven.",
+                   "Extra vraag voor wie klaar is: doe een snelheidstest op je laptop (bijv. op school). Hoeveel MB/s is dat? Hoe lang duurt een download van 10 GB?")}
   ]
 }
 };
@@ -389,11 +389,11 @@ Object.values(LESSONS).forEach(l=>l.slides.sort((a,b)=>a.step-b.step));
 
 /* ============ start screen ============ */
 const START_HTML = `<div id="start">
-  <div class="kicker">Rekenen · Verhoudingen herkennen en gebruiken · periode 2 week 4</div>
-  <h1>Verhoudingen 1 · niveau 4</h1>
-  <p class="muted" style="margin:0">Het woordje per · vaste verbanden · verhoudingstabel · vaste verhoudingen · wat je ook hoort</p>
+  <div class="kicker">Rekenen · Verhoudingen herkennen en gebruiken · periode 2 week 5</div>
+  <h1>Verhoudingen 2 · niveau 3</h1>
+  <p class="muted" style="margin:0">Prijsinformatie / eenheid · brandstofverbruik · snelheid · wat je ook ziet</p>
   <div class="classes">
-    <button class="cls" data-go="se"><div class="c">27016 · niveau 4 · 3F</div><div class="t">ICT system engineer</div><div class="s">ID.26SE.A · back-up · VM's op een host</div></button>
+    <button class="cls" data-go="st"><div class="c">27015 · niveau 3 · 2F</div><div class="t">ICT support technician</div><div class="s">ID.26ST.A · Mbit/s · back-up terugzetten</div></button>
   </div>
   <button class="btn" id="resetAll" style="position:absolute;left:60px;bottom:90px">↺ alles resetten</button>
   <div class="help">
@@ -402,8 +402,6 @@ const START_HTML = `<div id="start">
     <kbd>R</kbd>: les opnieuw &nbsp; <kbd>Home</kbd>: klas kiezen
   </div>
 </div>`;
-
-
 
 
 
@@ -463,7 +461,7 @@ function restartLesson(){
 function startLesson(key){
   lesson = LESSONS[key]; lesson.key=key; slideIdx=0; revIdx=0;
   $("#classTag").textContent = lesson.code + (en?" · TTO":"");
-  $("#title").textContent = "Rekenen · Verhoudingen 1";
+  $("#title").textContent = "Rekenen · Verhoudingen 2";
   $("#homeBtn").style.display=""; $("#restartBtn").style.display="";
   renderWords(); renderSlide();
   try{ location.hash = key + (en?"-en":""); }catch(e){}
@@ -556,7 +554,7 @@ $("#homeBtn").addEventListener("click",()=>showStart());
 if(TERUG){ $("#homeBtn").textContent="⌂ overzicht"; $("#homeBtn").title="Terug naar het overzicht van de opleiding (Home)"; }
 $("#restartBtn").addEventListener("click",restartLesson);
 
-/* deep link via #se */
+/* deep link via #mi-1, #mi-2, #st, #se, #sd, #sd-en */
 function fromHash(){
   const h=(location.hash||"").slice(1);
   if(!h){ showStart(true); return; }
