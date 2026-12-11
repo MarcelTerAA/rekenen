@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekenen – Procenten | Lesintro digibord</title>
+<style>
+  :root{
+    --bg:#0e1626; --panel:#16223a; --panel2:#1d2c4a; --line:#2c3f63;
+    --ink:#eef3fb; --muted:#9fb0cc; --accent:#3ee0b0; --accent2:#ffcf4a;
+    --warn:#ff6b6b; --blue:#5aa9ff;
+    --mono: ui-monospace, "Cascadia Code", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#070c16;color:var(--ink);font-family:var(--sans);overflow:hidden}
+  #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #stage{width:1600px;height:900px;flex:none;position:relative;background:var(--bg);transform-origin:center center;
+    background-image:radial-gradient(circle at 85% 10%, rgba(62,224,176,.08), transparent 40%),
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size:auto,40px 40px,40px 40px;overflow:hidden}
+
+  /* top bar */
+  #top{position:absolute;left:0;right:0;top:0;height:76px;display:flex;align-items:center;gap:18px;padding:0 40px;border-bottom:1px solid var(--line)}
+  #classTag{white-space:nowrap;font-family:var(--mono);font-size:18px;color:var(--accent);background:rgba(62,224,176,.1);border:1px solid rgba(62,224,176,.35);padding:6px 12px;border-radius:8px;cursor:pointer}
+  #steps{display:flex;gap:6px;margin-left:auto}
+  .stp{font-size:16px;color:var(--muted);padding:7px 14px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+  .stp.on{color:#06121f;background:var(--accent);border-color:var(--accent);font-weight:700}
+  .stp.done{color:var(--ink);border-color:#3b5482}
+
+  #content{position:absolute;left:0;right:0;top:76px;bottom:64px;padding:28px 60px}
+  #bottom{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;padding:0 40px;gap:16px;border-top:1px solid var(--line);color:var(--muted);font-size:17px}
+  #words{display:flex;gap:10px;flex-wrap:wrap}
+  .word{background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:4px 12px;border-radius:6px;font-size:18px}
+  .word i{color:var(--accent2);font-style:normal}
+  #nav{margin-left:auto;display:flex;gap:10px}
+  .btn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-size:18px;cursor:pointer;font-family:var(--sans)}
+  .btn:hover{border-color:var(--accent)}
+  .btn.primary{background:var(--accent);color:#06121f;border-color:var(--accent);font-weight:700}
+
+  h1{font-size:60px;margin:0 0 18px;line-height:1.1;letter-spacing:-.5px}
+  h2{font-size:44px;margin:0 0 20px;line-height:1.15}
+  .kicker{font-family:var(--mono);color:var(--accent);font-size:22px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+  p,li{font-size:30px;line-height:1.4}
+  .muted{color:var(--muted)}
+  .big{font-size:40px}
+  .hl{color:var(--accent2);font-weight:700}
+  .ok{color:var(--accent);font-weight:700}
+  .bad{color:var(--warn);font-weight:700}
+  .row{display:flex;gap:40px;align-items:flex-start}
+  .col{flex:1}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 30px}
+  .rev{opacity:0;transform:translateY(10px);transition:opacity .35s, transform .35s;pointer-events:none}
+  .rev.show{opacity:1;transform:none;pointer-events:auto}
+  .rev.dim{opacity:.45}
+
+  /* ticket */
+  .ticket{background:var(--panel);border:1px solid var(--line);border-left:8px solid var(--accent2);border-radius:14px;padding:26px 34px;max-width:1300px}
+  .ticket .hd{font-family:var(--mono);font-size:22px;color:var(--accent2);display:flex;gap:18px;margin-bottom:10px}
+  .ticket .hd span.st{margin-left:auto;color:#06121f;background:var(--accent2);padding:2px 10px;border-radius:6px;font-weight:700}
+  .ticket h3{font-size:38px;margin:0 0 12px}
+  .ticket p{margin:8px 0;font-size:31px}
+
+  /* warm-up list */
+  .qa{display:flex;flex-direction:column;gap:14px}
+  .q{display:flex;align-items:center;gap:22px;font-size:34px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 24px}
+  .q .n{font-family:var(--mono);color:var(--accent);font-size:26px;width:34px}
+  .q .a{margin-left:auto;color:var(--accent2);font-weight:700;font-family:var(--mono)}
+
+  /* phases (stap 5) */
+  .phases{display:flex;gap:12px;margin-bottom:14px}
+  .ph{flex:1;border:2px solid var(--line);border-radius:14px;padding:10px 18px;color:var(--muted);font-size:24px;font-weight:700;display:flex;gap:12px;align-items:center}
+  .ph b{font-family:var(--mono);font-size:28px}
+  .ph.on{border-color:var(--accent);color:var(--ink);background:rgba(62,224,176,.08)}
+  .ph.done{border-color:#3b5482;color:var(--ink)}
+  .ph small{font-weight:400;font-size:18px;color:var(--muted);display:block}
+  .think{display:flex;flex-direction:column;gap:8px}
+  .line{display:flex;gap:16px;align-items:flex-start;font-size:27px;line-height:1.3}
+  .line .tag{font-family:var(--mono);font-size:17px;padding:3px 9px;border-radius:6px;white-space:nowrap;margin-top:3px}
+  .tag.tq{background:rgba(255,207,74,.15);color:var(--accent2);border:1px solid rgba(255,207,74,.4)}
+  .tag.td{background:rgba(90,169,255,.15);color:var(--blue);border:1px solid rgba(90,169,255,.4)}
+  .tag.r{background:rgba(62,224,176,.15);color:var(--accent);border:1px solid rgba(62,224,176,.4)}
+  .calc{white-space:nowrap;font-family:var(--mono);color:var(--ink);background:#0b1220;border:1px solid var(--line);border-radius:8px;padding:2px 10px}
+  .answer{font-size:31px;border:2px solid var(--accent);background:rgba(62,224,176,.08);border-radius:14px;padding:14px 22px;margin-top:6px}
+  .est{display:flex;gap:12px;align-items:center;font-size:24px;color:var(--muted)}
+  .est input{font-size:26px;font-family:var(--mono);background:#0b1220;color:var(--accent2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;width:520px}
+
+  /* start screen */
+  #start{height:100%}
+  #start h1{font-size:72px}
+  .classes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+  .cls{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 26px;cursor:pointer;text-align:left;color:var(--ink);font-family:var(--sans)}
+  .cls:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .cls .c{font-family:var(--mono);color:var(--accent);font-size:20px}
+  .cls .t{font-size:30px;font-weight:700;margin:6px 0}
+  .cls .s{font-size:20px;color:var(--muted)}
+  .lesbtns{display:flex;gap:10px;margin-top:12px}
+  .lesbtns .btn{font-size:18px}
+
+  .help{position:absolute;right:60px;bottom:90px;font-size:18px;color:var(--muted);text-align:right;line-height:1.6}
+  kbd{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 7px;color:var(--ink)}
+  .timer{font-family:var(--mono);font-size:30px;color:var(--accent2);border:1px solid var(--line);border-radius:10px;padding:4px 14px;cursor:pointer;background:var(--panel)}
+  .term{font-family:var(--mono);font-size:20px;color:var(--blue)}
+  svg text{font-family:var(--sans)}
+  .bgphoto{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.22;z-index:0;pointer-events:none}
+  .bgphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(14,22,38,.4) 60%,rgba(14,22,38,.1) 100%)}
+  #content > *{position:relative;z-index:1}
+  #content > .bgphoto{position:absolute;z-index:0}
+  .photo{display:block;object-fit:cover;border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.45);background:var(--panel)}
+  .pz{border-radius:50%;overflow:hidden;box-shadow:0 16px 36px rgba(0,0,0,.55);background:#d99a3e;flex:none}
+  .pz img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);display:block}
+  .flow{display:flex;align-items:stretch;gap:8px}
+  .fs{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+  .fs b{font-family:var(--mono);color:var(--accent);font-size:24px}
+  .fs span{font-size:31px;font-weight:700;line-height:1.2}
+  .fs small{font-size:23px;color:var(--muted);line-height:1.35}
+  .fs small span{font-size:23px}
+  .fs.choice{border-color:var(--accent2);flex:1.25}
+  .fs.auto{border-style:dashed}
+  .fa{align-self:center;color:var(--muted);font-size:34px}
+  .credit{position:absolute !important;left:60px;bottom:4px;font-size:13px;color:#6f819f;z-index:2}
+  .credit a{color:#6f819f}
+  .code{font-family:var(--mono);font-size:24px;line-height:1.5;background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:16px 22px;white-space:pre;color:#cfe0ff}
+  .code .k{color:#c792ea}.code .c{color:#6f819f}.code .f{color:var(--accent2)}.code .bug{background:rgba(255,107,107,.25);border-radius:4px}.code .fix{background:rgba(62,224,176,.25);border-radius:4px}
+  .ladder{display:flex;align-items:center;gap:10px}
+  .lb{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px 20px;text-align:center;min-width:190px}
+  .lb b{display:block;font-size:36px;font-family:var(--mono);color:var(--accent2)}
+  .lb span{font-size:22px;color:var(--muted)}
+  .la{display:flex;flex-direction:column;align-items:center;font-family:var(--mono);font-size:20px;color:var(--accent)}
+  .la .back{color:var(--blue)}
+  .opts{display:flex;gap:18px;margin-top:10px}
+  .opt{font-size:40px;font-weight:700;font-family:var(--mono);background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 26px}
+  .bubble{position:relative;background:#fff;color:#0e1626;border-radius:18px;padding:14px 24px;font-size:34px;font-weight:700;display:inline-block}
+  .bubble::after{content:"";position:absolute;left:40px;bottom:-18px;border:12px solid transparent;border-top:12px solid #fff;border-bottom:0;border-width:18px 14px 0}
+  #notes{position:absolute;right:24px;top:90px;width:600px;max-height:730px;overflow:auto;background:#fffbe8;color:#1b2333;border-radius:14px;padding:18px 22px;font-size:19px;line-height:1.45;box-shadow:0 20px 50px rgba(0,0,0,.6);z-index:20;display:none}
+  #notes.on{display:block}
+  #notes h4{margin:0 0 6px;font-size:16px;letter-spacing:1px;text-transform:uppercase;color:#8a6d00}
+  #notes ul{margin:4px 0 8px 18px;padding:0}
+  #notes li{font-size:19px;line-height:1.4}
+  #notes b{color:#000}
+  #notes p{font-size:19px;line-height:1.45;margin:4px 0 8px}
+  .la{white-space:nowrap;font-size:17px}
+  .lb{min-width:150px;padding:10px 14px}
+  /* verhoudingstabel */
+  .vt{display:inline-flex;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+  .vc{display:flex;flex-direction:column}
+  .vc div{min-width:110px;height:60px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:32px;border:1px solid var(--line);background:#0b1220;padding:0 12px}
+  .vc.lab div{font-family:var(--sans);font-size:24px;color:var(--muted);justify-content:flex-start;min-width:0;background:transparent}
+  .vc.q div:last-child{color:var(--accent2)}
+  .vstep{display:flex}
+  .small .vc div{height:48px;font-size:28px}
+  .vo{display:flex;flex-direction:column;justify-content:space-around;padding:0 10px;font-family:var(--mono);font-size:20px;color:var(--accent);white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+  <div id="top">
+    <div id="classTag" title="Andere klas kiezen (Home)">kies een klas</div>
+    <div id="title" style="font-size:20px;color:var(--muted);white-space:nowrap">Rekenen</div>
+    <div id="steps"></div>
+  </div>
+  <div id="content"></div>
+  <div id="notes"></div>
+  <div id="bottom">
+    <div id="words"></div>
+    <div id="nav">
+      <button class="btn" id="notesBtn" title="Docentnotities (N)">📝</button>
+      <button class="btn" id="homeBtn" title="Terug naar klaskeuze (Home)">⌂ klassen</button>
+      <button class="btn" id="restartBtn" title="Deze les opnieuw vanaf het begin (R)">↺ opnieuw</button>
+      <button class="btn" id="fsBtn" title="Volledig scherm (F)">⛶</button>
+      <button class="btn" id="prevBtn">← terug</button>
+      <button class="btn primary" id="nextBtn">verder →</button>
+    </div>
+  </div>
+</div></div>
+
+<script>
+/* ============ helpers ============ */
+const STEPS = ["Deur","Opwarmen","Uitleg","ICT-koppeling","Samen oplossen","Aan de slag"];
+const $ = s => document.querySelector(s);
+const R = (html, cls="", style="") => `<div class="rev ${cls}" style="${style}">${html}</div>`;
+const Q = (n, q, a) => R(`<div class="q"><span class="n">${n}</span><span>${q}</span><span class="a rev">${a}</span></div>`);
+const L = (tag, txt) => {
+  const lab = {d:"ik denk", q:"vraag"}[tag];
+  return R(`<div class="line"><span class="tag t${tag}">${lab}</span><span>${txt}</span></div>`);
+};
+const C = t => `<span class="calc">${t}</span>`;
+const PH = (k) => `<!--phase:${k}-->`;
+const TIMER = (s=10) => `<span class="timer" data-timer="${s}">⏱ ${s} s</span>`;
+const N = (...parts) => parts.join("");           // docentnotities
+const NH = t => `<h4>${t}</h4>`;
+const NL = (...li) => `<ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+
+/* ============ foto's (Wikimedia Commons) ============ */
+const WM = "https://upload.wikimedia.org/wikipedia/commons/thumb/";
+const PHOTOS = {
+  dc:   {src:WM+"0/0c/Google_Data_Center%2C_Council_Bluffs_Iowa_%2849062863796%29.jpg/1280px-Google_Data_Center%2C_Council_Bluffs_Iowa_%2849062863796%29.jpg", by:"Chad Davis", lic:"CC BY 2.0", page:"https://commons.wikimedia.org/wiki/File:Google_Data_Center,_Council_Bluffs_Iowa_(49062863796).jpg"},
+  code: {src:WM+"7/7f/Code_on_computer_monitor_%28Unsplash%29.jpg/1280px-Code_on_computer_monitor_%28Unsplash%29.jpg", by:"Markus Spiske", lic:"CC0", page:"https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg"},
+  lab:  {src:WM+"4/40/Computer_lab_showing_desktop_PCs_warwick.jpg/1280px-Computer_lab_showing_desktop_PCs_warwick.jpg", by:"Mike1024", lic:"publiek domein", page:"https://commons.wikimedia.org/wiki/File:Computer_lab_showing_desktop_PCs_warwick.jpg"}
+};
+const BG = k => `<div class="bgphoto" style="background-image:url('${PHOTOS[k].src}')"></div>`;
+const PH_IMG = (k, w, h, extra="") => `<img class="photo" src="${PHOTOS[k].src}" alt="" style="width:${w}px;height:${h}px;${extra}" onerror="this.style.display='none'">`;
+const CREDIT = (...ks) => `<div class="credit">Foto's via Wikimedia Commons: ${ks.map(k=>`<a href="${PHOTOS[k].page}" target="_blank" rel="noopener">${PHOTOS[k].by}</a> (${PHOTOS[k].lic})`).join(" · ")}</div>`;
+
+function phases(){
+  return `<div class="phases">
+    <div class="ph" data-ph="1"><b>1</b><span>Analyseren<small>Wat is het probleem? Wat weet ik al?</small></span></div>
+    <div class="ph" data-ph="2"><b>2</b><span>Uitvoeren<small>Wat reken ik eerst uit?</small></span></div>
+    <div class="ph" data-ph="3"><b>3</b><span>Testen<small>Klopt mijn antwoord?</small></span></div>
+  </div>`;
+}
+function estimateBox(){
+  return R(`<div class="est">Schattingen van de klas: <input type="text" placeholder="typ hier de schattingen…" autocomplete="off"></div>`);
+}
+
+
+/* ============ verhoudingstabel ============
+   VT(labels, eerste kolom, stappen, {rev:true}) — elke stap: {op:"× 5", v:[boven, onder], q:true}
+   Met rev:true verschijnt elke stap (pijl + kolom) los bij een klik. */
+const VT = (labels, first, steps=[], o={}) => {
+  const col = (v, q=false) => `<div class="vc${q?" q":""}"><div>${v[0]}</div><div>${v[1]}</div></div>`;
+  return `<div class="vt"><div class="vc lab"><div>${labels[0]}</div><div>${labels[1]}</div></div>${col(first)}${
+    steps.map(s=>`<div class="vstep${o.rev?" rev":""}"><div class="vo"><span>${s.op} →</span><span>${s.op} →</span></div>${col(s.v, s.q)}</div>`).join("")}</div>`;
+};
+
+/* ============ SVG's ============ */
+/* honderdveld: 10 × 10 vakjes, de eerste n gekleurd */
+const HONDERD = (n, kleur="#3ee0b0", w=230) => `<svg viewBox="0 0 102 102" width="${w}" height="${w}">${
+  Array.from({length:100},(_,i)=>`<rect x="${1+(i%10)*10}" y="${1+Math.floor(i/10)*10}" width="9.2" height="9.2" rx="1" fill="${i<n?kleur:"#1d2c4a"}" stroke="#2c3f63" stroke-width=".4"/>`).join("")}</svg>`;
+
+/* laptops */
+const LAPTOP = (x, y) => `<g transform="translate(${x} ${y})">
+  <rect x="8" y="0" width="64" height="42" rx="4" fill="#2c3f63" stroke="#eef3fb" stroke-width="2.5"/>
+  <rect x="14" y="6" width="52" height="30" fill="#5aa9ff"/>
+  <path d="M0 46 H80 L74 54 H6 Z" fill="#9fb0cc"/></g>`;
+const SVG_LAPTOPS = `<svg viewBox="0 0 470 150" width="470" height="150">
+  ${[0,1,2,3,4].map(i=>LAPTOP(i*92,10)).join("")}
+  <text x="235" y="130" fill="#ffcf4a" font-size="30" font-weight="700" text-anchor="middle">200 laptops</text>
+</svg>`;
+
+/* schijf in de verkenner: bijna vol */
+const SVG_DISK = `<svg viewBox="0 0 470 150" width="470" height="150">
+  <rect x="6" y="22" width="74" height="58" rx="6" fill="#2c3f63" stroke="#eef3fb" stroke-width="3"/>
+  <rect x="16" y="62" width="54" height="7" fill="#3ee0b0"/>
+  <text x="100" y="42" fill="#eef3fb" font-size="24" font-weight="700">Data (D:) · server</text>
+  <rect x="100" y="56" width="350" height="28" fill="#0b1220" stroke="#9fb0cc" stroke-width="2"/>
+  <rect x="101" y="57" width="${Math.round(348*.97)}" height="26" fill="#ff6b6b"/>
+  <text x="100" y="118" fill="#9fb0cc" font-size="23">3% vrij van 800 GB</text>
+</svg>`;
+
+/* monitor met prijskaartje */
+const SVG_MONITOR = `<svg viewBox="0 0 400 290" width="400" height="290">
+  <rect x="10" y="30" width="290" height="180" rx="10" fill="#2c3f63" stroke="#eef3fb" stroke-width="3"/>
+  <rect x="24" y="44" width="262" height="152" fill="#0b1220"/>
+  <rect x="135" y="210" width="40" height="38" fill="#9fb0cc"/><rect x="85" y="248" width="140" height="12" rx="4" fill="#9fb0cc"/>
+  <g transform="rotate(10 320 100)"><rect x="250" y="56" width="140" height="88" rx="10" fill="#ffcf4a"/><circle cx="267" cy="100" r="6" fill="#0e1626"/>
+    <text x="328" y="94" fill="#0e1626" font-size="30" font-weight="700" text-anchor="middle">€200</text>
+    <text x="328" y="128" fill="#c0392b" font-size="28" font-weight="800" text-anchor="middle">−25%</text></g>
+</svg>`;
+
+/* ============ Aan de slag ============ */
+const COMMON_FF = (niv, onderdeel, items, letop, extra="") => `
+  <div class="kicker">Aan de slag</div>
+  <h1 style="margin-bottom:12px">ffRekenen · MBO niveau ${niv}</h1>
+  <div class="card" style="margin-bottom:18px;padding:14px 26px">
+    <p style="margin:0;font-family:var(--mono);font-size:24px;color:var(--muted)">Procenten gebruiken › <span class="hl">${onderdeel}</span></p>
+  </div>
+  <div class="flow">
+    <div class="fs"><b>1</b><span>Start de les</span><small>${items.length>1?"per onderdeel":"in ffRekenen"}</small></div>
+    <div class="fa">→</div>
+    <div class="fs"><b>2</b><span>Bekijk de video</span><small>advies: altijd even doen</small></div>
+    <div class="fa">→</div>
+    <div class="fs choice"><b>3</b><span>Jij kiest</span>
+      <small><span class="ok">Snap ik het?</span> → toets</small>
+      <small><span class="hl">Twijfel?</span> → lesopgaves</small></div>
+    <div class="fa">→</div>
+    <div class="fs auto"><b>4</b><span>ffRekenen kiest</span><small>extra opgaves als dat nodig is</small></div>
+  </div>
+  <div class="row" style="gap:40px;margin-top:22px">
+    <div class="col">
+      <p class="muted" style="margin:0 0 4px;font-size:22px">Deze week:</p>
+      ${items.map((t,i)=>`<p style="margin:2px 0;font-size:28px"><span class="ok">${i+1}.</span> ${t}</p>`).join("")}
+    </div>
+    <div class="col">${R(`<div class="card" style="border-color:var(--accent2);padding:18px 26px"><p style="margin:0" class="hl">Let op</p><p style="margin:4px 0 0;font-size:27px;line-height:1.35">${letop}</p></div>`)}${extra}</div>
+  </div>`;
+
+const NOTE_FF = (...extra) => N(NH("Aan de slag · ± 1 min"),
+  NL("Wijs de onderdelen aan in ffRekenen (hoofdstuk <b>Procenten gebruiken › Procenten</b>: 100% is het geheel, 1% is een honderdste deel van het geheel, 10% 25% 50% 100%, Rekenen met %). Herhaal: video kijken, dan zelf kiezen tussen toets of lesopgaves.",
+     "Rechts in ffRekenen staat de video <b>Procenten in de winkel</b> (In het echt). Leuk als afsluiter of voor wie klaar is.",
+     "Daarna rondlopen en het werk van vorige week bespreken.",
+     ...extra));
+
+/* ============ lessen per klas ============ */
+const LESSONS = {
+
+/* ---------------- NIVEAU 2 – les 1 ---------------- */
+"mi-1": {
+  code:"ID.26MI.A · 25999 Medewerker ICT · les 1",
+  words:["procent <i>= per honderd</i>","100% <i>= het geheel</i>","1% <i>= het geheel : 100</i>","3% <i>= 3 × 1%</i>"],
+  slides:[
+    {step:0, html:`<div class="kicker">Klopt dit?</div><h1>Een collega telt de laptops…</h1>
+      <div class="row" style="gap:40px;margin-top:10px;align-items:center">
+        <div class="card" style="text-align:center">${SVG_LAPTOPS}</div>
+        <div class="col"><p class="big" style="margin:0">Op school zijn <b>200 laptops</b>.</p>
+          <p class="big" style="margin:8px 0 0"><b class="bad">1%</b> is kapot.</p></div>
+      </div>
+      <div class="row" style="gap:40px;margin-top:40px;align-items:center"><div class="bubble">1% kapot? Dan is er dus 1 laptop kapot.</div>
+      <p class="big" style="margin:0">Klopt dit?</p></div>`,
+     notes:N(NH("Deur · bij binnenkomst · ± 2 min"),
+      NL("Antwoord: <b>nee</b>. 1% van 200 = 200 : 100 = <b>2 laptops</b>. Nog niet verklappen, komt terug bij de uitleg.",
+         "<b>Valkuil 1:</b> 1% = altijd 1. Dat klopt alleen als het geheel precies 100 is.",
+         "<b>Valkuil 2:</b> 200 : 1 = 200 of 200 − 1 = 199. Vraag: is 1% veel of weinig? (heel weinig: 1 van elke 100)",
+         "Extra vraag: en als er 1.000 laptops zijn? (1% = <b>10</b>)"))},
+    {step:1, html:`<div class="kicker">Hersenen aan</div><h1>Opwarmen ${TIMER()}</h1>
+      <div class="qa">
+        ${Q("1","400 : 100","4")}
+        ${Q("2","2.500 : 100","25")}
+        ${Q("3","€60 : 100","€0,60")}
+        ${Q("4","7 × 8","56")}
+        ${Q("5","300 − 15","285")}
+      </div>`,
+     notes:N(NH("Opwarmen · 3 min"),
+      NL("Iedereen schrijft het antwoord op (wisbordje of kladblok). Pas daarna het antwoord laten zien.",
+         "Antwoorden: 4 · 25 · €0,60 · 56 · 285.",
+         "Truc: <b>delen door 100</b> = twee nullen weg, of de komma twee plaatsen naar links. 2.500 → 25, 60 → 0,60.",
+         "<b>Valkuil 1:</b> vraag 3: €60 : 100 = €6. Dat is delen door 10. Twee plaatsen opschuiven: €0,60 (60 cent).",
+         "<b>Valkuil 2:</b> vraag 5: 300 − 15 = 215 (lenen vergeten). Splits: 300 − 10 = 290, − 5 = 285.",
+         "Vraag 1-3 zijn de basis voor de uitleg: 1% = het geheel <b>: 100</b>.",
+         "Extra vraag: 35.000 : 100 = ? (<b>350</b>)"))},
+    {step:2, html:`<div class="kicker">Uitleg</div><h1>Procent = <span class="hl">per honderd</span></h1>
+      <div class="row" style="gap:50px"><div class="col" style="flex:.9">
+        ${R(`<div style="display:flex;gap:26px;align-items:center">${HONDERD(100,"#3ee0b0",200)}<p style="margin:0"><b class="ok">100%</b> = alle 100 vakjes<br><span class="muted">= het geheel</span></p></div>`)}
+        ${R(`<div style="display:flex;gap:26px;align-items:center;margin-top:18px">${HONDERD(1,"#ffcf4a",200)}<p style="margin:0"><b class="hl">1%</b> = 1 vakje van de 100<br><span class="muted">= het geheel <b>: 100</b></span></p></div>`)}
+      </div><div class="col">
+        ${R(`<div class="card"><p style="margin:0 0 10px" class="hl">Hoeveel GB is 7% van 300 GB?</p>
+          <p style="margin:0 0 12px;font-size:26px">Eerst 1%, dan 7%. Weer een verhoudingstabel!</p>
+          ${VT(["%","GB"],[100,300],[{op:": 100",v:[1,3]},{op:"× 7",v:[7,21]}],{rev:true})}
+          <p class="ok" style="font-size:27px;margin:12px 0 0">7% van 300 GB = 21 GB</p></div>`)}
+        ${R(`<p style="font-size:28px;margin-top:16px">Deurvraag: 1% van 200 laptops = 200 : 100 = <b class="ok">2</b></p>`)}
+        ${R(`<p class="bad" style="font-size:28px;margin-top:4px">1% is niet altijd 1! Het hangt af van het geheel.</p>`)}
+      </div></div>`,
+     notes:N(NH("Uitleg · 3 min"),
+      NL("<b>Procent</b> komt van 'per cent': per honderd. Het teken % lijkt op een 1 met twee nullen: 1/00.",
+         "Wijs het honderdveld aan: 100 vakjes = <b>100%</b> = het geheel. Eén vakje = 1%.",
+         "Dezelfde verhoudingstabel als bij verhoudingen. Bovenaan %, onderaan het geheel. Eerst naar 1% (: 100), dan naar wat je wilt.",
+         "Antwoorden: 1% van 300 GB = 3 GB, 7% = 21 GB. Deurvraag: 2 laptops.",
+         "<b>Valkuil 1:</b> 7% van 300 = 300 : 7. Nee: eerst : 100, dan × 7.",
+         "<b>Valkuil 2:</b> het geheel vergeten: '7% = 7 GB'. Vraag steeds: 7% <b>waarvan</b>?",
+         "Rekentaal: procent, het geheel, een honderdste, % van.",
+         "Extra vraag: de accu van je laptop staat op 100% = 8 uur. Hoe lang doe je met 1%? (8 × 60 = 480 min : 100 = <b>4,8 minuten</b>, bijna 5 min)"))},
+    {step:3, html:`${BG("dc")}<div class="kicker">Servicedesk</div><h1>Er komt een ticket binnen…</h1>
+      <div class="row" style="gap:30px"><div class="col"><div class="ticket"><div class="hd"><span>TICKET #3187</span><span>Opslag</span><span class="st">NIEUW</span></div>
+      <h3>Schijf bijna vol</h3>
+      <p>De dataschijf van de server is <b>800 GB</b>.</p>
+      <p>Windows geeft een waarschuwing:<br><b>nog maar 3% vrij</b>.</p>
+      <p class="hl">Hoeveel GB is nog vrij? En hoeveel GB is in gebruik?</p></div></div>
+      <div style="padding-top:60px">${SVG_DISK}</div></div>${CREDIT("dc")}`,
+     notes:N(NH("ICT-koppeling · 1 min"),
+      NL("Een volle schijf is een bekend probleem: back-ups mislukken, updates lukken niet en de server wordt traag. Een medewerker ICT kijkt dan wat er opgeruimd of bijgekocht moet worden.",
+         "In de verkenner zie je per schijf een balk: blauw is in gebruik, rood betekent: bijna vol (meestal onder 10% vrij).",
+         "Lees het ticket samen. Vraag: wat is hier het geheel, de 100%? (800 GB)",
+         "<b>Valkuil 1:</b> 3% vrij = 3 GB vrij.",
+         "<b>Valkuil 2:</b> vrij en in gebruik door elkaar halen. Samen is het altijd 100%.",
+         "Extra vraag: waarom moet een server niet tot 100% vol raken? (geen ruimte meer voor logbestanden, updates en tijdelijke bestanden: dingen gaan kapot)"))},
+    {step:4, phased:true, html:`<div class="kicker">Samen oplossen · ticket #3187</div>${phases()}
+      <div class="think">
+        ${PH(1)}${L("q","Hoeveel GB is nog vrij? En hoeveel in gebruik?")}
+        ${L("d","Het geheel = <b>800 GB = 100%</b>. Vrij is <b>3%</b>. Eerst reken ik 1% uit, dan 3%.")}
+        ${L("q","Wat schatten jullie: hoeveel GB is nog vrij?")}
+        ${estimateBox()}
+        ${PH(2)}${L("d","Verhoudingstabel: % en GB.")}
+        ${R(VT(["%","GB"],[100,800],[{op:": 100",v:[1,8]},{op:"× 3",v:[3,24]}],{rev:true}),"small","margin:2px 0 2px 54px")}
+        ${L("d",`In gebruik: 100% − 3% = 97%. &nbsp; ${C("800 − 24 = 776 GB")}`)}
+        ${PH(3)}${L("q","Klopt het?")}
+        ${L("d",`${C("24 + 776 = 800 GB")} = 100% ✔ &nbsp; 10% = 80 GB, en 3% is een stuk minder ✔`)}
+        ${R(`<div class="answer">✔ Nog <b>24 GB</b> vrij (3%). In gebruik: <b>776 GB</b> (97%).</div>`)}
+      </div>`,
+     notes:N(NH("Samen oplossen · 5 min · hardop denken"),
+      "<p><b>Zeg:</b> 'Eerst zoek ik het geheel: 800 GB is 100%. Procenten reken ik altijd via 1%: delen door 100, dan keer wat ik nodig heb.'</p>",
+      NL("Laat de klas eerst schatten. Tip: 10% is makkelijk (80 GB). 3% is minder dan de helft daarvan.",
+         "Antwoorden: 1% = 8 GB, 3% = <b>24 GB</b> vrij, <b>776 GB</b> in gebruik.",
+         "<b>Valkuil 1:</b> 800 : 3. Nee: eerst : 100 (1%), dan × 3.",
+         "<b>Valkuil 2:</b> stoppen bij 24 GB en de tweede vraag vergeten. Lees de vraag nog een keer.",
+         "<b>Valkuil 3:</b> 97% helemaal uitrekenen: 97 × 8. Mag, maar 800 − 24 is sneller.",
+         "Extra vraag: de collega ruimt 56 GB op. Hoeveel procent is dan vrij? (24 + 56 = 80 GB = <b>10%</b>)"))},
+    {step:5, html: COMMON_FF(2,"Procenten",["100% is het geheel","1% is een honderdste deel van het geheel","(les 2) 10% 25% 50% 100%","(les 2) Rekenen met %"],
+      "Eerst het <b>geheel</b> zoeken: dat is 100%.<br>Dan 1% = het geheel <b>: 100</b>. Daarna × wat je nodig hebt."),
+     notes:NOTE_FF("<b>Valkuil 1:</b> de video overslaan en meteen de toets doen. Dan zakt het vaak. Video eerst.",
+                   "<b>Valkuil 2:</b> 1% = 1. Vraag steeds: 1% <b>waarvan</b>?",
+                   "Extra vraag voor wie klaar is: kijk bij jouw laptop of telefoon hoeveel GB opslag er is en hoeveel procent nog vrij is. Reken uit hoeveel GB dat is.")}
+  ]
+},
+
+/* ---------------- NIVEAU 2 – les 2 (mini-intro) ---------------- */
+"mi-2": {
+  code:"ID.26MI.A · 25999 Medewerker ICT · les 2",
+  words:["50% <i>= ½ = : 2</i>","25% <i>= ¼ = : 4</i>","10% <i>= : 10</i>","korting","btw 21%","excl. / incl."],
+  slides:[
+    {step:0, html:`<div class="kicker">Stemmen</div><h1>Monitor <span class="hl">€200</span>, <span class="hl">25% korting</span>. Wat betaal je?</h1>
+      <div class="row" style="gap:40px;align-items:center"><div>${SVG_MONITOR}</div>
+      <div class="col qa">
+        <div class="q"><span class="n">A</span><span>€175</span></div>
+        <div class="q"><span class="n">B</span><span>€150</span></div>
+        <div class="q"><span class="n">C</span><span>€50</span></div>
+      </div></div>
+      <p class="muted" style="margin-top:24px">A, B of C? Steek je hand op.</p>`,
+     notes:N(NH("Deur · ± 2 min"),
+      NL("Antwoord: <b>B</b>. 25% = ¼. €200 : 4 = €50 korting. Je betaalt €200 − €50 = <b>€150</b>. Komt terug bij de uitleg.",
+         "<b>Valkuil 1:</b> A kiezen: 25% = €25. Procent is geen euro! Het hangt af van het geheel.",
+         "<b>Valkuil 2:</b> C kiezen: dat is de korting, niet wat je betaalt. Lees de vraag: <b>wat betaal je</b>?",
+         "Extra vraag: wat betaal je bij 50% korting? (<b>€100</b>)"))},
+    {step:2, html:`<div class="kicker">Uitleg</div><h1>Handige procenten</h1>
+      <div class="row" style="gap:50px"><div class="col">
+        ${R(`<p style="margin:0 0 10px"><b class="ok">50%</b> = de helft &nbsp; <b class="ok">25%</b> = een kwart</p>`)}
+        ${R(VT(["%","€"],[100,200],[{op:": 2",v:[50,100]},{op:": 2",v:[25,50]}],{rev:true}),"small")}
+        ${R(`<p style="margin:18px 0 10px"><b class="ok">10%</b> = : 10 &nbsp; <b class="ok">5%</b> = de helft van 10%</p>`)}
+        ${R(VT(["%","€"],[100,200],[{op:": 10",v:[10,20]},{op:": 2",v:[5,10]}],{rev:true}),"small")}
+      </div><div class="col" style="flex:.95">
+        ${R(`<div class="card"><p style="margin:0 0 10px" class="hl">Rekenen met %: korting</p>
+          <p style="margin:0;font-size:28px">Deurvraag: 25% van €200 = <b>€50</b> korting</p>
+          <p style="margin:6px 0 0;font-size:28px">${C("€200 − €50 = €150")} betalen</p></div>`)}
+        ${R(`<div class="card" style="margin-top:16px"><p style="margin:0 0 10px" class="hl">Rekenen met %: btw erbij</p>
+          <p style="margin:0;font-size:28px">btw = <b>21%</b> = 10% + 10% + 1%</p>
+          <p style="margin:6px 0 0;font-size:26px" class="muted">excl. btw = zonder · incl. btw = met</p></div>`)}
+        ${R(`<p class="bad" style="font-size:28px;margin-top:14px">25% is niet €25!</p>`)}
+      </div></div>`,
+     notes:N(NH("Uitleg · 3 min"),
+      NL("Deze procenten moet je uit je hoofd kennen: <b>100%</b> = alles, <b>50%</b> = : 2, <b>25%</b> = : 4, <b>10%</b> = : 10. Andere procenten maak je daarmee: 5% = helft van 10%, 75% = 50% + 25%.",
+         "Antwoorden met €200: 50% = €100, 25% = €50, 10% = €20, 5% = €10.",
+         "<b>Korting</b>: korting uitrekenen en <b>eraf</b>. <b>Btw</b>: btw uitrekenen en <b>erbij</b>. In de ICT-inkoop staan prijzen vaak <b>excl. btw</b>; de klant betaalt incl.",
+         "<b>Valkuil 1:</b> 10% = : 100. Nee: 10% = : 10, 1% = : 100.",
+         "<b>Valkuil 2:</b> 25% = : 25. Nee: 25% is een kwart, dus : 4.",
+         "Rekentaal: korting, btw, exclusief, inclusief, % van.",
+         "Extra vraag: 75% van €200? (50% + 25% = €100 + €50 = <b>€150</b>, dat is ook wat je betaalt bij 25% korting!)"))},
+    {step:4, phased:true, html:`<div class="kicker">Samen oplossen · offerte</div>${phases()}
+      <div class="row" style="gap:40px"><div class="col"><div class="think">
+        ${PH(1)}${L("q","Een klant bestelt <b>10 headsets</b> van <b>€50 excl. btw</b>. Wat wordt de prijs <b>incl. 21% btw</b>?")}
+        ${L("d",`Eerst het geheel: ${C("10 × €50 = €500")} = 100%. De btw komt erbij.`)}
+        ${estimateBox()}
+        ${PH(2)}${L("d","21% = 10% + 10% + 1%.")}
+        ${L("d",`${C("10% = €500 : 10 = €50")}`)}
+        ${L("d",`${C("1% = €500 : 100 = €5")}`)}
+      </div></div><div class="col"><div class="think">
+        ${L("d",`${C("21% = €50 + €50 + €5 = €105")}`)}
+        ${L("d",`Incl. btw: ${C("€500 + €105 = €605")}`)}
+        ${PH(3)}${L("q","Klopt het?")}
+        ${L("d",`20% van €500 = €100. De btw is iets meer: €105 ✔`)}
+        ${L("d",`Incl. = 121%: ${C("121 × €5 = €605")} ✔`)}
+        ${R(`<div class="answer">✔ Btw: <b>€105</b>.<br>Prijs incl. btw: <b>€605</b>.</div>`)}
+      </div></div></div>`,
+     notes:N(NH("Samen oplossen · 4 min · hardop denken"),
+      "<p><b>Zeg:</b> 'Eerst het geheel: wat is 100%? Dan hak ik 21% in handige stukken: 10%, 10% en 1%.'</p>",
+      NL("Laat de klas eerst schatten. Tip: 20% is een vijfde, dus ongeveer €100 btw.",
+         "Antwoorden: €500 excl., €105 btw, <b>€605</b> incl.",
+         "<b>Valkuil 1:</b> alleen de btw geven (€105) en niet optellen. Lees de vraag: de prijs <b>incl.</b> btw.",
+         "<b>Valkuil 2:</b> 21% van €50 uitrekenen en vergeten × 10 te doen. Mag ook: €50 + €10,50 = €60,50 per headset, × 10 = €605.",
+         "<b>Valkuil 3:</b> 21% = €21. Weer: procent is geen euro.",
+         "Extra vraag: de leverancier geeft 10% korting op de €500 (excl. btw). Wat wordt het dan incl. btw? (€450 + €94,50 = <b>€544,50</b>)"))},
+    {step:5, html: COMMON_FF(2,"Procenten",["10% 25% 50% 100%","Rekenen met %"],
+      "<b>50%</b> = : 2 &nbsp; <b>25%</b> = : 4 &nbsp; <b>10%</b> = : 10 &nbsp; <b>1%</b> = : 100<br>Korting gaat <b>eraf</b>, btw komt <b>erbij</b>."),
+     notes:NOTE_FF("<b>Valkuil 1:</b> de korting uitrekenen en vergeten eraf te halen. Laat ze steeds de vraag nog een keer lezen.",
+                   "<b>Valkuil 2:</b> 10% en 1% door elkaar. 10% = : 10, 1% = : 100.",
+                   "Extra vraag voor wie klaar is: zoek in een webshop een laptop met korting. Klopt het kortingspercentage met de prijzen?")}
+  ]
+}
+};
+
+/* schermen op volgorde van de stappen zetten (Uitleg vóór ICT-koppeling) */
+Object.values(LESSONS).forEach(l=>l.slides.sort((a,b)=>a.step-b.step));
+
+/* ============ start screen ============ */
+const START_HTML = `<div id="start">
+  <div class="kicker">Rekenen · Procenten gebruiken · periode 2 week 6</div>
+  <h1>Procenten</h1>
+  <p class="muted" style="margin:0">100% is het geheel · 1% · 10% 25% 50% · rekenen met %</p>
+  <div class="classes">
+    <div class="cls" style="cursor:default"><div class="c">25999 · niveau 2 · 2F</div><div class="t">Medewerker ICT</div><div class="s">ID.26MI.A · Procenten</div>
+      <div class="lesbtns"><button class="btn primary" data-go="mi-1">Les 1 · 100% en 1%</button><button class="btn" data-go="mi-2">Les 2 · korting &amp; btw</button></div></div>
+  </div>
+  <button class="btn" id="resetAll" style="position:absolute;left:60px;bottom:90px">↺ alles resetten</button>
+  <div class="help">
+    <kbd>→</kbd> / <kbd>spatie</kbd> / klik: volgende stap &nbsp; <kbd>←</kbd>: terug<br>
+    <kbd>F</kbd>: volledig scherm &nbsp; <kbd>T</kbd>: timer &nbsp; <kbd>N</kbd>: docentnotities<br>
+    <kbd>R</kbd>: les opnieuw &nbsp; <kbd>Home</kbd>: klas kiezen
+  </div>
+</div>`;
+
+
+
+/* ============ engine ============ */
+let lesson=null, slideIdx=0, revIdx=0, en=false, notesOn=false;
+
+function fit(){
+  const s=Math.min(innerWidth/1600, innerHeight/900);
+  $("#stage").style.transform=`scale(${s})`;
+}
+addEventListener("resize",fit); fit();
+
+function renderSteps(active){
+  $("#steps").innerHTML = STEPS.map((s,i)=>{
+    const c = active<0 ? "" : (i===active?"on":(i<active?"done":""));
+    return `<span class="stp ${c}">${i+1}. ${s}</span>`;
+  }).join("");
+}
+function renderWords(){
+  if(!lesson){ $("#words").innerHTML=""; return; }
+  let w = lesson.words.map(t=>`<span class="word">${t}</span>`).join("");
+  if(en && lesson.wordsEN) w += lesson.wordsEN.map(t=>`<span class="word term">${t}</span>`).join("");
+  $("#words").innerHTML = w;
+}
+function renderNotes(){
+  const el=$("#notes");
+  const s = lesson && lesson.slides[slideIdx];
+  el.innerHTML = s && s.notes ? s.notes : "<h4>Docentnotities</h4><p>Geen notities bij dit scherm.</p>";
+  el.classList.toggle("on", notesOn && !!lesson);
+}
+function toggleNotes(){ notesOn=!notesOn; renderNotes(); }
+
+/* terug naar opleidingspagina via ?o=mi|st|se|sd */
+const TERUG = (()=>{ const o=new URLSearchParams(location.search).get("o"); return /^(mi|st|se|sd)$/.test(o||"") ? "../"+o+"/" : null; })();
+function showStart(init){
+  if(TERUG && init!==true){ clearInterval(tInt); location.href=TERUG; return; }
+  lesson=null; slideIdx=0; revIdx=0;
+  $("#classTag").textContent= TERUG ? "← overzicht" : "kies een klas"; $("#title").textContent="Rekenen";
+  renderSteps(-1); renderWords(); renderNotes();
+  $("#content").innerHTML = START_HTML;
+  document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",e=>{
+    e.stopPropagation(); en = b.dataset.en==="1"; startLesson(b.dataset.go);
+  }));
+  $("#resetAll").addEventListener("click",e=>{ e.stopPropagation(); resetAll(); });
+  $("#homeBtn").style.display="none"; $("#restartBtn").style.display="none";
+  $("#nextBtn").textContent="verder →";
+  try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+}
+function resetAll(){
+  clearInterval(tInt); en=false; lesson=null; notesOn=false;
+  try{ location.replace(location.pathname); }catch(e){ showStart(); }
+}
+function restartLesson(){
+  if(!lesson) return; clearInterval(tInt);
+  slideIdx=0; revIdx=0; renderSlide();
+}
+function startLesson(key){
+  lesson = LESSONS[key]; lesson.key=key; slideIdx=0; revIdx=0;
+  $("#classTag").textContent = lesson.code + (en?" · TTO":"");
+  $("#title").textContent = "Rekenen · Procenten";
+  $("#homeBtn").style.display=""; $("#restartBtn").style.display="";
+  renderWords(); renderSlide();
+  try{ location.hash = key + (en?"-en":""); }catch(e){}
+}
+function renderSlide(){
+  const s = lesson.slides[slideIdx];
+  renderSteps(s.step);
+  $("#content").innerHTML = s.html;
+  if(s.phased){
+    let ph=0;
+    const walker = document.createTreeWalker($("#content"), NodeFilter.SHOW_COMMENT|NodeFilter.SHOW_ELEMENT);
+    let n; while((n=walker.nextNode())){
+      if(n.nodeType===8){ const m=n.nodeValue.match(/phase:(\d)/); if(m) ph=+m[1]; }
+      else if(n.classList && n.classList.contains("rev")) n.dataset.phase = n.dataset.phase || ph;
+    }
+  }
+  revIdx=0; applyReveal(); renderNotes();
+  bindTimers();
+}
+function revList(){ return Array.from($("#content").querySelectorAll(".rev")); }
+function applyReveal(){
+  const list=revList();
+  list.forEach((el,i)=>el.classList.toggle("show", i<revIdx));
+  const s=lesson.slides[slideIdx];
+  if(s.phased){
+    let cur=0; list.forEach((el,i)=>{ if(i<revIdx) cur=Math.max(cur,+el.dataset.phase||0); });
+    document.querySelectorAll(".ph").forEach(p=>{
+      const k=+p.dataset.ph; p.classList.toggle("on",k===cur); p.classList.toggle("done",k<cur);
+    });
+  }
+  const last = slideIdx===lesson.slides.length-1 && revIdx>=list.length;
+  $("#nextBtn").textContent = last ? (TERUG ? "klaar ✓ → overzicht" : "klaar ✓ → klassen") : "verder →";
+}
+function next(){
+  if(!lesson) return;
+  const list=revList();
+  if(revIdx<list.length){ revIdx++; applyReveal();
+    const el=list[revIdx-1]; const inp=el.querySelector && el.querySelector("input"); if(inp) setTimeout(()=>inp.focus(),50);
+    return; }
+  if(slideIdx<lesson.slides.length-1){ slideIdx++; renderSlide(); }
+  else showStart();
+}
+function prev(){
+  if(!lesson) return;
+  if(revIdx>0){ revIdx--; applyReveal(); return; }
+  if(slideIdx>0){ slideIdx--; renderSlide(); revIdx=revList().length; applyReveal(); }
+  else showStart();
+}
+
+/* timer */
+let tInt=null;
+function bindTimers(){
+  document.querySelectorAll("[data-timer]").forEach(t=>t.addEventListener("click",e=>{e.stopPropagation();runTimer(t);}));
+}
+function runTimer(t){
+  t = t || document.querySelector("[data-timer]"); if(!t) return;
+  clearInterval(tInt); let left=+t.dataset.timer; t.textContent=`⏱ ${left} s`; t.style.color="var(--accent2)";
+  tInt=setInterval(()=>{ left--; t.textContent = left>0?`⏱ ${left} s`:"⏱ tijd!"; if(left<=0){clearInterval(tInt); t.style.color="var(--warn)";} },1000);
+}
+
+/* fullscreen */
+function toggleFS(){
+  try{
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+    else document.exitFullscreen().catch(()=>{});
+  }catch(e){}
+}
+
+/* input */
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT"){ if(e.key==="Escape"||e.key==="Enter") e.target.blur(); return; }
+  if(["ArrowRight","PageDown"," ","Enter"].includes(e.key)){ e.preventDefault(); next(); }
+  else if(["ArrowLeft","PageUp","Backspace"].includes(e.key)){ e.preventDefault(); prev(); }
+  else if(e.key==="Home"||e.key==="Escape"&&!document.fullscreenElement){ showStart(); }
+  else if(e.key==="f"||e.key==="F"){ toggleFS(); }
+  else if(e.key==="t"||e.key==="T"){ runTimer(); }
+  else if(e.key==="n"||e.key==="N"){ toggleNotes(); }
+  else if(e.key==="r"||e.key==="R"){ restartLesson(); }
+});
+$("#content").addEventListener("click",e=>{
+  if(e.target.closest("input,button,.btn,[data-timer],.cls")) return;
+  next();
+});
+$("#nextBtn").addEventListener("click",next);
+$("#prevBtn").addEventListener("click",prev);
+$("#fsBtn").addEventListener("click",toggleFS);
+$("#notesBtn").addEventListener("click",toggleNotes);
+$("#classTag").addEventListener("click",()=>showStart());
+$("#homeBtn").addEventListener("click",()=>showStart());
+if(TERUG){ $("#homeBtn").textContent="⌂ overzicht"; $("#homeBtn").title="Terug naar het overzicht van de opleiding (Home)"; }
+$("#restartBtn").addEventListener("click",restartLesson);
+
+/* deep link via #mi-1, #mi-2, #st, #se, #sd, #sd-en */
+function fromHash(){
+  const h=(location.hash||"").slice(1);
+  if(!h){ showStart(true); return; }
+  const isEn = h.endsWith("-en"); const key = isEn? h.slice(0,-3) : h;
+  if(LESSONS[key]){ en=isEn; if(!lesson||lesson.key!==key){ startLesson(key);} }
+  else showStart(true);
+}
+addEventListener("hashchange", fromHash);
+fromHash();
+</script>
+<script src="../mobiel.js"></script>
+<script src="../colofon.js" data-doel="#start"></script>
+</body>
+</html>

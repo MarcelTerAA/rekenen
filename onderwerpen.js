@@ -121,5 +121,16 @@ const ONDERWERPEN = [
         { hash: "mi-2", titel: "Les 2 · Brandstofverbruik en snelheid", sub: "1 op 15 · km/u · ½ uur = 30 min" }
       ]
     }
+  },
+  {
+    periode: "Periode 2 · Procenten gebruiken",
+    week: 6,
+    map: "procenten-niveau-2",
+    lessen: {
+      mi: [
+        { hash: "mi-1", titel: "Les 1 · 100% en 1%",     sub: "100% = het geheel · 1% = : 100 · % van" },
+        { hash: "mi-2", titel: "Les 2 · Korting en btw", sub: "50% · 25% · 10% · korting eraf · btw 21% erbij" }
+      ]
+    }
   }
 ];
