@@ -102,5 +102,13 @@ const ONDERWERPEN = [
         { hash: "mi-2", titel: "Les 2 · Korting en btw", sub: "50% · 25% · 10% · korting eraf · btw 21% erbij" }
       ]
     }
+  },
+  {
+    periode: "Periode 2 · Procenten gebruiken",
+    week: 6,
+    map: "procenten-niveau-3",
+    lessen: {
+      st: [ { hash: "st", titel: "Procenten", sub: "procent berekenen · meer dan 100% · breuken · incl. btw = 121%" } ]
+    }
   }
 ];
