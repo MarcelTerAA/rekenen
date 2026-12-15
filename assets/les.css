@@ -111,11 +111,20 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px calc(var(--navh) + 30px)}
 .hero .grootA svg{width:100%;height:auto;display:block}
 .hero > *:not(.grootA){position:relative;z-index:1;max-width:640px}
 .tegels{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-a.tegel{display:block;text-decoration:none;color:var(--tekst);background:#fff;border:1.5px solid var(--lijn);border-radius:20px;padding:0 22px 20px;overflow:hidden;transition:border-color .2s,transform .2s}
+.tegel{display:block;text-decoration:none;color:var(--tekst);background:#fff;border:1.5px solid var(--lijn);border-radius:20px;padding:0 22px 20px;overflow:hidden;transition:border-color .2s,transform .2s}
 a.tegel:hover{border-color:var(--basis);transform:translateY(-2px)}
-a.tegel .bovenbalk{display:block;height:6px;margin:0 -22px 16px;background:var(--basis)}
-a.tegel .code{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--d-oker)}
-a.tegel h2{margin:4px 0 6px}
-a.tegel p{color:var(--zacht);font-size:.88em;margin:0}
-a.tegel .ga{display:inline-block;margin-top:10px;font-weight:600}
+.tegel .bovenbalk{display:block;height:6px;margin:0 -22px 16px;background:var(--basis)}
+.tegel .code{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--d-oker)}
+.tegel h2{margin:4px 0 6px}
+.tegel p{color:var(--zacht);font-size:.88em;margin:0}
+.tegel .ga{display:inline-block;margin-top:10px;font-weight:600}
 .groep{font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--zacht);margin:26px 0 10px}
+.tegels.vier{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){.tegels.vier{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.tegels.vier{grid-template-columns:1fr}}
+.tegel.t-st .bovenbalk{background:var(--m-groen)} .tegel.t-st .code{color:var(--d-groen)}
+.tegel.t-se .bovenbalk{background:var(--m-blauw)} .tegel.t-se .code{color:var(--d-grijs)}
+.tegel.t-sd .bovenbalk{background:var(--paars)} .tegel.t-sd .code{color:var(--d-paars)}
+.tegel.binnenkort{opacity:.55}
+.tegel.binnenkort .ga{color:var(--zacht);font-weight:500}
+.tegel.binnenkort:hover{border-color:var(--lijn);transform:none}

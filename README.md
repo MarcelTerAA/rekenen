@@ -16,6 +16,8 @@ Elke les heeft vier fases: **Teaser → Opwarmen (3 vragen) → Samen oefenen (I
 
 ## Lessen
 
+Startpagina = keuze uit 4 opleidingen (MI niveau 2, ST niveau 3, SE en SD niveau 4). Alleen MI heeft al een pagina (`mi/`); de rest staat op "Binnenkort".
+
 | Opleiding | Wanneer | Les |
 | --- | --- | --- |
 | Medewerker ICT (niveau 2) | Periode 1 · week 1 | [Meten en eenheden](https://marcelteraa.github.io/rekenen/meten-en-eenheden/) |
