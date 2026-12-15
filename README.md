@@ -32,5 +32,6 @@ Startpagina = keuze uit 4 opleidingen (MI niveau 2, ST niveau 3, SE en SD niveau
 | Medewerker ICT (niveau 2) | Oriëntatie 2D en 3D · les 4 | [Kubieke inhoud](https://marcelteraa.github.io/rekenen/kubieke-inhoud/) |
 | Medewerker ICT (niveau 2) | Verhoudingen · les 1 | [Verhoudingen 1](https://marcelteraa.github.io/rekenen/verhoudingen-1/) |
 | Medewerker ICT (niveau 2) | Verhoudingen · les 2 | [Verhoudingen 2](https://marcelteraa.github.io/rekenen/verhoudingen-2/) |
+| Medewerker ICT (niveau 2) | Procenten gebruiken · les 1 | [Procenten](https://marcelteraa.github.io/rekenen/procenten/) |
 
 De vorige lesintro's (periode 2, verwijderd 15-12-2026) staan in de git-geschiedenis (commit ae65a58).

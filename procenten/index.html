@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procenten – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/les.css?v=6">
+<link rel="icon" href="../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../assets/logo.js"></script>
+<script>
+/* Les: Procenten · Medewerker ICT niveau 2 · Procenten gebruiken les 1
+   ffRekenen: MBO niveau 2 › Procenten gebruiken › Procenten */
+
+// Serverschijf 2000 GB, 85% vol, alarm bij 90%
+const SCHIJF = (() => {
+  const x0 = 30, w = 580, X = p => x0 + w * p / 100;
+  return `<svg viewBox="0 0 640 170" width="100%" role="img" aria-label="Serverschijf van 2000 GB is voor 85 procent vol. Bij 90 procent gaat een alarm af.">
+    <text x="${x0}" y="26" font-size="18" font-weight="600" fill="#1E2426">Schijf D: · 2000 GB</text>
+    <rect x="${x0}" y="44" width="${w}" height="54" rx="12" fill="#FBF8F2" stroke="#53666B" stroke-width="2"/>
+    <rect x="${x0}" y="44" width="${w * 0.85}" height="54" rx="12" fill="#FF996E"/>
+    <text x="${X(42)}" y="79" text-anchor="middle" font-size="22" font-weight="700" fill="#1E2426">85% vol</text>
+    <line x1="${X(90)}" y1="34" x2="${X(90)}" y2="108" stroke="#FF5900" stroke-width="3" stroke-dasharray="6 5"/>
+    <text x="${X(90)}" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="#D2652A">⚠ alarm bij 90%</text>
+    <text x="${x0}" y="160" font-size="15" fill="#53666B">0%</text>
+    <text x="${x0 + w}" y="160" text-anchor="end" font-size="15" fill="#53666B">100% = 2000 GB</text>
+  </svg>`;
+})();
+
+window.LES = {
+  opleiding: "Medewerker ICT (niveau 2)",
+  wanneer: "Procenten gebruiken · les 1",
+  titel: "Procenten",
+  terug: "../mi/",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoe lang houdt je laptop het nog vol?</h1>
+      <div class="rij">
+        <div class="kaart"><p class="zacht" style="margin:0">Met een volle accu (100%)</p><p style="font-size:2em;font-weight:700;margin:0">6 uur</p></div>
+        <div class="kaart"><p class="zacht" style="margin:0">Je accu staat nu op</p><p style="font-size:2em;font-weight:700;margin:0">50%</p></div>
+      </div>
+      <p style="margin-top:22px;font-size:1.15em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes">
+        <button class="keuze" data-uitleg="50% is de helft, niet een tiende.">nog 30 minuten</button>
+        <button class="keuze" data-goed data-uitleg="Ja! 50% = de helft. De helft van 6 uur = 3 uur.">nog 3 uur</button>
+        <button class="keuze" data-uitleg="5 uur zou meer dan 80% zijn. 50% is precies de helft.">nog 5 uur</button>
+      </div>
+      <div class="terug"></div>` },
+
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">1% van € 300 = …</p><p class="zacht">1% = gedeeld door 100</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>300 : 100 = € 3</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">10% van € 80 = …</p><p class="zacht">10% = gedeeld door 10</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>80 : 10 = € 8</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">25% van 200 GB = …</p><p class="zacht">25% = een kwart = gedeeld door 4</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>200 : 4 = 50 GB</div></div>
+      </div>` },
+
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>De server loopt vol</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #1362</span><span>Monitoring</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">De bestandsserver meldt: schijf D: is <b>85% vol</b>. Bij <b>90%</b> gaat er een alarm af bij beheer.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:10px 14px">${SCHIJF}</div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel GB is 1%?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>2000 : 100 = 20 GB</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel GB is al gebruikt?</b> (85%)</p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>85 × 20 = 1700 GB</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Hoeveel GB mag er nog bij tot het alarm?</b></p>
+            <div class="keuzes">
+              <button class="keuze" data-uitleg="5 is het verschil in procenten. Hoeveel GB is 5%?">5 GB</button>
+              <button class="keuze" data-goed data-uitleg="Goed! 90% − 85% = 5%. 5 × 20 GB = 100 GB.">100 GB</button>
+              <button class="keuze" data-uitleg="300 GB is wat er vrij is tot 100%. Het alarm gaat al af bij 90%.">300 GB</button>
+            </div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 2 › Procenten gebruiken</div>
+          <h2 style="margin-top:6px">Procenten</h2>
+          <ol class="onderdelen kolom2">
+            <li><span>1</span>100% is het geheel</li>
+            <li><span>2</span>1% is een honderdste deel van het geheel</li>
+            <li><span>3</span>10% 25% 50% 100%</li>
+            <li><span>4</span>Rekenen met %</li>
+          </ol>
+          <p class="zacht" style="margin:14px 0 16px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo2/re_mbo2_d4/re_mbo2_d4_c01" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>100% = het geheel · 1% = <b>: 100</b></p>
+          <p>10% = <b>: 10</b> · 25% = <b>: 4</b> · 50% = <b>: 2</b></p>
+          <p style="margin:0">Lastig percentage? Reken eerst 1% uit.</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../assets/les.js?v=2"></script>
+<script src="../colofon.js" data-doel="#fase"></script>
+</body>
+</html>
