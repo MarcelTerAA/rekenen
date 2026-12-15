@@ -1,10 +1,23 @@
 # Rekenen
 
-Rekenlessen – ICT & Design College, Ter AA Helmond.
+Rekenlessen – ICT & Design College, Ter AA Helmond. Huisstijl Ter AA (Poppins, #EFA242), zelfde basis als ai-keuzedelen.
 
 Online: https://marcelteraa.github.io/rekenen/
 
-De vorige lesintro's (periode 2, week 1–6, MI en ST) zijn op 15-12-2026 verwijderd om opnieuw te beginnen.
-Ze zijn terug te halen uit de git-geschiedenis (commit ae65a58).
+## Opzet van een les
 
-`colofon.js` en `mobiel.js` (leesmodus telefoon) zijn bewaard voor de nieuwe pagina's.
+Elke les heeft vier fases: **Teaser → Opwarmen (3 vragen) → Samen oefenen (ICT-voorbeeld) → Aan de slag in ffRekenen** (met link).
+
+- Een les = één map met `index.html` die `window.LES` vult en `assets/les.js` laadt.
+- Stijl: `assets/les.css`, logo: `assets/logo.js`.
+- In de fase-html: `<button class="toon">` + `<div class="antwoord" hidden>` toont een antwoord; `.keuzes` met `.keuze` (`data-goed`, `data-uitleg`) + `<div class="terug">` geeft directe feedback.
+- Bediening: pijltjes ← →, of de knoppen onderin. `#1`–`#4` in de URL opent een fase.
+- Nieuwe les: kopieer een lesmap, pas `LES` aan en zet een tegel op `index.html`.
+
+## Lessen
+
+| Opleiding | Wanneer | Les |
+| --- | --- | --- |
+| Medewerker ICT (niveau 2) | Periode 1 · week 1 | [Meten en eenheden](https://marcelteraa.github.io/rekenen/meten-en-eenheden/) |
+
+De vorige lesintro's (periode 2, verwijderd 15-12-2026) staan in de git-geschiedenis (commit ae65a58).

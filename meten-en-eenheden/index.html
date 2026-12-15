@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meten en eenheden – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/les.css?v=2">
+<link rel="icon" href="../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../assets/logo.js"></script>
+<script>
+/* Les: Meten en eenheden · Medewerker ICT niveau 2 · periode 1 week 1
+   ffRekenen: MBO niveau 2 › Grootheden en eenheden › Meten en eenheden */
+
+// Rolmaat 100–150 cm, kabel eindigt bij 135 cm
+const ROLMAAT = (() => {
+  const x = cm => 30 + (cm - 100) * 16;
+  let t = '';
+  for (let cm = 100; cm <= 150; cm++) {
+    const h = cm % 10 === 0 ? 34 : cm % 5 === 0 ? 24 : 14;
+    t += `<line x1="${x(cm)}" y1="96" x2="${x(cm)}" y2="${96 + h}" stroke="#1E2426" stroke-width="${cm % 10 === 0 ? 2 : 1.2}"/>`;
+    if (cm % 10 === 0) t += `<text x="${x(cm)}" y="${96 + 58}" text-anchor="middle" font-size="20" font-weight="600" fill="#1E2426">${cm}</text>`;
+  }
+  const k = x(135);
+  return `<svg viewBox="0 0 880 190" width="100%" role="img" aria-label="Rolmaat van 100 tot 150 centimeter, de kabel eindigt bij 135">
+    <rect x="10" y="92" width="860" height="78" rx="10" fill="#FADE29" stroke="#CD963C" stroke-width="2"/>
+    ${t}
+    <text x="864" y="126" text-anchor="end" font-size="15" fill="#53666B">cm</text>
+    <path d="M10 40 H${k - 26}" stroke="#6698AD" stroke-width="12" stroke-linecap="round"/>
+    <rect x="${k - 30}" y="26" width="30" height="28" rx="4" fill="#B2C6D3" stroke="#53666B" stroke-width="2"/>
+    <line x1="${k}" y1="20" x2="${k}" y2="132" stroke="#FF5900" stroke-width="3" stroke-dasharray="6 5"/>
+    <text x="${k + 10}" y="46" font-size="17" fill="#53666B">netwerkkabel</text>
+  </svg>`;
+})();
+
+window.LES = {
+  opleiding: "Medewerker ICT (niveau 2)",
+  wanneer: "Periode 1 · week 1",
+  titel: "Meten en eenheden",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Is deze kabel lang genoeg?</h1>
+      <div class="rij">
+        <div class="kaart"><p class="zacht" style="margin:0">Je collega vraagt om een kabel van</p><p style="font-size:2em;font-weight:700;margin:0">250 cm</p></div>
+        <div class="kaart"><p class="zacht" style="margin:0">In de kast ligt een kabel van</p><p style="font-size:2em;font-weight:700;margin:0">3 m</p></div>
+      </div>
+      <p style="margin-top:22px;font-size:1.15em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes">
+        <button class="keuze" data-goed data-uitleg="Ja! 3 m = 300 cm. En 300 cm is meer dan 250 cm.">Ja, lang genoeg</button>
+        <button class="keuze" data-uitleg="Kijk goed naar de eenheden: <b>m</b> en <b>cm</b>. 3 m = 300 cm.">Nee, te kort</button>
+      </div>
+      <div class="terug"></div>` },
+
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">De lengte van een netwerkkabel meet je in …</p><p class="zacht">meter, kilogram of liter?</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>meter (m)</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">1 meter = … centimeter</p><p class="zacht">Denk aan een liniaal.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1 m = 100 cm</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Een laptop weegt 1,5 kg. Hoeveel gram is dat?</p><p class="zacht">1 kg = 1000 g</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1500 g</div></div>
+      </div>` },
+
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Een nieuwe werkplek aansluiten</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #1042</span><span>Lokaal B1.08</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Er komt een pc bij. Die moet met een netwerkkabel naar het netwerkpunt in de muur.
+            Jij meet de afstand met een rolmaat.</p>
+          </div>
+          <div class="kaart" style="margin-top:14px;padding:12px 14px">${ROLMAAT}</div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Lees de rolmaat af.</b> Hoeveel cm is het?</p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>135 cm</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel meter is dat?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>100 cm = 1 m, dus 135 cm = 1,35 m</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Welke kabel pak je uit de kast?</b></p>
+            <div class="keuzes">
+              <button class="keuze" data-uitleg="1 m = 100 cm. Dat is korter dan 135 cm.">1 m</button>
+              <button class="keuze" data-goed data-uitleg="Goed! 2 m = 200 cm. Lang genoeg, en niet veel over.">2 m</button>
+              <button class="keuze" data-uitleg="Hij past wel, maar je houdt 3,65 m over. Rommel onder het bureau.">5 m</button>
+            </div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 2 › Grootheden en eenheden</div>
+          <h2 style="margin-top:6px">Meten en eenheden</h2>
+          <ol class="onderdelen">
+            <li><span>1</span>Standaardeenheden</li>
+            <li><span>2</span>Kleinere meeteenheden</li>
+            <li><span>3</span>Meters aflezen</li>
+          </ol>
+          <p class="zacht" style="margin:14px 0 16px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo2/re_mbo2_d1/re_mbo2_d1_c01" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>1 m = <span class="eenheid">100 cm</span></p>
+          <p>1 kg = <span class="eenheid">1000 g</span></p>
+          <p style="margin:0">Zet altijd de eenheid achter je antwoord:<br><b>135 cm</b>, niet 135.</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../assets/les.js?v=1"></script>
+<script src="../colofon.js" data-doel="#fase"></script>
+</body>
+</html>
