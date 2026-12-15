@@ -174,3 +174,15 @@ a.tegel:hover{border-color:var(--basis);transform:translateY(-2px)}
 .k1{order:1}.k2{order:2}.k3{order:3}.k4{order:4}.k5{order:5}
 @media (max-width:1000px){.okaarten{grid-template-columns:1fr 1fr}.kol{display:contents}}
 @media (max-width:640px){.okaarten{grid-template-columns:1fr}.overzicht .hero .grootA{display:none}}
+/* overzicht: 5 onderdelen naast elkaar op brede schermen */
+.orij{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.okop .aantal{position:static;padding:1px 8px;font-size:11px}
+.okop h2{margin:6px 0 0}
+@media (min-width:1200px){
+  .okaarten{grid-template-columns:repeat(5,1fr);gap:12px}
+  .kol{display:contents}
+  .okop{padding:12px 14px;min-height:126px;box-sizing:border-box}
+  .okop h2{font-size:1em}
+  .lessen{padding:6px 4px 8px}
+  .lessen a{padding:4px 8px;gap:9px;font-size:.92em;line-height:1.3}
+}
