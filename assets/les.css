@@ -145,3 +145,20 @@ a.tegel:hover{border-color:var(--basis);transform:translateY(-2px)}
 .vtabel thead th{background:var(--tekst);color:#fff;font-size:.8em;text-align:center}
 .vtabel thead th:first-child{text-align:left}
 .tegel.d5 .bovenbalk{background:var(--m-blauw)} .tegel.d5 .code{color:var(--d-grijs)}
+/* compact overzicht: lessen per onderdeel op één rij */
+main.compact{padding-top:18px}
+.compact .hero{padding:12px 26px;margin-bottom:4px;border-radius:20px}
+.compact .hero h1{font-size:1.9em;margin:2px 0 0}
+.compact .hero p{margin:0;font-size:.9em}
+.compact .hero .grootA{width:110px;bottom:-18px;right:-14px}
+.compact .onderdeel{padding:9px 0 11px;border-top:1.5px solid var(--lijn)}
+.compact .hero + .onderdeel{border-top:0}
+.compact .groep{margin:0 0 6px}
+.compact .tegels{grid-template-columns:repeat(6,1fr);gap:10px}
+.compact .tegel{padding:0 12px 9px;border-radius:12px;line-height:1.25}
+.compact .tegel .bovenbalk{height:4px;margin:0 -12px 8px}
+.compact .tegel .code{font-size:10.5px;margin-right:6px}
+.compact .tegel h2{display:inline;font-size:15px;line-height:1.3}
+.compact .tegel p,.compact .tegel .ga{display:none}
+@media (max-width:1000px){.compact .tegels{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.compact .tegels{grid-template-columns:1fr 1fr}.compact .hero .grootA{display:none}}
