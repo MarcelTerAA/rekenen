@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gewicht – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/les.css?v=3">
+<link rel="icon" href="../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../assets/logo.js"></script>
+<script>
+/* Les: Gewicht · Medewerker ICT niveau 2 · periode 1 week 3
+   ffRekenen: MBO niveau 2 › Grootheden en eenheden › Gewicht */
+
+// Weegschaal met laptop, display 1,850 kg
+const WEEGSCHAAL = `<svg viewBox="0 0 640 210" width="100%" role="img" aria-label="Weegschaal met een laptop erop, het scherm toont 1,850 kilogram">
+  <path d="M250 40 L390 40 L395 118 L245 118 Z" fill="#B2C6D3" stroke="#53666B" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="262" y="52" width="116" height="56" rx="4" fill="#6698AD"/>
+  <path d="M215 118 H425 L415 132 H225 Z" fill="#53666B"/>
+  <rect x="150" y="132" width="340" height="18" rx="6" fill="#E4E1DA" stroke="#53666B" stroke-width="2"/>
+  <rect x="170" y="150" width="300" height="50" rx="10" fill="#FBF8F2" stroke="#53666B" stroke-width="2"/>
+  <rect x="245" y="158" width="150" height="34" rx="6" fill="#1E2426"/>
+  <text x="320" y="183" text-anchor="middle" font-size="22" font-weight="700" fill="#90F87B" font-family="Consolas,monospace">1,850 kg</text>
+</svg>`;
+
+window.LES = {
+  opleiding: "Medewerker ICT (niveau 2)",
+  wanneer: "Periode 1 · week 3",
+  titel: "Gewicht",
+  terug: "../mi/",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Wat is zwaarder?</h1>
+      <div class="rij">
+        <div class="kaart"><p class="zacht" style="margin:0">Een laptop van</p><p style="font-size:2em;font-weight:700;margin:0">1,8 kg</p></div>
+        <div class="kaart"><p class="zacht" style="margin:0">Een monitor van</p><p style="font-size:2em;font-weight:700;margin:0">3500 g</p></div>
+      </div>
+      <p style="margin-top:22px;font-size:1.15em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes">
+        <button class="keuze" data-uitleg="Kijk goed naar de eenheden: <b>kg</b> en <b>g</b>. 1,8 kg = 1800 g.">De laptop</button>
+        <button class="keuze" data-goed data-uitleg="Ja! 3500 g = 3,5 kg. Dat is meer dan 1,8 kg.">De monitor</button>
+      </div>
+      <div class="terug"></div>` },
+
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">1 kg = … g</p><p class="zacht">Kilo betekent duizend.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1 kg = 1000 g</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">1 g = … mg</p><p class="zacht">Milli betekent een duizendste.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1 g = 1000 mg</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">2,4 kg = … g</p><p class="zacht">Keer 1000: de komma 3 plaatsen naar rechts.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>2,4 kg = 2400 g</div></div>
+      </div>` },
+
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Laptops opsturen voor reparatie</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #1103</span><span>Servicedesk</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Laptops met oplader gaan in één doos naar de leverancier. De doos mag maximaal <b>10 kg</b> wegen. Eén oplader weegt <b>350 g</b>.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:10px 14px">${WEEGSCHAAL}</div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Lees de weegschaal af.</b> Hoeveel gram weegt de laptop?</p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>1,850 kg = 1850 g</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Laptop + oplader samen?</b> In g en in kg.</p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>1850 + 350 = 2200 g = 2,2 kg</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Hoeveel sets mogen in de doos?</b> (max. 10 kg)</p>
+            <div class="keuzes">
+              <button class="keuze" data-uitleg="Mag, maar er past er nog één bij: 3 × 2,2 = 6,6 kg.">3</button>
+              <button class="keuze" data-goed data-uitleg="Goed! 4 × 2,2 = 8,8 kg. Een vijfde maakt 11 kg: te zwaar.">4</button>
+              <button class="keuze" data-uitleg="5 × 2,2 = 11 kg. Dat is meer dan 10 kg.">5</button>
+            </div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 2 › Grootheden en eenheden</div>
+          <h2 style="margin-top:6px">Gewicht</h2>
+          <ol class="onderdelen">
+            <li><span>1</span>Wegen en meeteenheden</li>
+            <li><span>2</span>Gewicht met komma</li>
+            <li><span>3</span>Rekenen met kilogram en gram</li>
+            <li><span>4</span>Rekenen met gram en milligram</li>
+          </ol>
+          <p class="zacht" style="margin:14px 0 16px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo2/re_mbo2_d1/re_mbo2_d1_c03" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>1 kg = <span class="eenheid">1000 g</span></p>
+          <p>1 g = <span class="eenheid">1000 mg</span></p>
+          <p style="margin:0">kg → g: keer 1000<br>g → kg: gedeeld door 1000</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../assets/les.js?v=1"></script>
+<script src="../colofon.js" data-doel="#fase"></script>
+</body>
+</html>
