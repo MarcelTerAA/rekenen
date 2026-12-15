@@ -18,13 +18,17 @@ Elke les heeft vier fases: **Teaser → Opwarmen (3 vragen) → Samen oefenen (I
 
 Startpagina = keuze uit 4 opleidingen (MI niveau 2, ST niveau 3, SE en SD niveau 4). Alleen MI heeft al een pagina (`mi/`); de rest staat op "Binnenkort".
 
-| Opleiding | Wanneer | Les |
+| Opleiding | Onderwerp (ffRekenen) | Les |
 | --- | --- | --- |
-| Medewerker ICT (niveau 2) | Periode 1 · week 1 | [Meten en eenheden](https://marcelteraa.github.io/rekenen/meten-en-eenheden/) |
-| Medewerker ICT (niveau 2) | Periode 1 · week 2 | [Lengte](https://marcelteraa.github.io/rekenen/lengte/) |
-| Medewerker ICT (niveau 2) | Periode 1 · week 3 | [Gewicht](https://marcelteraa.github.io/rekenen/gewicht/) |
-| Medewerker ICT (niveau 2) | Periode 1 · week 4 | [Inhoud](https://marcelteraa.github.io/rekenen/inhoud/) |
-| Medewerker ICT (niveau 2) | Periode 1 · week 5 | [Tijd](https://marcelteraa.github.io/rekenen/tijd/) |
-| Medewerker ICT (niveau 2) | Periode 1 · week 6 | [Gekoppelde grootheden](https://marcelteraa.github.io/rekenen/gekoppelde-grootheden/) |
+| Medewerker ICT (niveau 2) | Grootheden en eenheden · les 1 | [Meten en eenheden](https://marcelteraa.github.io/rekenen/meten-en-eenheden/) |
+| Medewerker ICT (niveau 2) | Grootheden en eenheden · les 2 | [Lengte](https://marcelteraa.github.io/rekenen/lengte/) |
+| Medewerker ICT (niveau 2) | Grootheden en eenheden · les 3 | [Gewicht](https://marcelteraa.github.io/rekenen/gewicht/) |
+| Medewerker ICT (niveau 2) | Grootheden en eenheden · les 4 | [Inhoud](https://marcelteraa.github.io/rekenen/inhoud/) |
+| Medewerker ICT (niveau 2) | Grootheden en eenheden · les 5 | [Tijd](https://marcelteraa.github.io/rekenen/tijd/) |
+| Medewerker ICT (niveau 2) | Grootheden en eenheden · les 6 | [Gekoppelde grootheden](https://marcelteraa.github.io/rekenen/gekoppelde-grootheden/) |
+| Medewerker ICT (niveau 2) | Oriëntatie 2D en 3D · les 1 | [2D/3D](https://marcelteraa.github.io/rekenen/2d-3d/) |
+| Medewerker ICT (niveau 2) | Oriëntatie 2D en 3D · les 2 | [Oppervlakte 1](https://marcelteraa.github.io/rekenen/oppervlakte-1/) |
+| Medewerker ICT (niveau 2) | Oriëntatie 2D en 3D · les 3 | [Oppervlakte 2](https://marcelteraa.github.io/rekenen/oppervlakte-2/) |
+| Medewerker ICT (niveau 2) | Oriëntatie 2D en 3D · les 4 | [Kubieke inhoud](https://marcelteraa.github.io/rekenen/kubieke-inhoud/) |
 
 De vorige lesintro's (periode 2, verwijderd 15-12-2026) staan in de git-geschiedenis (commit ae65a58).

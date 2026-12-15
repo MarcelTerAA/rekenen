@@ -128,3 +128,6 @@ a.tegel:hover{border-color:var(--basis);transform:translateY(-2px)}
 .tegel.binnenkort{opacity:.55}
 .tegel.binnenkort .ga{color:var(--zacht);font-weight:500}
 .tegel.binnenkort:hover{border-color:var(--lijn);transform:none}
+.tegel.d2 .bovenbalk{background:var(--m-groen)} .tegel.d2 .code{color:var(--d-groen)}
+.onderdelen.kolom2{grid-template-columns:1fr 1fr}
+@media (max-width:700px){.onderdelen.kolom2{grid-template-columns:1fr}}

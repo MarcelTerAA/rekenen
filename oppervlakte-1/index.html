@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oppervlakte 1 – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/les.css?v=4">
+<link rel="icon" href="../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../assets/logo.js"></script>
+<script>
+/* Les: Oppervlakte 1 · Medewerker ICT niveau 2 · Oriëntatie in de twee- en driedimensionale wereld les 2
+   ffRekenen: MBO niveau 2 › Oriëntatie in de twee- en driedimensionale wereld › Oppervlakte 1 */
+
+// Kantoor 18 m × 12 m met raster van 1 m
+const KANTOOR = (() => {
+  const s = 26, x0 = 70, y0 = 20;
+  let t = '';
+  for (let c = 1; c < 18; c++) t += `<line x1="${x0 + c * s}" y1="${y0}" x2="${x0 + c * s}" y2="${y0 + 12 * s}" stroke="#E4E1DA" stroke-width="1"/>`;
+  for (let r = 1; r < 12; r++) t += `<line x1="${x0}" y1="${y0 + r * s}" x2="${x0 + 18 * s}" y2="${y0 + r * s}" stroke="#E4E1DA" stroke-width="1"/>`;
+  return `<svg viewBox="0 0 620 370" width="100%" style="max-height:220px" role="img" aria-label="Open kantoor van 18 meter bij 12 meter, met een raster van vierkante meters">
+    <rect x="${x0}" y="${y0}" width="${18 * s}" height="${12 * s}" fill="#fff"/>
+    ${t}
+    <rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="#A6EBC7"/>
+    <rect x="${x0}" y="${y0}" width="${18 * s}" height="${12 * s}" fill="none" stroke="#1E2426" stroke-width="4"/>
+    <text x="${x0 + 9 * s}" y="${y0 + 12 * s + 30}" text-anchor="middle" font-size="22" font-weight="700" fill="#1E2426">18 m</text>
+    <text x="${x0 - 14}" y="${y0 + 6 * s + 8}" text-anchor="end" font-size="22" font-weight="700" fill="#1E2426">12 m</text>
+    <text x="${x0 + s + 8}" y="${y0 + 19}" font-size="14" fill="#3D6B52">= 1 m²</text>
+  </svg>`;
+})();
+
+window.LES = {
+  opleiding: "Medewerker ICT (niveau 2)",
+  wanneer: "Oriëntatie 2D en 3D · les 2",
+  titel: "Oppervlakte 1",
+  terug: "../mi/",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Wat is groter?</h1>
+      <div class="rij">
+        <div class="kaart"><p class="zacht" style="margin:0">Een voetbalveld</p><p style="font-size:2em;font-weight:700;margin:0">105 m × 68 m</p></div>
+        <div class="kaart"><p class="zacht" style="margin:0">Een stuk grond van</p><p style="font-size:2em;font-weight:700;margin:0">1 hectare</p></div>
+      </div>
+      <p style="margin-top:22px;font-size:1.15em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes">
+        <button class="keuze" data-uitleg="Een voetbalveld is ongeveer 7000 m². 1 hectare is 10 000 m².">Het voetbalveld</button>
+        <button class="keuze" data-goed data-uitleg="Ja! 1 ha = 100 m × 100 m = 10 000 m². Een voetbalveld is ongeveer 7000 m².">De hectare</button>
+      </div>
+      <div class="terug"></div>` },
+
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Een lokaal is 8 m bij 6 m. Hoeveel m²?</p><p class="zacht">lengte × breedte</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>8 × 6 = 48 m²</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">1 hectare = … m²</p><p class="zacht">Een vierkant van 100 m bij 100 m.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1 ha = 10 000 m²</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">1 km² = … hectare</p><p class="zacht">1 km × 1 km = 1000 m × 1000 m</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1 km² = 100 ha</div></div>
+      </div>` },
+
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Wifi in het nieuwe kantoor</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #1233</span><span>Klant · verhuizing</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Wij verhuizen naar een open kantoor van <b>18 m bij 12 m</b>. De leverancier zegt: reken <b>1 access point per 100 m²</b>.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:10px 14px">${KANTOOR}</div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel m² is het kantoor?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>18 × 12 = 216 m²</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel keer past 100 m² erin?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>216 : 100 = 2,16</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Hoeveel access points bestel je?</b></p>
+            <div class="keuzes">
+              <button class="keuze" data-uitleg="2 access points = 200 m². Dan heeft 16 m² geen goede wifi.">2</button>
+              <button class="keuze" data-goed data-uitleg="Goed! 2,16 rond je hier naar boven af: 3 access points.">3</button>
+              <button class="keuze" data-uitleg="Dat is 216 : 10. Het is 1 per 100 m².">22</button>
+            </div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 2 › Oriëntatie in de twee- en driedimensionale wereld</div>
+          <h2 style="margin-top:6px">Oppervlakte 1</h2>
+          <ol class="onderdelen">
+            <li><span>1</span>Oppervlakte en vierkante meters</li>
+            <li><span>2</span>Vierkante kilometers en hectares</li>
+          </ol>
+          <p class="zacht" style="margin:14px 0 16px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo2/re_mbo2_d2/re_mbo2_d2_c02" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Oppervlakte = lengte × breedte</p>
+          <p>1 ha = <span class="eenheid">10 000 m²</span></p>
+          <p>1 km² = <span class="eenheid">100 ha</span></p>
+          <p style="margin:0">Oppervlakte in <b>m²</b>, lengte in <b>m</b>.</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../assets/les.js?v=2"></script>
+<script src="../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

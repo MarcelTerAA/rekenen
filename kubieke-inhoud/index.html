@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubieke inhoud – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/les.css?v=4">
+<link rel="icon" href="../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../assets/logo.js"></script>
+<script>
+/* Les: Kubieke inhoud · Medewerker ICT niveau 2 · Oriëntatie in de twee- en driedimensionale wereld les 4
+   ffRekenen: MBO niveau 2 › Oriëntatie in de twee- en driedimensionale wereld › Kubieke inhoud */
+
+// Pc-kast als balk: 2 dm breed, 4 dm diep, 5 dm hoog
+const PCKAST = `<svg viewBox="0 0 480 300" width="100%" style="max-height:240px" role="img" aria-label="Pc-kast als balk: 2 decimeter breed, 4 decimeter diep en 5 decimeter hoog">
+  <path d="M150 80 L230 80 L330 20 L250 20 Z" fill="#E4E1DA" stroke="#53666B" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M230 80 L330 20 L330 220 L230 280 Z" fill="#B2C6D3" stroke="#53666B" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="150" y="80" width="80" height="200" fill="#FBF8F2" stroke="#53666B" stroke-width="3"/>
+  <circle cx="190" cy="110" r="9" fill="none" stroke="#53666B" stroke-width="3"/>
+  <rect x="165" y="140" width="50" height="8" rx="2" fill="#E4E1DA"/>
+  <text x="190" y="304" text-anchor="middle" font-size="19" font-weight="700" fill="#1E2426" dy="-4">2 dm</text>
+  <text x="138" y="186" text-anchor="end" font-size="19" font-weight="700" fill="#1E2426">5 dm</text>
+  <text x="300" y="258" font-size="19" font-weight="700" fill="#1E2426">4 dm</text>
+</svg>`;
+
+window.LES = {
+  opleiding: "Medewerker ICT (niveau 2)",
+  wanneer: "Oriëntatie 2D en 3D · les 4",
+  titel: "Kubieke inhoud",
+  terug: "../mi/",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoeveel past erin?</h1>
+      <p style="font-size:1.15em">Een doosje is <b>1 dm lang, 1 dm breed en 1 dm hoog</b>. Dat is 10 cm bij 10 cm bij 10 cm.<br>Hoeveel water past erin?</p>
+      <p style="margin-top:18px;font-size:1.15em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes">
+        <button class="keuze" data-uitleg="Te weinig. Een flesje van 100 ml is veel kleiner.">100 ml</button>
+        <button class="keuze" data-goed data-uitleg="Ja! 1 dm³ = 1 liter. Precies een pak melk.">1 liter</button>
+        <button class="keuze" data-uitleg="Te veel. 10 liter is een emmer.">10 liter</button>
+      </div>
+      <div class="terug"></div>` },
+
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">1 dm³ = … liter</p><p class="zacht">Denk aan de teaser.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1 dm³ = 1 l</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">1 m³ = … dm³</p><p class="zacht">10 × 10 × 10</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1 m³ = 1000 dm³ = 1000 l</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">1 cc = 1 cm³ = … ml</p><p class="zacht">cc zie je bij brommers en spuitjes.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1 cc = 1 ml</div></div>
+      </div>` },
+
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Oude pc's opruimen</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #1286</span><span>Magazijn</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Oude pc-kasten gaan in een container van <b>1 m³</b> naar de recycling. Zo groot is één pc-kast:</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:10px 14px">${PCKAST}</div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Wat is de inhoud van één pc-kast?</b> In dm³ en liter.</p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>2 × 4 × 5 = 40 dm³ = 40 l</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>1 m³ = … dm³</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>1 m³ = 1000 dm³</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Hoeveel pc-kasten passen er maximaal in?</b></p>
+            <div class="keuzes">
+              <button class="keuze" data-uitleg="Dan reken je met 100 dm³ in 1 m³. Het is 1000 dm³.">2,5</button>
+              <button class="keuze" data-goed data-uitleg="Goed! 1000 : 40 = 25 pc-kasten (als je ze heel netjes stapelt).">25</button>
+              <button class="keuze" data-uitleg="Dat zou 10 000 dm³ zijn. 1 m³ = 1000 dm³.">250</button>
+            </div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 2 › Oriëntatie in de twee- en driedimensionale wereld</div>
+          <h2 style="margin-top:6px">Kubieke inhoud</h2>
+          <ol class="onderdelen">
+            <li><span>1</span>Liters en kubieke decimeters</li>
+            <li><span>2</span>Kubieke meters</li>
+            <li><span>3</span>cc en milliliters</li>
+          </ol>
+          <p class="zacht" style="margin:14px 0 16px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo2/re_mbo2_d2/re_mbo2_d2_c04" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Inhoud = lengte × breedte × hoogte</p>
+          <p>1 dm³ = <span class="eenheid">1 l</span> · 1 m³ = <span class="eenheid">1000 l</span></p>
+          <p style="margin:0">1 cm³ = 1 cc = <span class="eenheid">1 ml</span></p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../assets/les.js?v=2"></script>
+<script src="../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

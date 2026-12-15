@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oppervlakte 2 – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/les.css?v=4">
+<link rel="icon" href="../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../assets/logo.js"></script>
+<script>
+/* Les: Oppervlakte 2 · Medewerker ICT niveau 2 · Oriëntatie in de twee- en driedimensionale wereld les 3
+   ffRekenen: MBO niveau 2 › Oriëntatie in de twee- en driedimensionale wereld › Oppervlakte 2 */
+
+// L-vormige serverruimte: 8 m × 6 m, rechtsboven 3 m × 2 m eruit. Hulplijn op 5 m.
+const SERVERRUIMTE = (() => {
+  const s = 40, x0 = 80, y0 = 30, X = m => x0 + m * s, Y = m => y0 + m * s;
+  return `<svg viewBox="0 0 480 330" width="100%" style="max-height:225px" role="img" aria-label="L-vormige serverruimte: onder 8 meter, links 6 meter, boven 5 meter, dan 2 meter omlaag en 3 meter naar rechts, rechts 4 meter. Een stippellijn verdeelt de ruimte in deel A en deel B.">
+    <path d="M${X(0)} ${Y(0)} H${X(5)} V${Y(2)} H${X(8)} V${Y(6)} H${X(0)} Z" fill="#fff" stroke="#1E2426" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M${X(5)} ${Y(2)} V${Y(6)}" stroke="#FF5900" stroke-width="3" stroke-dasharray="9 7"/>
+    <text x="${X(2.5)}" y="${Y(3.2)}" text-anchor="middle" font-size="34" font-weight="700" fill="#26C373">A</text>
+    <text x="${X(6.5)}" y="${Y(4.2)}" text-anchor="middle" font-size="34" font-weight="700" fill="#9447F0">B</text>
+    <text x="${X(2.5)}" y="${Y(0) - 8}" text-anchor="middle" font-size="19" font-weight="700" fill="#1E2426">5 m</text>
+    <text x="${X(5) + 10}" y="${Y(1) + 6}" font-size="19" font-weight="700" fill="#1E2426">2 m</text>
+    <text x="${X(6.5)}" y="${Y(2) - 8}" text-anchor="middle" font-size="19" font-weight="700" fill="#1E2426">3 m</text>
+    <text x="${X(8) + 10}" y="${Y(4) + 6}" font-size="19" font-weight="700" fill="#1E2426">4 m</text>
+    <text x="${X(4)}" y="${Y(6) + 28}" text-anchor="middle" font-size="19" font-weight="700" fill="#1E2426">8 m</text>
+    <text x="${X(0) - 12}" y="${Y(3) + 6}" text-anchor="end" font-size="19" font-weight="700" fill="#1E2426">6 m</text>
+  </svg>`;
+})();
+
+window.LES = {
+  opleiding: "Medewerker ICT (niveau 2)",
+  wanneer: "Oriëntatie 2D en 3D · les 3",
+  titel: "Oppervlakte 2",
+  terug: "../mi/",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Omtrek of oppervlakte?</h1>
+      <p style="font-size:1.15em">Je legt een <b>kabelgoot langs alle muren</b> van een lokaal.<br>Wat moet je dan uitrekenen?</p>
+      <p style="margin-top:18px;font-size:1.15em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes">
+        <button class="keuze" data-goed data-uitleg="Ja! Langs de rand = omtrek, in meter. De vloer bedekken = oppervlakte, in m².">De omtrek</button>
+        <button class="keuze" data-uitleg="Oppervlakte is de hele vloer (m²). Een kabelgoot ligt alleen langs de rand.">De oppervlakte</button>
+      </div>
+      <div class="terug"></div>` },
+
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Rechthoek 7 m bij 4 m. Oppervlakte?</p><p class="zacht">lengte × breedte</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>7 × 4 = 28 m²</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Dezelfde rechthoek. Omtrek?</p><p class="zacht">Alle 4 de zijden bij elkaar.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>7 + 4 + 7 + 4 = 22 m</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Een vierkant van 5 m. Oppervlakte?</p><p class="zacht">Alle zijden even lang.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>5 × 5 = 25 m²</div></div>
+      </div>` },
+
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>De serverruimte inrichten</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #1259</span><span>Serverruimte</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">De L-vormige serverruimte krijgt een nieuwe antistatische vloer. Langs alle muren komt een kabelgoot.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:10px 14px">${SERVERRUIMTE}</div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hulplijn: hoe groot zijn A en B?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>A = 5 × 6 = 30 m² · B = 3 × 4 = 12 m²</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel m² vloer bestel je?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>30 + 12 = 42 m²</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Hoeveel meter kabelgoot?</b></p>
+            <div class="keuzes">
+              <button class="keuze" data-uitleg="Je mist muren. Tel alle 6: 5 + 2 + 3 + 4 + 8 + 6.">22 m</button>
+              <button class="keuze" data-goed data-uitleg="Goed! 5 + 2 + 3 + 4 + 8 + 6 = 28 m.">28 m</button>
+              <button class="keuze" data-uitleg="42 is de oppervlakte (m²). Een kabelgoot gaat langs de rand: de omtrek.">42 m</button>
+            </div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 2 › Oriëntatie in de twee- en driedimensionale wereld</div>
+          <h2 style="margin-top:6px">Oppervlakte 2</h2>
+          <ol class="onderdelen kolom2">
+            <li><span>1</span>Oppervlakte van rechthoeken</li>
+            <li><span>2</span>Hulplijnen trekken</li>
+            <li><span>3</span>Gecombineerde rechthoeken</li>
+            <li><span>4</span>Omtrek en oppervlakte</li>
+          </ol>
+          <p class="zacht" style="margin:14px 0 16px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo2/re_mbo2_d2/re_mbo2_d2_c03" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p><b>Omtrek</b> = de rand, in <span class="eenheid">m</span></p>
+          <p><b>Oppervlakte</b> = het vlak, in <span class="eenheid">m²</span></p>
+          <p style="margin:0">Rare vorm? Trek een hulplijn en maak er rechthoeken van.</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../assets/les.js?v=2"></script>
+<script src="../colofon.js" data-doel="#fase"></script>
+</body>
+</html>
