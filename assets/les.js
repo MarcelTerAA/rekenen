@@ -65,6 +65,8 @@
     if(e.key==='ArrowLeft' || e.key==='PageUp'){ e.preventDefault(); toon(nu-1); }
   });
 
+  window.addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if(n>0 && n-1 !== nu) toon(n-1); });
+
   const h = parseInt(location.hash.slice(1), 10);
   toon(h>0 ? h-1 : 0);
 })();

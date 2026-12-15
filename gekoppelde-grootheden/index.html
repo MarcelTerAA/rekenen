@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gekoppelde grootheden – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/les.css?v=3">
+<link rel="icon" href="../assets/a.svg" type="image/svg+xml">
+<style>
+  .vtabel{border-collapse:separate;border-spacing:0;width:100%;font-size:1.05em;text-align:center}
+  .vtabel th{font-weight:600;text-align:left;padding:10px 14px;background:var(--vlak);color:var(--zacht);font-size:.85em}
+  .vtabel td{padding:10px 14px;border-left:1.5px solid var(--lijn);font-weight:600}
+  .vtabel tr + tr td,.vtabel tr + tr th{border-top:1.5px solid var(--lijn)}
+  .vtabel td.vraag{color:var(--oranje)}
+  .vtabel caption{caption-side:top;text-align:left;font-size:.75em;color:var(--zacht);padding-bottom:6px}
+</style>
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../assets/logo.js"></script>
+<script>
+/* Les: Gekoppelde grootheden · Medewerker ICT niveau 2 · periode 1 week 6
+   ffRekenen: MBO niveau 2 › Grootheden en eenheden › Gekoppelde grootheden */
+
+const TABEL = `<table class="vtabel">
+  <caption>Verhoudingstabel · 50 MB per seconde</caption>
+  <tr><th>seconden</th><td>1</td><td>60</td><td class="vraag">?</td></tr>
+  <tr><th>MB</th><td>50</td><td class="vraag">?</td><td>9000</td></tr>
+</table>`;
+
+window.LES = {
+  opleiding: "Medewerker ICT (niveau 2)",
+  wanneer: "Periode 1 · week 6",
+  titel: "Gekoppelde grootheden",
+  terug: "../mi/",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoe lang duurt deze printopdracht?</h1>
+      <div class="rij">
+        <div class="kaart"><p class="zacht" style="margin:0">De printer print</p><p style="font-size:2em;font-weight:700;margin:0">30 pagina's per minuut</p></div>
+        <div class="kaart"><p class="zacht" style="margin:0">Jij print een verslag van</p><p style="font-size:2em;font-weight:700;margin:0">90 pagina's</p></div>
+      </div>
+      <p style="margin-top:22px;font-size:1.15em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes">
+        <button class="keuze" data-uitleg="In 1 minuut komen er 30 pagina's uit. Voor 90 heb je meer tijd nodig.">1 minuut</button>
+        <button class="keuze" data-goed data-uitleg="Ja! 30 per minuut: 30 + 30 + 30 = 90. Dus 3 minuten.">3 minuten</button>
+        <button class="keuze" data-uitleg="Dat is veel te lang. Elke minuut komen er al 30 pagina's uit.">30 minuten</button>
+      </div>
+      <div class="terug"></div>` },
+
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Benzine kost € 2 per liter. Wat kost 5 liter?</p><p class="zacht">Per = voor elke.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>5 × € 2 = € 10</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Je fietst 15 km per uur. Hoe ver kom je in 2 uur?</p><p class="zacht">km per uur = snelheid</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>2 × 15 = 30 km</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Een pak papier kost € 4. Wat kosten 3 pakken?</p><p class="zacht">Vast verband: elk pak even duur.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>3 × € 4 = € 12</div></div>
+      </div>` },
+
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Een back-up kopiëren</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #1184</span><span>Administratie</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">De back-up van <b>9000 MB</b> moet naar een externe schijf. De schijf schrijft <b>50 MB per seconde</b>. De collega vraagt: hoe lang duurt dat?</p>
+          </div>
+          <div class="kaart" style="margin-top:12px">${TABEL}</div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel MB in 1 minuut?</b> (60 seconden)</p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>60 × 50 = 3000 MB</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel seconden voor 9000 MB?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>9000 : 50 = 180 seconden</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Wat zeg je tegen de collega?</b></p>
+            <div class="keuzes">
+              <button class="keuze" data-goed data-uitleg="Goed! 180 s : 60 = 3 minuten.">3 minuten</button>
+              <button class="keuze" data-uitleg="180 is het aantal seconden. Reken nog om naar minuten.">180 minuten</button>
+              <button class="keuze" data-uitleg="Tijd telt per 60: 180 s is geen 18 minuten. 180 : 60 = ?">18 minuten</button>
+            </div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 2 › Grootheden en eenheden</div>
+          <h2 style="margin-top:6px">Gekoppelde grootheden</h2>
+          <ol class="onderdelen">
+            <li><span>1</span>Het woordje per</li>
+            <li><span>2</span>Vaste verbanden</li>
+          </ol>
+          <p class="zacht" style="margin:14px 0 16px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo2/re_mbo2_d1/re_mbo2_d1_c06" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p><b>per</b> = voor elke</p>
+          <p>€ 2 per liter · 30 pagina's per minuut · 50 MB per seconde</p>
+          <p style="margin:0">Twijfel? Zet het in een <b>verhoudingstabel</b>.</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../assets/les.js?v=2"></script>
+<script src="../colofon.js" data-doel="#fase"></script>
+</body>
+</html>
