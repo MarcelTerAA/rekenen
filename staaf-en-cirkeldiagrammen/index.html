@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staaf- en cirkeldiagrammen – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/les.css?v=7">
+<link rel="icon" href="../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../assets/logo.js"></script>
+<script>
+/* Les: Staaf- en cirkeldiagrammen · Medewerker ICT niveau 2 · Omgaan met kwantitatieve informatie les 2
+   ffRekenen: MBO niveau 2 › Omgaan met kwantitatieve informatie › Staaf- en cirkeldiagrammen */
+
+// Staafdiagram: tickets per dag
+const STAAF = (() => {
+  const data = [['ma', 34], ['di', 21], ['wo', 27], ['do', 19], ['vr', 12]];
+  const x0 = 60, y0 = 200, h = 4.6, bw = 70, gap = 30;
+  let t = '';
+  for (const v of [0, 10, 20, 30, 40]) {
+    t += `<line x1="${x0}" y1="${y0 - v * h}" x2="${x0 + 5 * (bw + gap)}" y2="${y0 - v * h}" stroke="#E4E1DA" stroke-width="1.5"/>
+      <text x="${x0 - 10}" y="${y0 - v * h + 6}" text-anchor="end" font-size="15" fill="#53666B">${v}</text>`;
+  }
+  data.forEach(([d, v], i) => {
+    const x = x0 + gap / 2 + i * (bw + gap);
+    t += `<rect x="${x}" y="${y0 - v * h}" width="${bw}" height="${v * h}" rx="6" fill="#6698AD"/>
+      <text x="${x + bw / 2}" y="${y0 + 24}" text-anchor="middle" font-size="17" font-weight="600" fill="#1E2426">${d}</text>`;
+  });
+  return `<svg viewBox="0 0 580 230" width="100%" style="max-height:240px" role="img" aria-label="Staafdiagram tickets per dag: maandag 34, dinsdag 21, woensdag 27, donderdag 19, vrijdag 12">
+    ${t}<line x1="${x0}" y1="${y0}" x2="${x0 + 5 * (bw + gap)}" y2="${y0}" stroke="#1E2426" stroke-width="2"/>
+    <text x="${x0 - 46}" y="20" font-size="14" fill="#53666B">tickets</text>
+  </svg>`;
+})();
+
+// Cirkeldiagram: tickets per onderwerp
+const CIRKEL = (() => {
+  const data = [['Wachtwoord', 50, '#FF996E'], ['Printer', 25, '#6698AD'], ['Wifi', 15, '#26C373'], ['Overig', 10, '#D594FF']];
+  const cx = 120, cy = 120, r = 105;
+  let a = 0, t = '', leg = '';
+  data.forEach(([naam, p, kl], i) => {
+    const a1 = a, a2 = a + p / 100 * 2 * Math.PI; a = a2;
+    const P = ang => `${(cx + r * Math.sin(ang)).toFixed(1)} ${(cy - r * Math.cos(ang)).toFixed(1)}`;
+    t += `<path d="M${cx} ${cy} L${P(a1)} A${r} ${r} 0 ${p > 50 ? 1 : 0} 1 ${P(a2)} Z" fill="${kl}" stroke="#fff" stroke-width="3"/>`;
+    const m = (a1 + a2) / 2;
+    t += `<text x="${(cx + r * 0.62 * Math.sin(m)).toFixed(1)}" y="${(cy - r * 0.62 * Math.cos(m) + 7).toFixed(1)}" text-anchor="middle" font-size="18" font-weight="700" fill="#1E2426">${p}%</text>`;
+    leg += `<rect x="270" y="${48 + i * 40}" width="22" height="22" rx="5" fill="${kl}"/><text x="302" y="${66 + i * 40}" font-size="18" fill="#1E2426">${naam}</text>`;
+  });
+  return `<svg viewBox="0 0 440 240" width="100%" style="max-height:230px" role="img" aria-label="Cirkeldiagram tickets per onderwerp: wachtwoord 50 procent, printer 25 procent, wifi 15 procent, overig 10 procent">${t}${leg}</svg>`;
+})();
+
+window.LES = {
+  opleiding: "Medewerker ICT (niveau 2)",
+  wanneer: "Kwantitatieve informatie · les 2",
+  titel: "Staaf- en cirkeldiagrammen",
+  terug: "../mi/",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Wanneer is het druk op de servicedesk?</h1>
+      <div class="twee">
+        <div class="kaart" style="padding:12px 16px">${STAAF}</div>
+        <div>
+          <p style="font-size:1.1em;margin-top:6px">Op één dag komt er een extra collega bij de servicedesk.<br>Welke dag kies je?</p>
+          <p style="font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+          <div class="keuzes">
+            <button class="keuze" data-goed data-uitleg="Ja! De hoogste staaf: 34 tickets op maandag.">maandag</button>
+            <button class="keuze" data-uitleg="Woensdag is druk (27), maar er is een dag met een hogere staaf.">woensdag</button>
+            <button class="keuze" data-uitleg="Vrijdag is juist de rustigste dag: 12 tickets.">vrijdag</button>
+          </div>
+          <div class="terug"></div>
+        </div>
+      </div>` },
+
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Een hele cirkel is …%</p><p class="zacht">Het geheel.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>100%</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Een kwart van de cirkel is …%</p><p class="zacht">100 : 4</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>25%</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Wat zegt de hoogte van een staaf in een staafdiagram?</p><p class="zacht">Kijk naar de teaser.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>Hoeveel het is (het aantal)</div></div>
+      </div>` },
+
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Waar gaan de tickets over?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #1414</span><span>Teamleider</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Vorige maand kwamen er <b>240 tickets</b> binnen. De teamleider wil per onderwerp weten hoeveel.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:10px 14px">${CIRKEL}</div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel tickets over wachtwoorden?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>50% = de helft: 240 : 2 = 120</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel over de printer?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>25% = een kwart: 240 : 4 = 60</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Hoeveel over wifi?</b> (15%)</p>
+            <div class="keuzes">
+              <button class="keuze" data-uitleg="15 is het percentage, niet het aantal tickets.">15</button>
+              <button class="keuze" data-goed data-uitleg="Goed! 10% = 24, 5% = 12. Samen 36.">36</button>
+              <button class="keuze" data-uitleg="60 is 25% (de printer). Wifi is een kleiner stuk.">60</button>
+            </div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 2 › Omgaan met kwantitatieve informatie</div>
+          <h2 style="margin-top:6px">Staaf- en cirkeldiagrammen</h2>
+          <ol class="onderdelen kolom2">
+            <li><span>1</span>Informatie ordenen</li>
+            <li><span>2</span>Het staafdiagram</li>
+            <li><span>3</span>Maken van staafdiagram</li>
+            <li><span>4</span>Het cirkeldiagram</li>
+            <li><span>5</span>Rekenen met gegevens uit cirkeldiagram</li>
+          </ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo2/re_mbo2_d5/re_mbo2_d5_c02" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p><b>Staafdiagram</b>: hoe hoger de staaf, hoe meer.</p>
+          <p><b>Cirkeldiagram</b>: de hele cirkel = 100%.</p>
+          <p style="margin:0">Aantal uit cirkel: percentage <b>van</b> het totaal.</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../assets/les.js?v=2"></script>
+<script src="../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

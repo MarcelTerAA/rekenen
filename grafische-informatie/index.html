@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafische informatie – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/les.css?v=7">
+<link rel="icon" href="../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../assets/logo.js"></script>
+<script>
+/* Les: Grafische informatie · Medewerker ICT niveau 2 · Omgaan met kwantitatieve informatie les 4
+   ffRekenen: MBO niveau 2 › Omgaan met kwantitatieve informatie › Grafische informatie */
+
+// Infographic: 8 van de 10 poppetjes oranje
+const POPPETJES = (() => {
+  let t = '';
+  for (let i = 0; i < 10; i++) {
+    const x = 30 + i * 56, kl = i < 8 ? '#FF5900' : '#B2C6D3';
+    t += `<circle cx="${x + 20}" cy="40" r="14" fill="${kl}"/><path d="M${x} 100 Q${x} 62 ${x + 20} 62 Q${x + 40} 62 ${x + 40} 100 Z" fill="${kl}"/>`;
+  }
+  return `<svg viewBox="0 0 600 112" width="100%" role="img" aria-label="Tien poppetjes, acht ervan zijn oranje">${t}</svg>`;
+})();
+
+// Netwerkschema: router → switch (24 poorten) → lokaal A, lokaal B, printer, access point
+const SCHEMA = (() => {
+  const doos = (x, y, w, tekst, sub, kl) => `<rect x="${x}" y="${y}" width="${w}" height="54" rx="10" fill="${kl}" stroke="#53666B" stroke-width="2"/>
+    <text x="${x + w / 2}" y="${y + (sub ? 24 : 33)}" text-anchor="middle" font-size="16" font-weight="700" fill="#1E2426">${tekst}</text>
+    ${sub ? `<text x="${x + w / 2}" y="${y + 44}" text-anchor="middle" font-size="14" fill="#1E2426">${sub}</text>` : ''}`;
+  const lijn = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} V${(y1 + y2) / 2} H${x2} V${y2}" fill="none" stroke="#53666B" stroke-width="2.5"/>`;
+  return `<svg viewBox="0 0 620 250" width="100%" style="max-height:235px" role="img" aria-label="Netwerkschema: internet naar router, router naar een switch met 24 poorten. Op de switch: lokaal A met 8 pc's, lokaal B met 10 pc's, 1 printer en 1 access point.">
+    ${lijn(310, 54, 310, 88)}
+    ${[80, 235, 385, 540].map(x => lijn(310, 142, x, 186)).join('')}
+    ${doos(240, 0, 140, 'Router', 'internet', '#E4E1DA')}
+    ${doos(220, 88, 180, 'Switch', '24 poorten', '#FFE398')}
+    ${doos(10, 186, 140, 'Lokaal A', "8 pc's", '#B2C6D3')}
+    ${doos(165, 186, 140, 'Lokaal B', "10 pc's", '#B2C6D3')}
+    ${doos(325, 186, 120, 'Printer', '1', '#A6EBC7')}
+    ${doos(460, 186, 150, 'Access point', '1', '#A6EBC7')}
+  </svg>`;
+})();
+
+window.LES = {
+  opleiding: "Medewerker ICT (niveau 2)",
+  wanneer: "Kwantitatieve informatie · les 4",
+  titel: "Grafische informatie",
+  terug: "../mi/",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Wie veroorzaakt de meeste datalekken?</h1>
+      <div class="kaart" style="padding:14px 18px;max-width:760px">${POPPETJES}
+        <p style="margin:6px 0 0;font-size:1.05em">Een bedrijf onderzocht zijn datalekken: <b>8 van de 10</b> kwamen door een menselijke fout.<br><span class="zacht">Bijvoorbeeld een mail naar de verkeerde persoon.</span></p></div>
+      <p style="margin-top:18px;font-size:1.1em">Hoeveel procent is dat? Kies eerst zelf.</p>
+      <div class="keuzes">
+        <button class="keuze" data-uitleg="8% zou 8 van de 100 zijn. Hier is het 8 van de 10.">8%</button>
+        <button class="keuze" data-goed data-uitleg="Ja! 8 van de 10 = 80 van de 100 = 80%. Dus: let op wat je mailt!">80%</button>
+        <button class="keuze" data-uitleg="Te weinig. 8 van de 10 is meer dan de helft (50%).">20%</button>
+      </div>
+      <div class="terug"></div>` },
+
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Weerbericht: max. 28°, min. 14°. Hoeveel graden verschil?</p><p class="zacht">Het weer</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>28 − 14 = 14 graden</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">3 van de 4 studenten heeft een eigen laptop. Hoeveel procent?</p><p class="zacht">Onderzoeksresultaat</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>75%</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">In een schema lees je de lijnen en pijlen. Wat laten die zien?</p><p class="zacht">Schema met informatie</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>Wat met wat verbonden is</div></div>
+      </div>` },
+
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Past het nog op de switch?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #1467</span><span>Netwerk</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">In lokaal C komen <b>6 nieuwe pc's</b>. Ze moeten op dezelfde switch. Kijk in het netwerkschema.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:10px 14px">${SCHEMA}</div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel poorten zijn al in gebruik?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>8 + 10 + 1 + 1 = 20 poorten</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel poorten zijn nog vrij?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>24 − 20 = 4 poorten</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Passen de 6 pc's erbij?</b></p>
+            <div class="keuzes">
+              <button class="keuze" data-uitleg="Er zijn maar 4 poorten vrij. 6 pc's past niet.">Ja</button>
+              <button class="keuze" data-goed data-uitleg="Goed! 4 vrij, 6 nodig: er komen 2 poorten tekort. Een extra switch is nodig.">Nee, 2 te weinig</button>
+            </div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 2 › Omgaan met kwantitatieve informatie</div>
+          <h2 style="margin-top:6px">Grafische informatie</h2>
+          <ol class="onderdelen kolom2">
+            <li><span>1</span>Plaatjes met informatie</li>
+            <li><span>2</span>Het weer</li>
+            <li><span>3</span>Onderzoeksresultaten</li>
+            <li><span>4</span>Schema's met informatie</li>
+          </ol>
+          <p class="zacht" style="margin:14px 0 16px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo2/re_mbo2_d5/re_mbo2_d5_c04" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Lees eerst de titel en de uitleg (legenda).</p>
+          <p>8 van de 10 = <span class="eenheid">80%</span></p>
+          <p style="margin:0">Schema: volg de lijnen, tel wat erop zit.</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../assets/les.js?v=2"></script>
+<script src="../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

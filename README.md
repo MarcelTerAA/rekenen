@@ -33,5 +33,9 @@ Startpagina = keuze uit 4 opleidingen (MI niveau 2, ST niveau 3, SE en SD niveau
 | Medewerker ICT (niveau 2) | Verhoudingen · les 1 | [Verhoudingen 1](https://marcelteraa.github.io/rekenen/verhoudingen-1/) |
 | Medewerker ICT (niveau 2) | Verhoudingen · les 2 | [Verhoudingen 2](https://marcelteraa.github.io/rekenen/verhoudingen-2/) |
 | Medewerker ICT (niveau 2) | Procenten gebruiken · les 1 | [Procenten](https://marcelteraa.github.io/rekenen/procenten/) |
+| Medewerker ICT (niveau 2) | Kwantitatieve informatie · les 1 | [Tabellen](https://marcelteraa.github.io/rekenen/tabellen/) |
+| Medewerker ICT (niveau 2) | Kwantitatieve informatie · les 2 | [Staaf- en cirkeldiagrammen](https://marcelteraa.github.io/rekenen/staaf-en-cirkeldiagrammen/) |
+| Medewerker ICT (niveau 2) | Kwantitatieve informatie · les 3 | [Lijndiagrammen](https://marcelteraa.github.io/rekenen/lijndiagrammen/) |
+| Medewerker ICT (niveau 2) | Kwantitatieve informatie · les 4 | [Grafische informatie](https://marcelteraa.github.io/rekenen/grafische-informatie/) |
 
 De vorige lesintro's (periode 2, verwijderd 15-12-2026) staan in de git-geschiedenis (commit ae65a58).

@@ -133,3 +133,15 @@ a.tegel:hover{border-color:var(--basis);transform:translateY(-2px)}
 @media (max-width:700px){.onderdelen.kolom2{grid-template-columns:1fr}}
 .tegel.d3 .bovenbalk{background:var(--paars)} .tegel.d3 .code{color:var(--d-paars)}
 .tegel.d4 .bovenbalk{background:var(--oranje)} .tegel.d4 .code{color:var(--d-oranje)}
+/* tabellen (verhoudingstabel, gegevenstabel) */
+.vtabel{border-collapse:separate;border-spacing:0;width:100%;font-size:1.05em;text-align:center}
+.vtabel th{font-weight:600;text-align:left;padding:10px 14px;background:var(--vlak);color:var(--zacht);font-size:.85em}
+.vtabel td{padding:10px 14px;border-left:1.5px solid var(--lijn);font-weight:600}
+.vtabel tr + tr td,.vtabel tr + tr th{border-top:1.5px solid var(--lijn)}
+.vtabel td.vraag{color:var(--oranje)}
+.vtabel caption{caption-side:top;text-align:left;font-size:.75em;color:var(--zacht);padding-bottom:6px}
+.vtabel.klein{font-size:.9em}
+.vtabel.klein th,.vtabel.klein td{padding:7px 12px}
+.vtabel thead th{background:var(--tekst);color:#fff;font-size:.8em;text-align:center}
+.vtabel thead th:first-child{text-align:left}
+.tegel.d5 .bovenbalk{background:var(--m-blauw)} .tegel.d5 .code{color:var(--d-grijs)}

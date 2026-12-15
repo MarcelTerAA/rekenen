@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lijndiagrammen – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/les.css?v=7">
+<link rel="icon" href="../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../assets/logo.js"></script>
+<script>
+/* Les: Lijndiagrammen · Medewerker ICT niveau 2 · Omgaan met kwantitatieve informatie les 3
+   ffRekenen: MBO niveau 2 › Omgaan met kwantitatieve informatie › Lijndiagrammen */
+
+// Eenvoudig lijndiagram: labels onder, waarden, raster
+function lijn({ labels, waarden, max, stap, eenheid, kleur, label, extra = '' }) {
+  const x0 = 70, y0 = 210, bw = 520, hh = 180;
+  const X = i => x0 + i * bw / (labels.length - 1), Y = v => y0 - v / max * hh;
+  let t = '';
+  for (let v = 0; v <= max; v += stap) t += `<line x1="${x0}" y1="${Y(v)}" x2="${x0 + bw}" y2="${Y(v)}" stroke="#E4E1DA" stroke-width="1.5"/>
+    <text x="${x0 - 10}" y="${Y(v) + 5}" text-anchor="end" font-size="14" fill="#53666B">${v}</text>`;
+  labels.forEach((l, i) => t += `<text x="${X(i)}" y="${y0 + 24}" text-anchor="middle" font-size="15" font-weight="600" fill="#1E2426">${l}</text>`);
+  const pts = waarden.map((v, i) => `${X(i)},${Y(v)}`).join(' ');
+  t += `<polyline points="${pts}" fill="none" stroke="${kleur}" stroke-width="4" stroke-linejoin="round"/>`;
+  waarden.forEach((v, i) => t += `<circle cx="${X(i)}" cy="${Y(v)}" r="5" fill="#fff" stroke="${kleur}" stroke-width="3"/>`);
+  return `<svg viewBox="0 0 620 245" width="100%" style="max-height:240px" role="img" aria-label="${label}">
+    ${t}<line x1="${x0}" y1="${y0}" x2="${x0 + bw}" y2="${y0}" stroke="#1E2426" stroke-width="2"/>
+    <text x="10" y="16" font-size="14" fill="#53666B">${eenheid}</text>${extra(X, Y)}</svg>`;
+}
+
+const VERKEER = lijn({
+  labels: ['8:00', '9:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00'],
+  waarden: [300, 800, 600, 650, 350, 700, 600, 400, 150], max: 1000, stap: 250,
+  eenheid: 'Mbit/s', kleur: '#FF5900', label: 'Lijndiagram internetverkeer op school per uur, het hoogste punt is om 9:00',
+  extra: () => ''
+});
+
+const OPSLAG = lijn({
+  labels: ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun'],
+  waarden: [1300, 1400, 1500, 1600, 1700, 1800], max: 2000, stap: 500,
+  eenheid: 'GB gebruikt', kleur: '#6698AD', label: 'Lijndiagram opslag op de server: januari 1300 GB, elke maand 100 GB erbij, juni 1800 GB. De schijf is 2000 GB.',
+  extra: (X, Y) => `<line x1="${X(0)}" y1="${Y(2000)}" x2="${X(5)}" y2="${Y(2000)}" stroke="#FF5900" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="${X(5)}" y="${Y(2000) + 20}" text-anchor="end" font-size="15" font-weight="700" fill="#D2652A">schijf vol: 2000 GB</text>`
+});
+
+window.LES = {
+  opleiding: "Medewerker ICT (niveau 2)",
+  wanneer: "Kwantitatieve informatie · les 3",
+  titel: "Lijndiagrammen",
+  terug: "../mi/",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Wanneer is het internet op school het drukst?</h1>
+      <div class="twee">
+        <div class="kaart" style="padding:12px 16px">${VERKEER}</div>
+        <div>
+          <p style="font-size:1.1em;margin-top:6px">Dit is het internetverkeer op school op een gewone dinsdag.</p>
+          <p style="font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+          <div class="keuzes">
+            <button class="keuze" data-goed data-uitleg="Ja! Om 9:00 is het hoogste punt: 800 Mbit/s. Iedereen start dan op.">9:00</button>
+            <button class="keuze" data-uitleg="Om 12:00 is het juist rustiger: pauze. De lijn zakt.">12:00</button>
+            <button class="keuze" data-uitleg="Om 16:00 is iedereen naar huis. Het laagste punt.">16:00</button>
+          </div>
+          <div class="terug"></div>
+        </div>
+      </div>` },
+
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Wat staat bij een lijndiagram meestal op de horizontale as?</p><p class="zacht">De as van links naar rechts.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>De tijd</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">De lijn gaat omhoog. Wat betekent dat?</p><p class="zacht">Kijk naar 8:00 → 9:00.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>Het wordt meer (het stijgt)</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Waarom een lijn en geen staven?</p><p class="zacht">Wat wil je zien?</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>Je ziet hoe iets verandert in de tijd</div></div>
+      </div>` },
+
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Wanneer is de server vol?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #1440</span><span>Beheer</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">De schijf van de server is <b>2000 GB</b>. Beheer wil weten wanneer hij vol is als het zo doorgaat.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:10px 14px">${OPSLAG}</div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Lees af: hoeveel GB in maart?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>1500 GB</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel GB komt er elke maand bij?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>100 GB (1400 − 1300 = 100)</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>In welke maand is de schijf vol?</b></p>
+            <div class="keuzes">
+              <button class="keuze" data-uitleg="Juli: 1800 + 100 = 1900 GB. Nog niet vol.">juli</button>
+              <button class="keuze" data-goed data-uitleg="Goed! Juli 1900, augustus 2000 GB. Tijd voor een grotere schijf!">augustus</button>
+              <button class="keuze" data-uitleg="Dat is te ver. Elke maand komt er 100 GB bij.">december</button>
+            </div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 2 › Omgaan met kwantitatieve informatie</div>
+          <h2 style="margin-top:6px">Lijndiagrammen</h2>
+          <ol class="onderdelen">
+            <li><span>1</span>Van staaf- naar lijn</li>
+            <li><span>2</span>Aflezen van een lijndiagram</li>
+            <li><span>3</span>Tijddiagrammen</li>
+          </ol>
+          <p class="zacht" style="margin:14px 0 16px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo2/re_mbo2_d5/re_mbo2_d5_c03" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Lijndiagram = verloop in de tijd.</p>
+          <p>Omhoog = stijgt · omlaag = daalt</p>
+          <p style="margin:0">Aflezen: ga recht omhoog vanaf de tijd, dan recht opzij naar de waarde.</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../assets/les.js?v=2"></script>
+<script src="../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

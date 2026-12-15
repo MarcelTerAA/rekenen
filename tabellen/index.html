@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabellen – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/les.css?v=7">
+<link rel="icon" href="../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../assets/logo.js"></script>
+<script>
+/* Les: Tabellen · Medewerker ICT niveau 2 · Omgaan met kwantitatieve informatie les 1
+   ffRekenen: MBO niveau 2 › Omgaan met kwantitatieve informatie › Tabellen */
+
+const REISTABEL = `<table class="vtabel klein">
+  <thead><tr><th>Trein</th><th>Vertrek</th><th>Aankomst</th></tr></thead>
+  <tbody>
+    <tr><th>Sprinter</th><td>8:05</td><td>8:38</td></tr>
+    <tr><th>Sprinter</th><td>8:20</td><td>8:53</td></tr>
+    <tr><th>Sprinter</th><td>8:35</td><td>9:08</td></tr>
+  </tbody>
+</table>`;
+
+const VOORRAAD = `<table class="vtabel klein">
+  <caption>Voorraad ICT-magazijn</caption>
+  <thead><tr><th>Product</th><th>Prijs per stuk</th><th>Op voorraad</th></tr></thead>
+  <tbody>
+    <tr><th>Muis</th><td>€ 12</td><td>25</td></tr>
+    <tr><th>Toetsenbord</th><td>€ 25</td><td>8</td></tr>
+    <tr><th>Headset</th><td>€ 35</td><td>15</td></tr>
+    <tr><th>Monitor</th><td>€ 160</td><td>4</td></tr>
+  </tbody>
+</table>`;
+
+window.LES = {
+  opleiding: "Medewerker ICT (niveau 2)",
+  wanneer: "Kwantitatieve informatie · les 1",
+  titel: "Tabellen",
+  terug: "../mi/",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Welke trein neem je?</h1>
+      <div class="twee" style="grid-template-columns:1fr 1fr">
+        <div class="kaart">${REISTABEL}</div>
+        <div>
+          <p style="font-size:1.1em;margin-top:6px">Je moet om <b>9:00</b> op je stage zijn.<br>Van het station fiets je nog <b>10 minuten</b>.</p>
+          <p style="font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+          <div class="keuzes">
+            <button class="keuze" data-goed data-uitleg="Ja! 8:38 + 10 min = 8:48. Op tijd. Met de trein van 8:20 ben je pas om 9:03 op je stage.">8:05</button>
+            <button class="keuze" data-uitleg="Aankomst 8:53 + 10 min fietsen = 9:03. Net te laat!">8:20</button>
+            <button class="keuze" data-uitleg="Die komt pas om 9:08 aan. Veel te laat.">8:35</button>
+          </div>
+          <div class="terug"></div>
+        </div>
+      </div>` },
+
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Een tabel heeft rijen en kolommen. Welke loopt van boven naar beneden?</p><p class="zacht">Denk aan een zuil.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>een kolom</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Hoeveel minuten zitten er tussen 8:05 en 8:38?</p><p class="zacht">Tel vanaf 8:05.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>33 minuten</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Zet op volgorde van klein naar groot: 34 · 12 · 27</p><p class="zacht">Ordenen = sorteren.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>12 · 27 · 34</div></div>
+      </div>` },
+
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Spullen voor een nieuwe klas</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #1389</span><span>Magazijn</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Een nieuwe klas van <b>12 studenten</b> krijgt ieder een <b>toetsenbord</b> en een <b>headset</b>.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px">${VOORRAAD}</div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Van welk product is te weinig?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>Toetsenbord: 8 op voorraad, 12 nodig</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Wat kosten 12 headsets?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>12 × € 35 = € 420</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Hoeveel toetsenborden bestel je bij?</b></p>
+            <div class="keuzes">
+              <button class="keuze" data-goed data-uitleg="Goed! 12 nodig − 8 op voorraad = 4 bijbestellen.">4</button>
+              <button class="keuze" data-uitleg="8 heb je al. Je hebt er 12 nodig.">8</button>
+              <button class="keuze" data-uitleg="Je hebt er al 8 liggen. Die kun je gebruiken.">12</button>
+            </div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 2 › Omgaan met kwantitatieve informatie</div>
+          <h2 style="margin-top:6px">Tabellen</h2>
+          <ol class="onderdelen kolom2">
+            <li><span>1</span>Ordenen met tabellen</li>
+            <li><span>2</span>Gebruik van tabellen</li>
+            <li><span>3</span>Reistabellen</li>
+            <li><span>4</span>Rekenen met tabelgegevens</li>
+          </ol>
+          <p class="zacht" style="margin:14px 0 16px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo2/re_mbo2_d5/re_mbo2_d5_c01" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p><b>Rij</b> = van links naar rechts<br><b>Kolom</b> = van boven naar beneden</p>
+          <p style="margin:0">Lees eerst de kopjes: wat staat er in elke kolom?</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../assets/les.js?v=2"></script>
+<script src="../colofon.js" data-doel="#fase"></script>
+</body>
+</html>
