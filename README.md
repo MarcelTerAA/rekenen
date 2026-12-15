@@ -21,5 +21,6 @@ Startpagina = keuze uit 4 opleidingen (MI niveau 2, ST niveau 3, SE en SD niveau
 | Opleiding | Wanneer | Les |
 | --- | --- | --- |
 | Medewerker ICT (niveau 2) | Periode 1 · week 1 | [Meten en eenheden](https://marcelteraa.github.io/rekenen/meten-en-eenheden/) |
+| Medewerker ICT (niveau 2) | Periode 1 · week 2 | [Lengte](https://marcelteraa.github.io/rekenen/lengte/) |
 
 De vorige lesintro's (periode 2, verwijderd 15-12-2026) staan in de git-geschiedenis (commit ae65a58).
