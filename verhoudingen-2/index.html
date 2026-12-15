@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verhoudingen 2 – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/les.css?v=5">
+<link rel="icon" href="../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../assets/logo.js"></script>
+<script>
+/* Les: Verhoudingen 2 · Medewerker ICT niveau 2 · Verhoudingen herkennen en gebruiken les 2
+   ffRekenen: MBO niveau 2 › Verhoudingen herkennen en gebruiken › Verhoudingen 2 */
+
+// Route school → klant, 90 km, met bus-gegevens
+const ROUTE = `<svg viewBox="0 0 640 200" width="100%" style="max-height:220px" role="img" aria-label="Route van school naar de klant: 90 kilometer. Bus rijdt 1 op 15, gemiddeld 60 kilometer per uur, diesel kost 1 euro 80 per liter.">
+  <rect x="10" y="30" width="130" height="70" rx="12" fill="#B2C6D3" stroke="#53666B" stroke-width="2"/>
+  <text x="75" y="72" text-anchor="middle" font-size="18" font-weight="600" fill="#1E2426">School</text>
+  <rect x="500" y="30" width="130" height="70" rx="12" fill="#FFE398" stroke="#CD963C" stroke-width="2"/>
+  <text x="565" y="72" text-anchor="middle" font-size="18" font-weight="600" fill="#1E2426">Klant</text>
+  <path d="M140 65 H500" stroke="#6698AD" stroke-width="6" stroke-dasharray="14 9"/>
+  <rect x="270" y="44" width="100" height="40" rx="20" fill="#fff" stroke="#FF5900" stroke-width="2"/>
+  <text x="320" y="71" text-anchor="middle" font-size="20" font-weight="700" fill="#1E2426">90 km</text>
+  <g font-size="17" font-weight="600" fill="#1E2426" text-anchor="middle">
+    <rect x="40" y="128" width="170" height="44" rx="22" fill="#E5C7FE"/><text x="125" y="156">1 op 15</text>
+    <rect x="235" y="128" width="170" height="44" rx="22" fill="#E5C7FE"/><text x="320" y="156">60 km per uur</text>
+    <rect x="430" y="128" width="170" height="44" rx="22" fill="#E5C7FE"/><text x="515" y="156">€ 1,80 per liter</text>
+  </g>
+</svg>`;
+
+window.LES = {
+  opleiding: "Medewerker ICT (niveau 2)",
+  wanneer: "Verhoudingen · les 2",
+  titel: "Verhoudingen 2",
+  terug: "../mi/",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Welke USB-sticks zijn goedkoper?</h1>
+      <div class="rij">
+        <div class="kaart"><p class="zacht" style="margin:0">Winkel A</p><p style="font-size:2em;font-weight:700;margin:0">3 voor € 12</p></div>
+        <div class="kaart"><p class="zacht" style="margin:0">Winkel B</p><p style="font-size:2em;font-weight:700;margin:0">5 voor € 18</p></div>
+      </div>
+      <p style="margin-top:22px;font-size:1.15em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes">
+        <button class="keuze" data-uitleg="€ 12 is minder dan € 18, maar je krijgt ook minder sticks. Reken per stuk: 12 : 3 = € 4.">Winkel A</button>
+        <button class="keuze" data-goed data-uitleg="Ja! A: 12 : 3 = € 4 per stick. B: 18 : 5 = € 3,60 per stick.">Winkel B</button>
+      </div>
+      <div class="terug"></div>` },
+
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Een pak van 500 vel kost € 5. Wat kost 1 vel?</p><p class="zacht">Prijs per eenheid</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>5 : 500 = € 0,01 (1 cent)</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Een auto rijdt 1 op 15. Hoe ver kom je met 4 liter?</p><p class="zacht">1 liter brandstof voor 15 km.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>4 × 15 = 60 km</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Je rijdt 60 km per uur. Hoe ver kom je in een half uur?</p><p class="zacht">Snelheid = afstand per tijd.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>60 : 2 = 30 km</div></div>
+      </div>` },
+
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Storing bij een klant</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #1338</span><span>Buitendienst</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">De server bij een klant ligt eruit. Jij rijdt er met de bus heen. Je teamleider wil weten wat het kost en hoe lang je onderweg bent.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:10px 14px">${ROUTE}</div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel liter diesel voor de heenweg?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>90 : 15 = 6 liter</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Wat kost die diesel?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>6 × € 1,80 = € 10,80</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Hoe lang ben je onderweg?</b></p>
+            <div class="keuzes">
+              <button class="keuze" data-goed data-uitleg="Goed! 60 km = 1 uur, 30 km = een half uur. Dus 1 uur 30 min.">1 uur 30 min</button>
+              <button class="keuze" data-uitleg="90 : 60 = 1,5 uur. Maar 0,5 uur is 30 minuten, niet 50.">1 uur 50 min</button>
+              <button class="keuze" data-uitleg="In 1 uur rij je al 60 km. Voor 90 km heb je meer tijd nodig.">54 min</button>
+            </div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 2 › Verhoudingen herkennen en gebruiken</div>
+          <h2 style="margin-top:6px">Verhoudingen 2</h2>
+          <ol class="onderdelen">
+            <li><span>1</span>Prijsinformatie/eenheid</li>
+            <li><span>2</span>Brandstofverbruik</li>
+            <li><span>3</span>Snelheid</li>
+          </ol>
+          <p class="zacht" style="margin:14px 0 16px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo2/re_mbo2_d3/re_mbo2_d3_c02" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Prijs per stuk = prijs <b>:</b> aantal</p>
+          <p>1 op 15 = 1 liter voor <span class="eenheid">15 km</span></p>
+          <p style="margin:0">60 km per uur = in 1 uur <span class="eenheid">60 km</span></p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../assets/les.js?v=2"></script>
+<script src="../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

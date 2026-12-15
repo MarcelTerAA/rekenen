@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verhoudingen 1 – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/les.css?v=5">
+<link rel="icon" href="../assets/a.svg" type="image/svg+xml">
+<style>
+  .vtabel{border-collapse:separate;border-spacing:0;width:100%;font-size:1.05em;text-align:center}
+  .vtabel th{font-weight:600;text-align:left;padding:10px 14px;background:var(--vlak);color:var(--zacht);font-size:.85em}
+  .vtabel td{padding:10px 14px;border-left:1.5px solid var(--lijn);font-weight:600}
+  .vtabel tr + tr td,.vtabel tr + tr th{border-top:1.5px solid var(--lijn)}
+  .vtabel td.vraag{color:var(--oranje)}
+  .vtabel caption{caption-side:top;text-align:left;font-size:.75em;color:var(--zacht);padding-bottom:6px}
+</style>
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../assets/logo.js"></script>
+<script>
+/* Les: Verhoudingen 1 · Medewerker ICT niveau 2 · Verhoudingen herkennen en gebruiken les 1
+   ffRekenen: MBO niveau 2 › Verhoudingen herkennen en gebruiken › Verhoudingen 1 */
+
+const TABEL = `<table class="vtabel">
+  <caption>Verhoudingstabel</caption>
+  <tr><th>laptops</th><td>4</td><td>1</td><td>10</td></tr>
+  <tr><th>prijs (€)</th><td>2400</td><td class="vraag">?</td><td class="vraag">?</td></tr>
+</table>`;
+
+window.LES = {
+  opleiding: "Medewerker ICT (niveau 2)",
+  wanneer: "Verhoudingen · les 1",
+  titel: "Verhoudingen 1",
+  terug: "../mi/",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoeveel tickets gaan over wachtwoorden?</h1>
+      <p style="font-size:1.15em">Bij de servicedesk gaan <b>3 van de 4 tickets</b> over een vergeten wachtwoord.<br>Vandaag komen er <b>20 tickets</b> binnen.</p>
+      <p style="margin-top:18px;font-size:1.15em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes">
+        <button class="keuze" data-uitleg="3 van de 4 is meer dan de helft. Van 20 is de helft al 10.">3</button>
+        <button class="keuze" data-uitleg="Bijna! 20 tickets = 5 groepjes van 4. Per groepje 3 wachtwoorden.">12</button>
+        <button class="keuze" data-goed data-uitleg="Ja! 20 = 5 × 4. Dus 5 × 3 = 15 wachtwoord-tickets.">15</button>
+      </div>
+      <div class="terug"></div>` },
+
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Een kabel kost € 4 per stuk. Wat kosten 5 kabels?</p><p class="zacht">Per = voor elke.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>5 × € 4 = € 20</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">2 muizen kosten € 30. Wat kosten 6 muizen?</p><p class="zacht">6 is 3 keer zoveel als 2.</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>3 × € 30 = € 90</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Bij elke 3 laptops hoort 1 dockingstation. Hoeveel bij 12 laptops?</p><p class="zacht">Vaste verhouding 3 : 1</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>12 : 3 = 4 dockingstations</div></div>
+      </div>` },
+
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Laptops bestellen</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #1311</span><span>Inkoop</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Vorige keer kostten <b>4 laptops € 2400</b>. Nu wil de afdeling er <b>10</b>. Het budget is <b>€ 5000</b>.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px">${TABEL}</div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Wat kost 1 laptop?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>2400 : 4 = € 600</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Wat kosten 10 laptops?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>10 × 600 = € 6000</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Hoeveel laptops passen in het budget?</b></p>
+            <div class="keuzes">
+              <button class="keuze" data-goed data-uitleg="Goed! 5000 : 600 = 8,3… Je kunt geen halve laptop kopen: 8 (€ 4800).">8</button>
+              <button class="keuze" data-uitleg="9 × 600 = € 5400. Dat is meer dan € 5000.">9</button>
+              <button class="keuze" data-uitleg="10 laptops kosten € 6000. Te duur.">10</button>
+            </div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 2 › Verhoudingen herkennen en gebruiken</div>
+          <h2 style="margin-top:6px">Verhoudingen 1</h2>
+          <ol class="onderdelen kolom2">
+            <li><span>1</span>Het woordje per</li>
+            <li><span>2</span>Vaste verbanden</li>
+            <li><span>3</span>Rekenen met een verhoudingstabel</li>
+            <li><span>4</span>Vaste verhoudingen</li>
+          </ol>
+          <p class="zacht" style="margin:14px 0 16px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo2/re_mbo2_d3/re_mbo2_d3_c01" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p><b>3 van de 4</b> = verhouding 3 : 4</p>
+          <p>Verhoudingstabel: wat je boven doet, doe je ook onder.</p>
+          <p style="margin:0">Handig: reken eerst naar <b>1</b> (1 laptop, 1 stuk).</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../assets/les.js?v=2"></script>
+<script src="../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

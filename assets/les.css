@@ -131,3 +131,4 @@ a.tegel:hover{border-color:var(--basis);transform:translateY(-2px)}
 .tegel.d2 .bovenbalk{background:var(--m-groen)} .tegel.d2 .code{color:var(--d-groen)}
 .onderdelen.kolom2{grid-template-columns:1fr 1fr}
 @media (max-width:700px){.onderdelen.kolom2{grid-template-columns:1fr}}
+.tegel.d3 .bovenbalk{background:var(--paars)} .tegel.d3 .code{color:var(--d-paars)}
