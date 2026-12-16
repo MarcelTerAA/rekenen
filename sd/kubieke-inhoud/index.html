@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubieke inhoud – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Kubieke inhoud · Software Developer · Oriëntatie 2D en 3D les 3
+   ffRekenen: MBO niveau 4 › Oriëntatie in de twee- en driedimensionale wereld › Kubieke inhoud (https://ffleren.web.app/re_mbo4/re_mbo4_d2/re_mbo4_d2_c02) */
+window.LES = {
+  opleiding: "Software Developer (niveau 4)",
+  wanneer: "Oriëntatie 2D en 3D · les 3",
+  titel: "Kubieke inhoud",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoeveel filament voor de 3D-print?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Je print een massieve kubus van <b>4 × 4 × 4 cm</b>. Hoeveel mL materiaal kost dat?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="Inhoud is l × b × h, niet optellen.">12 mL</button><button class="keuze" data-uitleg="Dat is één zijvlak (4 × 4). Er komt nog × 4 bij.">16 mL</button><button class="keuze" data-goed data-uitleg="Goed! 4 × 4 × 4 = 64 cm³ = 64 mL.">64 mL</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">1 dm³ = … L</p><p class="zacht">Een pak melk</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1 L</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">2,5 L = … cm³</p><p class="zacht">1 L = 1000 cm³</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>2500 cm³</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">1 m³ = … L</p><p class="zacht">10 × 10 × 10 dm³</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1000 L</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>IoT: hoe vol is de watertank?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #4009</span><span>IoT</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Een <i lang="en">sensor</i> meet de waterhoogte in een tank. Jouw code rekent de inhoud en het vulpercentage (<i lang="en">fill level</i>) uit voor het dashboard.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><ul class="specs"><li><span>Tank (l × b × h)</span><b>1,2 × 0,8 × 1,0 m</b></li><li><span>Gemeten waterhoogte</span><b>65 cm</b></li><li><span>1 m³</span><b>1000 L</b></li></ul></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel liter past er in de tank?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>1,2 × 0,8 × 1,0 = 0,96 m³ = 960 L</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel liter water zit erin?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>1,2 × 0,8 × 0,65 = 0,624 m³ = 624 L</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Welk vulpercentage toont het dashboard?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="624 L : 960 L × 100 = …">62,4%</button><button class="keuze" data-goed data-uitleg="Goed! 624 : 960 = 0,65 = 65%. Logisch: 65 cm van 100 cm hoog.">65%</button><button class="keuze" data-uitleg="960 L is de hele tank.">96%</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Oriëntatie in de twee- en driedimensionale wereld</div>
+          <h2 style="margin-top:6px">Kubieke inhoud</h2>
+          <ol class="onderdelen"><li><span>1</span>Liters en kubieke decimeters</li><li><span>2</span>Kubieke meters</li><li><span>3</span>cc en milliliters</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d2/re_mbo4_d2_c02" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Inhoud = l × b × h</p><p>1 cm³ = 1 mL = 1 cc · 1 m³ = 1000 L</p><p style="margin:0">EN: <i lang="en">volume</i> · <i lang="en">cubic metre</i> · <i lang="en">fill level</i></p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

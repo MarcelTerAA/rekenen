@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schattend rekenen – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Schattend rekenen · Software Developer · Kwantitatieve informatie les 5
+   ffRekenen: MBO niveau 4 › Omgaan met kwantitatieve informatie › Schattend rekenen (https://ffleren.web.app/re_mbo4/re_mbo4_d5/re_mbo4_d5_c05) */
+window.LES = {
+  opleiding: "Software Developer (niveau 4)",
+  wanneer: "Kwantitatieve informatie · les 5",
+  titel: "Schattend rekenen",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Ongeveer hoeveel kost de cloud?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Een bedrijf draait <b>38 servers</b> in de cloud à <b>€ 197</b> per maand. Ongeveer hoeveel is dat per maand? (<i lang="en">estimate</i>)</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="Eén server kost al bijna € 200. 40 × 200 = …">± € 800</button><button class="keuze" data-goed data-uitleg="Goed! 40 × € 200 = € 8000.">± € 8000</button><button class="keuze" data-uitleg="Te veel: 40 × € 200 = € 8000.">± € 80 000</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Schat: 4,9 × 199</p><p class="zacht">5 × 200</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>± 1000</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Schat: 7985 : 41</p><p class="zacht">8000 : 40</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>± 200</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Een A4 met tekst heeft ± 3000 tekens. 1 teken ≈ 1 byte. Hoeveel KB?</p><p class="zacht">3000 bytes</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>± 3 KB</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Hoeveel opslag heeft de database nodig?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #4018</span><span>Back-end</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Een app heeft <b>2,1 miljoen</b> gebruikers. Kies een databaseplan. Schat eerst (<i lang="en">back-of-the-envelope</i>).</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><ul class="specs"><li><span>Gebruikers</span><b>2,1 miljoen</b></li><li><span>Profiel per gebruiker</span><b>4,8 KB</b></li><li><span><i lang="en">Thumbnails</i> per gebruiker</span><b>19,5 KB</b></li><li><span>1 GB</span><b>± 1 000 000 KB</b></li></ul></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Schat de opslag per gebruiker.</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>5 + 20 = ± 25 KB</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Schat de totale opslag.</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>2 000 000 × 25 KB = 50 000 000 KB = ± 50 GB (precies: ± 51 GB)</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Welk plan kies je?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="Te klein: je hebt ± 50 GB nodig.">25 GB</button><button class="keuze" data-goed data-uitleg="Goed! Genoeg voor 50 GB, met ruimte om te groeien.">100 GB</button><button class="keuze" data-uitleg="Kan, maar is 20 keer zo veel als nodig.">1 TB</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Omgaan met kwantitatieve informatie</div>
+          <h2 style="margin-top:6px">Schattend rekenen</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Schattend optellen en aftrekken</li><li><span>2</span>Schattend vermenigvuldigen en delen</li><li><span>3</span>Schatten met decimale getallen</li><li><span>4</span>Schattend rekenen met referentiematen 1</li><li><span>5</span>Schattend rekenen met referentiematen 2</li></ol>
+          <p class="zacht" style="margin:6px 0 10px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d5/re_mbo4_d5_c05" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Rond af naar mooie getallen</p><p>1 teken ≈ 1 byte · 1 GB ≈ 1 miljoen KB</p><p style="margin:0">EN: <i lang="en">estimate</i> · <i lang="en">round off</i> · <i lang="en">order of magnitude</i></p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

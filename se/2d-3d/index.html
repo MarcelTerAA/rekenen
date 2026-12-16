@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D/3D – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: 2D/3D · System Engineer · Oriëntatie 2D en 3D les 4
+   ffRekenen: MBO niveau 4 › Oriëntatie in de twee- en driedimensionale wereld › 2D/3D (https://ffleren.web.app/re_mbo4/re_mbo4_d2/re_mbo4_d2_c03) */
+window.LES = {
+  opleiding: "System Engineer (niveau 4)",
+  wanneer: "Oriëntatie 2D en 3D · les 4",
+  titel: "2D/3D",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoe lang is de rij racks?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Op de plattegrond van het datacenter (schaal <b>1 : 250</b>) is een rij racks <b>4,8 cm</b> lang. Hoe lang is die rij echt?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="4,8 × 250 = 1200 cm. Dat is meer dan 1,2 m.">1,2 m</button><button class="keuze" data-goed data-uitleg="Goed! 4,8 × 250 = 1200 cm = 12 m.">12 m</button><button class="keuze" data-uitleg="1200 cm = 12 m, niet 120 m.">120 m</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Schaal 1 : 20. Een rack is echt 2 m hoog. Hoeveel cm op de tekening?</p><p class="zacht">200 cm : 20</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>10 cm</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Een exploded view van een server. Wat zie je?</p><p class="zacht">Exploded = …</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>De onderdelen uit elkaar getrokken</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Wat is de doorsnede van een ronde kabelgoot?</p><p class="zacht">Doorsnijden…</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>Een cirkel</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Kabel door de serverzaal</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #3010</span><span>Netwerk</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Een rack in <b>B2</b> wordt verbonden met een switch in <b>E7</b>. De kabel loopt eerst over rij B en dan omlaag. In beide racks gaat hij <b>2 m</b> omhoog/omlaag.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><svg viewBox="0 0 400 250" width="100%" style="max-height:225px" role="img" aria-label="Raster serverzaal rijen A tot F en kolommen 1 tot 8. Rack staat in B2, switch in E7. Kabel loopt over rij B naar kolom 7 en dan omlaag naar E7."><text x="22" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#53666B">A</text><text x="22" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#53666B">B</text><text x="22" y="126" text-anchor="middle" font-size="14" font-weight="700" fill="#53666B">C</text><text x="22" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#53666B">D</text><text x="22" y="194" text-anchor="middle" font-size="14" font-weight="700" fill="#53666B">E</text><text x="22" y="228" text-anchor="middle" font-size="14" font-weight="700" fill="#53666B">F</text><text x="56" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#53666B">1</text><text x="96" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#53666B">2</text><text x="136" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#53666B">3</text><text x="176" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#53666B">4</text><text x="216" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#53666B">5</text><text x="256" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#53666B">6</text><text x="296" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#53666B">7</text><text x="336" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#53666B">8</text><rect x="36" y="38" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="76" y="38" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="116" y="38" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="156" y="38" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="196" y="38" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="236" y="38" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="276" y="38" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="316" y="38" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="36" y="72" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="76" y="72" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="116" y="72" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="156" y="72" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="196" y="72" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="236" y="72" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="276" y="72" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="316" y="72" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="36" y="106" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="76" y="106" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="116" y="106" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="156" y="106" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="196" y="106" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="236" y="106" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="276" y="106" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="316" y="106" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="36" y="140" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="76" y="140" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="116" y="140" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="156" y="140" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="196" y="140" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="236" y="140" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="276" y="140" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="316" y="140" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="36" y="174" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="76" y="174" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="116" y="174" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="156" y="174" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="196" y="174" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="236" y="174" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="276" y="174" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="316" y="174" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="36" y="208" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="76" y="208" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="116" y="208" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="156" y="208" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="196" y="208" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="236" y="208" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="276" y="208" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="316" y="208" width="40" height="34" fill="#FBF8F2" stroke="#E4E1DA" stroke-width="1.5"/><rect x="76" y="72" width="40" height="34" fill="#FFE398" stroke="#D2652A" stroke-width="2.5"/><text x="96" y="94" text-anchor="middle" font-size="12" font-weight="700">rack</text><rect x="276" y="174" width="40" height="34" fill="#A6EBC7" stroke="#3D6B52" stroke-width="2.5"/><text x="296" y="196" text-anchor="middle" font-size="11" font-weight="700">switch</text><path d="M116 89 H296 V174" fill="none" stroke="#FF5900" stroke-width="3.5" stroke-dasharray="8 6"/><text x="36" y="238" font-size="13" fill="#53666B">1 vak = 60 × 60 cm</text></svg></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Horizontaal: van kolom 2 naar 7?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>5 vakken × 0,6 m = 3 m</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Verticaal: van rij B naar E?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>3 vakken × 0,6 m = 1,8 m</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Welke kabel neem je (+ 2 × 2 m)?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="3 + 1,8 + 4 = 8,8 m. 5 m is te kort.">5 m</button><button class="keuze" data-goed data-uitleg="Goed! 8,8 m nodig → 10 m.">10 m</button><button class="keuze" data-uitleg="Dat is ruim het dubbele van wat je nodig hebt.">20 m</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Oriëntatie in de twee- en driedimensionale wereld</div>
+          <h2 style="margin-top:6px">2D/3D</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Oriëntatie op 2D/3D</li><li><span>2</span>Doorsnedes en exploded views</li><li><span>3</span>Plattegronden en coördinaten</li><li><span>4</span>Schaal</li><li><span>5</span>Schaalmodellen</li></ol>
+          <p class="zacht" style="margin:6px 0 10px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d2/re_mbo4_d2_c03" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Coördinaat: eerst rij, dan kolom (B2)</p><p>Schaal 1 : 250 → tekening × 250 = echt</p><p style="margin:0">Exploded view = onderdelen uit elkaar</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

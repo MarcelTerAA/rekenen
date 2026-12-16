@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafische informatie – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Grafische informatie · System Engineer · Kwantitatieve informatie les 4
+   ffRekenen: MBO niveau 4 › Omgaan met kwantitatieve informatie › Grafische informatie (https://ffleren.web.app/re_mbo4/re_mbo4_d5/re_mbo4_d5_c04) */
+window.LES = {
+  opleiding: "System Engineer (niveau 4)",
+  wanneer: "Kwantitatieve informatie · les 4",
+  titel: "Grafische informatie",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Wat is de gemiddelde ping?</h1>
+      <div class="twee">
+        <div class="kaart" style="padding:14px 18px"><table class="vtabel klein"><thead><tr><th>Meting</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><th>Ping (ms)</th><td>12</td><td>15</td><td>11</td><td>98</td><td>14</td></tr></tbody></table></div>
+        <div>
+          <p style="font-size:1.1em;margin-top:6px">Je meet <b>5 keer</b> de ping naar een server. Wat is het gemiddelde?</p>
+          <p style="font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+          <div class="keuzes"><button class="keuze" data-uitleg="Dat is de middelste waarde (mediaan). Het gemiddelde wordt omhoog getrokken door 98.">14 ms</button><button class="keuze" data-goed data-uitleg="Goed! (12 + 15 + 11 + 98 + 14) : 5 = 150 : 5 = 30 ms. Eén uitschieter trekt het omhoog.">30 ms</button><button class="keuze" data-uitleg="Dat is de hoogste meting, een uitschieter.">98 ms</button></div><div class="terug"></div>
+        </div>
+      </div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Wat is de mediaan van 12, 15, 11, 98, 14?</p><p class="zacht">Zet op volgorde</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>14 ms</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">240 van de 300 gebruikers is tevreden. Hoeveel %?</p><p class="zacht">240 : 300 × 100</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>80%</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Een schema heeft 3 switches met elk 48 poorten. Hoeveel poorten samen?</p><p class="zacht">3 × 48</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>144</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Is de internetlijn dik genoeg?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #3017</span><span>Netwerk</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Bij piek gebruikt elke gebruiker <b>150 Mbit/s</b>. Alles gaat via de router naar internet.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><svg viewBox="0 0 620 250" width="100%" style="max-height:165px" role="img" aria-label="Netwerkschema: router met 10 Gbit internet, core switch, drie access switches met elk 40 gebruikers"><path d="M310 54 V73.0 H310 V92" fill="none" stroke="#53666B" stroke-width="2.5"/><path d="M310 146 V168.0 H105 V190" fill="none" stroke="#53666B" stroke-width="2.5"/><path d="M310 146 V168.0 H310 V190" fill="none" stroke="#53666B" stroke-width="2.5"/><path d="M310 146 V168.0 H515 V190" fill="none" stroke="#53666B" stroke-width="2.5"/><rect x="220" y="0" width="180" height="54" rx="10" fill="#E4E1DA" stroke="#53666B" stroke-width="2"/><text x="310.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1E2426">Router</text><text x="310.0" y="43" text-anchor="middle" font-size="13" fill="#1E2426">internet 10 Gbit/s</text><rect x="220" y="92" width="180" height="54" rx="10" fill="#FFE398" stroke="#53666B" stroke-width="2"/><text x="310.0" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#1E2426">Core switch</text><text x="310.0" y="135" text-anchor="middle" font-size="13" fill="#1E2426">10 Gbit/s</text><rect x="25" y="190" width="160" height="54" rx="10" fill="#B2C6D3" stroke="#53666B" stroke-width="2"/><text x="105.0" y="214" text-anchor="middle" font-size="15" font-weight="700" fill="#1E2426">Access switch 1</text><text x="105.0" y="233" text-anchor="middle" font-size="13" fill="#1E2426">40 gebruikers</text><rect x="230" y="190" width="160" height="54" rx="10" fill="#B2C6D3" stroke="#53666B" stroke-width="2"/><text x="310.0" y="214" text-anchor="middle" font-size="15" font-weight="700" fill="#1E2426">Access switch 2</text><text x="310.0" y="233" text-anchor="middle" font-size="13" fill="#1E2426">40 gebruikers</text><rect x="435" y="190" width="160" height="54" rx="10" fill="#B2C6D3" stroke="#53666B" stroke-width="2"/><text x="515.0" y="214" text-anchor="middle" font-size="15" font-weight="700" fill="#1E2426">Access switch 3</text><text x="515.0" y="233" text-anchor="middle" font-size="13" fill="#1E2426">40 gebruikers</text></svg></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel verkeer per access switch?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>40 × 150 = 6000 Mbit/s = 6 Gbit/s</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel bij de core switch?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>3 × 6 = 18 Gbit/s</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Is de internetlijn van 10 Gbit/s genoeg?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="18 Gbit/s is meer dan 10 Gbit/s.">Ja</button><button class="keuze" data-goed data-uitleg="Goed! 18 − 10 = 8 Gbit/s tekort.">Nee, 8 Gbit/s tekort</button><button class="keuze" data-uitleg="Tel alle drie de access switches: 18 Gbit/s.">Ja, 4 Gbit/s over</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Omgaan met kwantitatieve informatie</div>
+          <h2 style="margin-top:6px">Grafische informatie</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Plaatjes met informatie</li><li><span>2</span>Statistische informatie</li><li><span>3</span>Gemiddelde</li><li><span>4</span>Onderzoeksresultaten</li><li><span>5</span>Schema's met informatie</li></ol>
+          <p class="zacht" style="margin:6px 0 10px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d5/re_mbo4_d5_c04" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Gemiddelde = alles optellen : aantal</p><p>Mediaan = middelste waarde (op volgorde)</p><p style="margin:0">1000 Mbit = 1 Gbit</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

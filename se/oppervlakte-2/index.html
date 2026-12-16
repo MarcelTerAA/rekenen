@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oppervlakte 2 – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Oppervlakte 2 · System Engineer · Oriëntatie 2D en 3D les 2
+   ffRekenen: MBO niveau 4 › Oriëntatie in de twee- en driedimensionale wereld › Oppervlakte 2 (https://ffleren.web.app/re_mbo4/re_mbo4_d2/re_mbo4_d2_c01) */
+window.LES = {
+  opleiding: "System Engineer (niveau 4)",
+  wanneer: "Oriëntatie 2D en 3D · les 2",
+  titel: "Oppervlakte 2",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoe groot is de koeltoren?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Een ronde koeltoren op het dak heeft een diameter van <b>4 m</b>. Hoeveel m² dak neemt hij in? (π ≈ 3,14)</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="Gebruik de straal: 4 : 2 = 2 m. Dan π × r × r.">≈ 8 m²</button><button class="keuze" data-goed data-uitleg="Goed! r = 2 m → 3,14 × 2 × 2 ≈ 12,6 m².">≈ 12,6 m²</button><button class="keuze" data-uitleg="Je hebt de diameter als straal gebruikt. r = 2 m.">≈ 50,3 m²</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Omtrek van een cirkel met diameter 10 m?</p><p class="zacht">π × d</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>≈ 31,4 m</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Oppervlakte driehoek: basis 6 m, hoogte 4 m?</p><p class="zacht">b × h : 2</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>12 m²</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Omtrek van een vierkant met zijde 5 m?</p><p class="zacht">4 × z</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>20 m</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Wifi in het magazijn</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #3008</span><span>Netwerk</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Een magazijn van <b>30 m × 20 m</b> krijgt wifi. Eén access point dekt een cirkel met een straal van <b>9 m</b>.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><ul class="specs"><li><span>Lengte</span><b>30 m</b></li><li><span>Breedte</span><b>20 m</b></li><li><span>Bereik access point</span><b>straal 9 m</b></li><li><span>π</span><b>≈ 3,14</b></li></ul></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Wat is de oppervlakte van het magazijn?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>30 × 20 = 600 m²</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel m² dekt één access point?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>3,14 × 9 × 9 ≈ 254 m²</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Hoeveel access points zijn er minimaal nodig?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="2 × 254 = 508 m². Minder dan 600 m².">2</button><button class="keuze" data-goed data-uitleg="Goed! 600 : 254 ≈ 2,4 → minimaal 3. In de praktijk vaak meer, door overlap.">3</button><button class="keuze" data-uitleg="Te veel: 3 × 254 = 762 m² is al genoeg.">7</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Oriëntatie in de twee- en driedimensionale wereld</div>
+          <h2 style="margin-top:6px">Oppervlakte (deel 2)</h2>
+          <ol class="onderdelen"><li><span>1</span>Omtrek en oppervlakte</li><li><span>2</span>Oppervlakte driehoeken</li><li><span>3</span>Oppervlakte cirkel</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d2/re_mbo4_d2_c01" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Cirkel: opp = π × r × r · omtrek = π × d</p><p>Driehoek: b × h : 2</p><p style="margin:0">In ffRekenen: de laatste 3 onderdelen</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

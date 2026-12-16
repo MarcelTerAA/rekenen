@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procenten – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Procenten · Software Developer · Procenten gebruiken les 1
+   ffRekenen: MBO niveau 4 › Procenten gebruiken › Procenten (https://ffleren.web.app/re_mbo4/re_mbo4_d4/re_mbo4_d4_c01) */
+window.LES = {
+  opleiding: "Software Developer (niveau 4)",
+  wanneer: "Procenten gebruiken · les 1",
+  titel: "Procenten",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Wat verdien je aan je app?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Je app kost <b>€ 4,99</b> in de <i lang="en">app store</i>. De store houdt <b>30%</b> commissie in. Wat houd jij over?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="Dat is ongeveer de commissie. Jij krijgt de rest.">€ 1,50</button><button class="keuze" data-goed data-uitleg="Goed! 70% van € 4,99 = € 3,49 (afgerond).">€ 3,49</button><button class="keuze" data-uitleg="30% is geen 30 cent. 30% van € 4,99 ≈ € 1,50.">€ 4,69</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Gebruikers van 2400 naar 3000. Hoeveel % groei?</p><p class="zacht">600 : 2400 × 100</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>25%</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">€ 100 met eerst 20% korting, daarna 21% btw erbij. Prijs?</p><p class="zacht">100 × 0,8 × 1,21</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>€ 96,80</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">3/8 = …%</p><p class="zacht">3 : 8 × 100</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>37,5%</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Omzet van de webshop</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #4013</span><span>E-commerce</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Een webshop heeft <b>12 000</b> bezoekers (<i lang="en">visitors</i>) per maand. De <i lang="en">conversion rate</i> is <b>3%</b>. Een order is gemiddeld <b>€ 45 incl. btw</b>.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><ul class="specs"><li><span><i lang="en">Visitors</i></span><b>12 000</b></li><li><span><i lang="en">Conversion rate</i></span><b>3%</b></li><li><span>Gem. order (<i lang="en">average order value</i>)</span><b>€ 45 incl. btw</b></li><li><span>Btw</span><b>21%</b></li></ul></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel orders zijn er per maand?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>3% van 12 000 = 360 orders</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Wat is de omzet inclusief btw?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>360 × € 45 = € 16 200</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Wat is de omzet exclusief btw?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="Je hebt 21% van € 16 200 afgehaald. Btw haal je eraf door te delen door 1,21.">€ 12 798,00</button><button class="keuze" data-goed data-uitleg="Goed! € 16 200 : 1,21 = € 13 388,43.">€ 13 388,43</button><button class="keuze" data-uitleg="Dat is × 1,21. Excl. btw is juist minder.">€ 19 602,00</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Procenten gebruiken</div>
+          <h2 style="margin-top:6px">Procenten</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Rekenen met %</li><li><span>2</span>Procenten berekenen</li><li><span>3</span>Meer dan 100%</li><li><span>4</span>Procenten en breuken</li><li><span>5</span>Procenten van procenten</li><li><span>6</span>Rekenen met BTW</li></ol>
+          <p class="zacht" style="margin:6px 0 10px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d4/re_mbo4_d4_c01" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Excl. btw = incl. : 1,21 (niet − 21%)</p><p>Korting en btw: × 0,8 × 1,21</p><p style="margin:0">EN: <i lang="en">conversion rate</i> · <i lang="en">VAT</i> · <i lang="en">percentage</i></p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

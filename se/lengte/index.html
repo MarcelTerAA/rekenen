@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lengte – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Lengte · System Engineer · Grootheden en eenheden les 2
+   ffRekenen: MBO niveau 4 › Grootheden en eenheden › Lengte (https://ffleren.web.app/re_mbo4/re_mbo4_d1/re_mbo4_d1_c02) */
+window.LES = {
+  opleiding: "System Engineer (niveau 4)",
+  wanneer: "Grootheden en eenheden · les 2",
+  titel: "Lengte",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Is de kabel niet te lang?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Een Cat6-verbinding mag maximaal <b>100 m</b> zijn. De kabel loopt <b>85 m</b> horizontaal, <b>2 × 3,5 m</b> verticaal en er komt <b>5 m</b> patchkabel bij.<br>Mag dit?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-goed data-uitleg="Goed! 85 + 7 + 5 = 97 m. Dat is onder de 100 m.">Ja, 3 m speling</button><button class="keuze" data-uitleg="2 × 3,5 = 7 m, niet 12 m. Totaal 97 m.">Nee, 4 m te lang</button><button class="keuze" data-uitleg="Je bent de verticale stukken (7 m) vergeten.">Ja, 15 m speling</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">2,4 km = … m</p><p class="zacht">× 1000</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>2400 m</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">350 cm + 2,8 m = … m</p><p class="zacht">Eerst alles in m</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>3,5 + 2,8 = 6,3 m</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Een kabelbinder is 12 mm breed. 50 naast elkaar = … cm</p><p class="zacht">50 × 12 mm</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>600 mm = 60 cm</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Glasvezel tussen twee datacenters</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #3002</span><span>Netwerk</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Tussen twee datacenters komt glasvezel in <b>één stuk</b>. Reken <b>10% extra</b> voor lussen en reserve.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><table class="vtabel klein"><thead><tr><th>Deel van de route</th><th>Lengte</th></tr></thead><tbody><tr><th>Datacenter → straat</th><td>1,25 km</td></tr><tr><th>Onder de weg</th><td>850 m</td></tr><tr><th>Straat → datacenter 2</th><td>0,6 km</td></tr></tbody></table></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoe lang is de route samen?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>1250 + 850 + 600 = 2700 m = 2,7 km</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel kabel met 10% extra?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>2700 + 270 = 2970 m</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Welke rol bestel je?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="Te kort: je hebt 2970 m nodig.">2,5 km</button><button class="keuze" data-goed data-uitleg="Goed! 3000 m is genoeg voor 2970 m.">3 km</button><button class="keuze" data-uitleg="Dat kan, maar is veel te veel (en duur).">5 km</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Grootheden en eenheden</div>
+          <h2 style="margin-top:6px">Lengte</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Lengtematen</li><li><span>2</span>m en km</li><li><span>3</span>m en cm</li><li><span>4</span>cm en mm</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d1/re_mbo4_d1_c02" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>km → m: <b>× 1000</b></p><p>m → cm: × 100 · cm → mm: × 10</p><p style="margin:0">10% extra = × 1,1</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schattend rekenen – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Schattend rekenen · System Engineer · Kwantitatieve informatie les 5
+   ffRekenen: MBO niveau 4 › Omgaan met kwantitatieve informatie › Schattend rekenen (https://ffleren.web.app/re_mbo4/re_mbo4_d5/re_mbo4_d5_c05) */
+window.LES = {
+  opleiding: "System Engineer (niveau 4)",
+  wanneer: "Kwantitatieve informatie · les 5",
+  titel: "Schattend rekenen",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Ongeveer hoeveel?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Er worden <b>48 servers</b> van <b>€ 3950</b> gekocht. Ongeveer hoeveel kost dat? Schat eerst.</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="Eén server kost al bijna € 4000. 50 × 4000 = …">± € 20 000</button><button class="keuze" data-goed data-uitleg="Goed! 50 × € 4000 = € 200 000.">± € 200 000</button><button class="keuze" data-uitleg="Te veel: 50 × € 4000 = € 200 000.">± € 2 000 000</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Schat: 39,8 × 2,1</p><p class="zacht">Rond af: 40 × 2</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>± 80</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Schat: 1998 + 3012 + 4995</p><p class="zacht">Rond af op duizendtallen</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>± 10 000</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">1U ≈ 4,5 cm. Hoe hoog is een rack van 42U ongeveer?</p><p class="zacht">42 × 4,5 cm</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>± 1,9 m</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Past het binnen de begroting?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #3018</span><span>Inkoop</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Budget nieuwe serverruimte: <b>€ 35 000</b>. Schat eerst, reken daarna precies.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><table class="vtabel klein"><thead><tr><th>Artikel</th><th>Prijs</th></tr></thead><tbody><tr><th>4 × server à € 6849</th><td>€ …</td></tr><tr><th>2 × switch à € 2195</th><td>€ …</td></tr><tr><th>1 × UPS</th><td>€ 3480</td></tr><tr><th>Kabels en onderdelen</th><td>€ 1240</td></tr></tbody></table></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Schat het totaal.</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>27 400 + 4400 + 3500 + 1200 ≈ € 36 500</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Reken het precies uit.</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>27 396 + 4390 + 3480 + 1240 = € 36 506</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Past het binnen het budget?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="Het totaal is ± € 36 500, meer dan € 35 000.">Ja</button><button class="keuze" data-goed data-uitleg="Goed! € 36 506 − € 35 000 = € 1506 te veel.">Nee, ± € 1500 te veel</button><button class="keuze" data-uitleg="Zo veel is het niet: ± € 1500.">Nee, ± € 10 000 te veel</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Omgaan met kwantitatieve informatie</div>
+          <h2 style="margin-top:6px">Schattend rekenen</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Schattend optellen en aftrekken</li><li><span>2</span>Schattend vermenigvuldigen en delen</li><li><span>3</span>Schatten met decimale getallen</li><li><span>4</span>Schattend rekenen met referentiematen 1</li><li><span>5</span>Schattend rekenen met referentiematen 2</li></ol>
+          <p class="zacht" style="margin:6px 0 10px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d5/re_mbo4_d5_c05" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Rond af naar mooie getallen</p><p>Controleer je precieze antwoord met je schatting</p><p style="margin:0">1U ≈ 4,5 cm · 42U ≈ 1,9 m</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

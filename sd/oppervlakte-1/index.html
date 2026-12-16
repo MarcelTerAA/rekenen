@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oppervlakte 1 – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Oppervlakte 1 · Software Developer · Oriëntatie 2D en 3D les 1
+   ffRekenen: MBO niveau 4 › Oriëntatie in de twee- en driedimensionale wereld › Oppervlakte 1 (https://ffleren.web.app/re_mbo4/re_mbo4_d2/re_mbo4_d2_c01) */
+window.LES = {
+  opleiding: "Software Developer (niveau 4)",
+  wanneer: "Oriëntatie 2D en 3D · les 1",
+  titel: "Oppervlakte 1",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoeveel pixels heeft je scherm?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Een Full HD-scherm heeft een resolutie (<i lang="en">resolution</i>) van <b>1920 × 1080</b> pixels. Hoeveel pixels zijn dat in totaal?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="Dat is 1920 + 1080. Het is een oppervlakte: vermenigvuldigen.">± 3000</button><button class="keuze" data-goed data-uitleg="Goed! 1920 × 1080 = 2 073 600 pixels.">± 2,1 miljoen</button><button class="keuze" data-uitleg="Schat: 2000 × 1000 = 2 miljoen.">± 20 miljoen</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">0,5 m² = … cm²</p><p class="zacht">1 m² = 10 000 cm²</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>5000 cm²</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Oppervlakte van 12,5 bij 8?</p><p class="zacht">l × b</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>100</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">1 ha = … m²</p><p class="zacht">100 × 100 m</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>10 000 m²</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Hoeveel ruimte heeft de content?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #4007</span><span>UI/UX</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Een dashboard is <b>1440 × 900 px</b>. Er is een <i lang="en">header</i> en een <i lang="en">sidebar</i>. Hoeveel procent van het scherm blijft over voor de <i lang="en">content</i>?</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><svg viewBox="0 0 400 250" width="100%" style="max-height:220px" role="img" aria-label="Dashboard van 1440 bij 900 pixels met header van 1440 bij 80 en sidebar van 240 bij 820 pixels"><rect x="20" y="20" width="360" height="225" rx="6" fill="#FBF8F2" stroke="#1E2426" stroke-width="3"/><rect x="20" y="20" width="360" height="20" fill="#FFE398" stroke="#1E2426" stroke-width="2"/><rect x="20" y="40" width="60" height="205" fill="#B2C6D3" stroke="#1E2426" stroke-width="2"/><text x="200" y="35" text-anchor="middle" font-size="12" font-weight="700">header 1440 × 80</text><text x="50" y="140" text-anchor="middle" font-size="11" font-weight="700" transform="rotate(-90 50 140)">sidebar 240 × 820</text><text x="230" y="145" text-anchor="middle" font-size="16" font-weight="700" fill="#D2652A">content</text><text x="200" y="14" text-anchor="middle" font-size="12" fill="#53666B">1440 px</text></svg></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel px² is het hele scherm?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>1440 × 900 = 1 296 000 px²</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel px² is de content?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>header 1440 × 80 = 115 200 · sidebar 240 × 820 = 196 800 → 1 296 000 − 312 000 = 984 000 px²</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Hoeveel procent is content?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="Dat is het deel voor header en sidebar.">± 24%</button><button class="keuze" data-uitleg="Reken 984 000 : 1 296 000 × 100.">± 67%</button><button class="keuze" data-goed data-uitleg="Goed! 984 000 : 1 296 000 ≈ 0,76 = 76%.">± 76%</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Oriëntatie in de twee- en driedimensionale wereld</div>
+          <h2 style="margin-top:6px">Oppervlakte (deel 1)</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Oppervlakte van rechthoeken</li><li><span>2</span>Gecombineerde rechthoeken</li><li><span>3</span>Vierkante m en cm</li><li><span>4</span>Vierkante km en ha</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d2/re_mbo4_d2_c01" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Gecombineerd: splits in rechthoeken</p><p>Rest = geheel − de stukken</p><p style="margin:0">EN: <i lang="en">area</i> · <i lang="en">width</i> × <i lang="en">height</i> · In ffRekenen: eerste 4 onderdelen</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

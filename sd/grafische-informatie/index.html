@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafische informatie – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Grafische informatie · Software Developer · Kwantitatieve informatie les 4
+   ffRekenen: MBO niveau 4 › Omgaan met kwantitatieve informatie › Grafische informatie (https://ffleren.web.app/re_mbo4/re_mbo4_d5/re_mbo4_d5_c04) */
+window.LES = {
+  opleiding: "Software Developer (niveau 4)",
+  wanneer: "Kwantitatieve informatie · les 4",
+  titel: "Grafische informatie",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Wat is de gemiddelde score?</h1>
+      <div class="twee">
+        <div class="kaart" style="padding:14px 18px"><svg viewBox="0 0 480 230" width="100%" style="max-height:230px" role="img" aria-label="Staafdiagram reviews: 5 sterren 120, 4 sterren 60, 3 sterren 10, 2 sterren 5, 1 ster 5"><line x1="60" y1="200.0" x2="460" y2="200.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="50" y="205.0" text-anchor="end" font-size="14" fill="#53666B">0</text><line x1="60" y1="170.8" x2="460" y2="170.8" stroke="#E4E1DA" stroke-width="1.5"/><text x="50" y="175.8" text-anchor="end" font-size="14" fill="#53666B">20</text><line x1="60" y1="141.7" x2="460" y2="141.7" stroke="#E4E1DA" stroke-width="1.5"/><text x="50" y="146.7" text-anchor="end" font-size="14" fill="#53666B">40</text><line x1="60" y1="112.5" x2="460" y2="112.5" stroke="#E4E1DA" stroke-width="1.5"/><text x="50" y="117.5" text-anchor="end" font-size="14" fill="#53666B">60</text><line x1="60" y1="83.3" x2="460" y2="83.3" stroke="#E4E1DA" stroke-width="1.5"/><text x="50" y="88.3" text-anchor="end" font-size="14" fill="#53666B">80</text><line x1="60" y1="54.2" x2="460" y2="54.2" stroke="#E4E1DA" stroke-width="1.5"/><text x="50" y="59.2" text-anchor="end" font-size="14" fill="#53666B">100</text><line x1="60" y1="25.0" x2="460" y2="25.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="50" y="30.0" text-anchor="end" font-size="14" fill="#53666B">120</text><rect x="81.4" y="25.0" width="53.2" height="175.0" rx="6" fill="#6698AD"/><text x="108.0" y="222" text-anchor="middle" font-size="15" font-weight="600" fill="#1E2426">5★</text><rect x="157.4" y="112.5" width="53.2" height="87.5" rx="6" fill="#6698AD"/><text x="184.0" y="222" text-anchor="middle" font-size="15" font-weight="600" fill="#1E2426">4★</text><rect x="233.4" y="185.4" width="53.2" height="14.6" rx="6" fill="#6698AD"/><text x="260.0" y="222" text-anchor="middle" font-size="15" font-weight="600" fill="#1E2426">3★</text><rect x="309.4" y="192.7" width="53.2" height="7.3" rx="6" fill="#6698AD"/><text x="336.0" y="222" text-anchor="middle" font-size="15" font-weight="600" fill="#1E2426">2★</text><rect x="385.4" y="192.7" width="53.2" height="7.3" rx="6" fill="#6698AD"/><text x="412.0" y="222" text-anchor="middle" font-size="15" font-weight="600" fill="#1E2426">1★</text><line x1="60" y1="200" x2="460" y2="200" stroke="#1E2426" stroke-width="2"/><text x="6" y="16" font-size="13" fill="#53666B">reviews</text></svg></div>
+        <div>
+          <p style="font-size:1.1em;margin-top:6px">Je app heeft <b>200 reviews</b> in de store. Wat is het gemiddelde aantal sterren (<i lang="en">average rating</i>)?</p>
+          <p style="font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+          <div class="keuzes"><button class="keuze" data-uitleg="Dat is het gemiddelde van 1 t/m 5. Maar de meeste reviews zijn 5 sterren.">3,0</button><button class="keuze" data-goed data-uitleg="Goed! (5×120 + 4×60 + 3×10 + 2×5 + 1×5) : 200 = 885 : 200 ≈ 4,4.">4,4</button><button class="keuze" data-uitleg="Tel ook de lagere scores mee.">4,8</button></div><div class="terug"></div>
+        </div>
+      </div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Mediaan van 3, 9, 4, 12, 5?</p><p class="zacht">Eerst sorteren</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>5</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Gemiddelde van 10, 20, 30 en 100?</p><p class="zacht">160 : 4</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>40</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">18 van de 24 testers vindt de app makkelijk. Hoeveel %?</p><p class="zacht">18 : 24 × 100</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>75%</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Houdt de database het?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #4017</span><span>Architectuur</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Alleen bij een <i lang="en">cache miss</i> gaat een request door naar de database.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><svg viewBox="0 0 620 180" width="100%" style="max-height:140px" role="img" aria-label="Architectuur: API met 1000 requests per seconde, verbonden met een cache met hit ratio 80 procent en een database met maximaal 150 queries per seconde"><path d="M310 54 V87.0 H160 V120" fill="none" stroke="#53666B" stroke-width="2.5"/><path d="M310 54 V87.0 H460 V120" fill="none" stroke="#53666B" stroke-width="2.5"/><rect x="220" y="0" width="180" height="54" rx="10" fill="#FFE398" stroke="#53666B" stroke-width="2"/><text x="310.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1E2426">API</text><text x="310.0" y="43" text-anchor="middle" font-size="13" fill="#1E2426">1000 requests/s</text><rect x="60" y="120" width="200" height="54" rx="10" fill="#A6EBC7" stroke="#53666B" stroke-width="2"/><text x="160.0" y="144" text-anchor="middle" font-size="15" font-weight="700" fill="#1E2426">Cache</text><text x="160.0" y="163" text-anchor="middle" font-size="13" fill="#1E2426">hit ratio 80%</text><rect x="360" y="120" width="200" height="54" rx="10" fill="#B2C6D3" stroke="#53666B" stroke-width="2"/><text x="460.0" y="144" text-anchor="middle" font-size="15" font-weight="700" fill="#1E2426">Database</text><text x="460.0" y="163" text-anchor="middle" font-size="13" fill="#1E2426">max 150 queries/s</text></svg></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel requests/s zijn een <i lang="en">cache hit</i>?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>80% van 1000 = 800</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel gaan er naar de database?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>1000 − 800 = 200 per seconde</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Kan de database dat aan?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="De database kan maar 150 queries per seconde aan.">Ja</button><button class="keuze" data-goed data-uitleg="Goed! 200 − 150 = 50 te veel.">Nee, 50/s te veel</button><button class="keuze" data-uitleg="Alleen de cache misses (200) gaan naar de database.">Ja, 650/s over</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Omgaan met kwantitatieve informatie</div>
+          <h2 style="margin-top:6px">Grafische informatie</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Plaatjes met informatie</li><li><span>2</span>Statistische informatie</li><li><span>3</span>Gemiddelde</li><li><span>4</span>Onderzoeksresultaten</li><li><span>5</span>Schema's met informatie</li></ol>
+          <p class="zacht" style="margin:6px 0 10px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d5/re_mbo4_d5_c04" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Gewogen gemiddelde: waarde × aantal, optellen, : totaal</p><p>Mediaan = middelste waarde</p><p style="margin:0">EN: <i lang="en">average</i> · <i lang="en">median</i> · <i lang="en">hit ratio</i></p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

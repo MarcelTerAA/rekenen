@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meten en eenheden – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Meten en eenheden · System Engineer · Grootheden en eenheden les 1
+   ffRekenen: MBO niveau 4 › Grootheden en eenheden › Meten en eenheden (https://ffleren.web.app/re_mbo4/re_mbo4_d1/re_mbo4_d1_c01) */
+window.LES = {
+  opleiding: "System Engineer (niveau 4)",
+  wanneer: "Grootheden en eenheden · les 1",
+  titel: "Meten en eenheden",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Past de server in het rack?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Een rackserver is <b>780 mm</b> diep. Het rack is <b>1,0 m</b> diep. Achter de server moet <b>15 cm</b> vrij blijven voor kabels.<br>Past het?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-goed data-uitleg="Goed! 1000 − 780 − 150 = 70 mm = 7 cm over.">Ja, 7 cm over</button><button class="keuze" data-uitleg="Reken alles in mm: 1000 − 780 = 220 mm. Daar gaat 150 mm af.">Nee, 8 cm tekort</button><button class="keuze" data-uitleg="Je bent de 15 cm voor kabels vergeten.">Ja, 22 cm over</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">1U = 44,45 mm. Hoe hoog is 2U in cm?</p><p class="zacht">2 × 44,45 mm</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>88,9 mm = 8,89 cm</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">0,8 m = … mm</p><p class="zacht">× 1000</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>800 mm</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">1 inch = 2,54 cm. Hoe breed is een 19 inch rack?</p><p class="zacht">19 × 2,54</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>48,26 cm</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Hoeveel servers passen er nog?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #3001</span><span>Datacenter</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">In een rack van <b>42U</b> komen nieuwe <b>2U-servers</b>. Er hangt al apparatuur in.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><ul class="specs"><li><span>Switches</span><b>2 × 1U</b></li><li><span>Patchpanelen</span><b>2 × 1U</b></li><li><span>UPS</span><b>1 × 3U</b></li><li><span>Storage</span><b>1 × 4U</b></li><li><span>1U</span><b>44,45 mm</b></li></ul></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel U is al in gebruik? Hoeveel is vrij?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>2 + 2 + 3 + 4 = 11U in gebruik → 42 − 11 = 31U vrij</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel cm is die vrije ruimte?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>31 × 4,445 cm ≈ 137,8 cm</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Hoeveel 2U-servers passen er nog in?</b></p>
+            <div class="keuzes"><button class="keuze" data-goed data-uitleg="Goed! 31 : 2 = 15,5 → 15 servers (1U blijft over).">15</button><button class="keuze" data-uitleg="16 × 2U = 32U. Er is maar 31U vrij.">16</button><button class="keuze" data-uitleg="Een 2U-server neemt 2 units in.">31</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Grootheden en eenheden</div>
+          <h2 style="margin-top:6px">Meten en eenheden</h2>
+          <ol class="onderdelen"><li><span>1</span>Meeteenheden</li><li><span>2</span>Meters aflezen</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d1/re_mbo4_d1_c01" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>1U = <span class="eenheid">44,45 mm</span> · 1 inch = 2,54 cm</p><p>km · hm · dam · <b>m</b> · dm · cm · mm</p><p style="margin:0">Eerst alles in dezelfde eenheid, dan rekenen.</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

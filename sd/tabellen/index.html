@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabellen – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Tabellen · Software Developer · Kwantitatieve informatie les 1
+   ffRekenen: MBO niveau 4 › Omgaan met kwantitatieve informatie › Tabellen (https://ffleren.web.app/re_mbo4/re_mbo4_d5/re_mbo4_d5_c01) */
+window.LES = {
+  opleiding: "Software Developer (niveau 4)",
+  wanneer: "Kwantitatieve informatie · les 1",
+  titel: "Tabellen",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Welk endpoint is te traag?</h1>
+      <div class="twee">
+        <div class="kaart" style="padding:14px 18px"><table class="vtabel klein"><thead><tr><th><i lang="en">Endpoint</i></th><th><i lang="en">Response time</i> (ms)</th></tr></thead><tbody><tr><th>/login</th><td>120</td></tr><tr><th>/products</th><td>340</td></tr><tr><th>/cart</th><td>95</td></tr><tr><th>/checkout</th><td>610</td></tr></tbody></table></div>
+        <div>
+          <p style="font-size:1.1em;margin-top:6px">In de <i lang="en">SLA</i> staat: elke API-call is binnen <b>500 ms</b> klaar. Welk <i lang="en">endpoint</i> haalt dat niet?</p>
+          <p style="font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+          <div class="keuzes"><button class="keuze" data-uitleg="340 ms is onder de 500 ms.">/products</button><button class="keuze" data-goed data-uitleg="Goed! 610 ms is boven de 500 ms. Tijd om te optimaliseren.">/checkout</button><button class="keuze" data-uitleg="120 ms is ruim snel genoeg.">/login</button></div><div class="terug"></div>
+        </div>
+      </div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Trein vertrekt 08:47, aankomst 10:12. Reistijd?</p><p class="zacht">Eerst tot 09:00</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1 uur 25 min</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Gemiddelde van 120, 340, 95 en 610 ms?</p><p class="zacht">Optellen en : 4</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1165 : 4 = 291,25 ms</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Een databasetabel heeft 12 kolommen en 2500 rijen. Hoeveel cellen?</p><p class="zacht">12 × 2500</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>30 000</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Welk API-abonnement?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #4014</span><span>Back-end</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Jouw app doet <b>120 000</b> <i lang="en">API calls</i> per maand. Kies het goedkoopste <i lang="en">pricing tier</i>.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><table class="vtabel klein"><thead><tr><th><i lang="en">Tier</i></th><th>Inbegrepen</th><th>Per maand</th><th>Extra call</th></tr></thead><tbody><tr><th>Free</th><td>1 000</td><td>€ 0</td><td>—</td></tr><tr><th>Pro</th><td>50 000</td><td>€ 29</td><td>€ 0,001</td></tr><tr><th>Business</th><td>500 000</td><td>€ 199</td><td>—</td></tr></tbody></table></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel extra calls heb je bij Pro?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>120 000 − 50 000 = 70 000 extra calls</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Wat kost Pro per maand?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>€ 29 + 70 000 × € 0,001 = 29 + 70 = € 99</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Welk abonnement kies je?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="Free heeft maar 1000 calls en geen extra calls.">Free</button><button class="keuze" data-goed data-uitleg="Goed! € 99 per maand tegen € 199 voor Business.">Pro</button><button class="keuze" data-uitleg="Veel ruimte, maar € 100 per maand duurder dan Pro.">Business</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Omgaan met kwantitatieve informatie</div>
+          <h2 style="margin-top:6px">Tabellen</h2>
+          <ol class="onderdelen"><li><span>1</span>Gebruik van tabellen</li><li><span>2</span>Reistabellen</li><li><span>3</span>Rekenen met tabelgegevens</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d5/re_mbo4_d5_c01" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Lees eerst kopjes en eenheden (ms, €)</p><p>Totaal = vast bedrag + extra × prijs</p><p style="margin:0">EN: <i lang="en">table</i> · <i lang="en">row</i> · <i lang="en">column</i> · <i lang="en">pricing tier</i></p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

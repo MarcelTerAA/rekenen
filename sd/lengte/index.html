@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lengte – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Lengte · Software Developer · Grootheden en eenheden les 2
+   ffRekenen: MBO niveau 4 › Grootheden en eenheden › Lengte (https://ffleren.web.app/re_mbo4/re_mbo4_d1/re_mbo4_d1_c02) */
+window.LES = {
+  opleiding: "Software Developer (niveau 4)",
+  wanneer: "Grootheden en eenheden · les 2",
+  titel: "Lengte",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoe lang is die webpagina echt?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Een webpagina is <b>12 000 px</b> hoog. Op een telefoon is 1 pixel ongeveer <b>0,1 mm</b> (<i lang="en">pixel pitch</i>).<br>Hoe lang scrol je echt met je duim?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="12 000 × 0,1 mm = 1200 mm. Dat is meer dan 12 cm.">12 cm</button><button class="keuze" data-goed data-uitleg="Goed! 12 000 × 0,1 = 1200 mm = 1,2 m.">1,2 m</button><button class="keuze" data-uitleg="1200 mm = 120 cm = 1,2 m.">12 m</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">0,25 km = … m</p><p class="zacht">× 1000</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>250 m</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">1500 mm = … m</p><p class="zacht">: 1000</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1,5 m</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">84 cm + 1,6 m = … cm</p><p class="zacht">Alles in cm</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>84 + 160 = 244 cm</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Afstand in een route-app</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #4002</span><span>App</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">In een navigatie-app (<i lang="en">route planner</i>) bestaat een fietsroute uit vier stukken (<i lang="en">segments</i>). De app toont de totale afstand in km, <b>afgerond op 1 decimaal</b> (<i lang="en">rounded</i>).</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><table class="vtabel klein"><thead><tr><th><i lang="en">Segment</i></th><th>Afstand</th></tr></thead><tbody><tr><th>1</th><td>850 m</td></tr><tr><th>2</th><td>1,2 km</td></tr><tr><th>3</th><td>450 m</td></tr><tr><th>4</th><td>2,05 km</td></tr></tbody></table></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Wat is de totale afstand in meters?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>850 + 1200 + 450 + 2050 = 4550 m</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel km is dat?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>4550 m = 4,55 km</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Wat moet de app tonen?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="Bij 5 rond je naar boven af.">4,5 km</button><button class="keuze" data-goed data-uitleg="Goed! 4,55 afgerond op 1 decimaal = 4,6 km.">4,6 km</button><button class="keuze" data-uitleg="Let op de komma: 4550 m = 4,55 km.">45,5 km</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Grootheden en eenheden</div>
+          <h2 style="margin-top:6px">Lengte</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Lengtematen</li><li><span>2</span>m en km</li><li><span>3</span>m en cm</li><li><span>4</span>cm en mm</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d1/re_mbo4_d1_c02" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>km → m: × 1000 · m → cm: × 100</p><p>Eerst alles in dezelfde eenheid</p><p style="margin:0">EN: <i lang="en">distance</i> · <i lang="en">round</i> · <i lang="en">segment</i></p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

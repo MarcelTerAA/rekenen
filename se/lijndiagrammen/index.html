@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lijndiagrammen – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Lijndiagrammen · System Engineer · Kwantitatieve informatie les 3
+   ffRekenen: MBO niveau 4 › Omgaan met kwantitatieve informatie › Lijndiagrammen (https://ffleren.web.app/re_mbo4/re_mbo4_d5/re_mbo4_d5_c03) */
+window.LES = {
+  opleiding: "System Engineer (niveau 4)",
+  wanneer: "Kwantitatieve informatie · les 3",
+  titel: "Lijndiagrammen",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Wanneer is de CPU te druk?</h1>
+      <div class="twee">
+        <div class="kaart" style="padding:14px 18px"><svg viewBox="0 0 610 240" width="100%" style="max-height:235px" role="img" aria-label="Lijndiagram CPU-gebruik: 0 uur 20, 4 uur 15, 8 uur 55, 12 uur 80, 16 uur 70, 20 uur 40 procent"><line x1="64" y1="205.0" x2="584" y2="205.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="210.0" text-anchor="end" font-size="14" fill="#53666B">0</text><line x1="64" y1="160.0" x2="584" y2="160.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="165.0" text-anchor="end" font-size="14" fill="#53666B">25</text><line x1="64" y1="115.0" x2="584" y2="115.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="120.0" text-anchor="end" font-size="14" fill="#53666B">50</text><line x1="64" y1="70.0" x2="584" y2="70.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="75.0" text-anchor="end" font-size="14" fill="#53666B">75</text><line x1="64" y1="25.0" x2="584" y2="25.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="30.0" text-anchor="end" font-size="14" fill="#53666B">100</text><text x="64.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">0:00</text><text x="168.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">4:00</text><text x="272.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">8:00</text><text x="376.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">12:00</text><text x="480.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">16:00</text><text x="584.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">20:00</text><polyline points="64.0,169.0 168.0,178.0 272.0,106.0 376.0,61.0 480.0,79.0 584.0,133.0" fill="none" stroke="#FF5900" stroke-width="4" stroke-linejoin="round"/><circle cx="64.0" cy="169.0" r="5" fill="#fff" stroke="#FF5900" stroke-width="3"/><circle cx="168.0" cy="178.0" r="5" fill="#fff" stroke="#FF5900" stroke-width="3"/><circle cx="272.0" cy="106.0" r="5" fill="#fff" stroke="#FF5900" stroke-width="3"/><circle cx="376.0" cy="61.0" r="5" fill="#fff" stroke="#FF5900" stroke-width="3"/><circle cx="480.0" cy="79.0" r="5" fill="#fff" stroke="#FF5900" stroke-width="3"/><circle cx="584.0" cy="133.0" r="5" fill="#fff" stroke="#FF5900" stroke-width="3"/><line x1="64" y1="205" x2="584" y2="205" stroke="#1E2426" stroke-width="2"/><text x="6" y="14" font-size="13" fill="#53666B">CPU %</text><line x1="64" y1="70" x2="584" y2="70" stroke="#D2652A" stroke-width="2.5" stroke-dasharray="8 6"/><text x="584" y="63" text-anchor="end" font-size="13" font-weight="700" fill="#D2652A">75%</text></svg></div>
+        <div>
+          <p style="font-size:1.1em;margin-top:6px">Dit is het CPU-gebruik van een webserver op een dag. Boven <b>75%</b> komt er een extra server bij (autoscaling).<br>Wanneer gebeurt dat?</p>
+          <p style="font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+          <div class="keuzes"><button class="keuze" data-uitleg="Om 08:00 is het 55%. Nog onder de 75%.">rond 08:00</button><button class="keuze" data-goed data-uitleg="Goed! Om 12:00 is het 80%.">rond 12:00</button><button class="keuze" data-uitleg="Om 20:00 is het 's avonds rustig: 40%.">rond 20:00</button></div><div class="terug"></div>
+        </div>
+      </div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Van 55% naar 80% in 4 uur. Hoeveel per uur?</p><p class="zacht">25 : 4</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>6,25% per uur</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">80% van 24 TB = … TB</p><p class="zacht">0,8 × 24</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>19,2 TB</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Een rechte stijgende lijn betekent…</p><p class="zacht">Elke stap evenveel?</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>Elke periode evenveel groei (lineair)</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Wanneer gaat het storage-alarm af?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #3016</span><span>Storage</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Het storagesysteem is <b>24 TB</b>. Bij <b>80%</b> gaat er een alarm af. De grafiek toont het gebruik.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><svg viewBox="0 0 610 240" width="100%" style="max-height:235px" role="img" aria-label="Lijndiagram storage: januari 10, april 13, juli 16, oktober 19 TB"><line x1="64" y1="205.0" x2="584" y2="205.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="210.0" text-anchor="end" font-size="14" fill="#53666B">0</text><line x1="64" y1="169.0" x2="584" y2="169.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="174.0" text-anchor="end" font-size="14" fill="#53666B">5</text><line x1="64" y1="133.0" x2="584" y2="133.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="138.0" text-anchor="end" font-size="14" fill="#53666B">10</text><line x1="64" y1="97.0" x2="584" y2="97.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="102.0" text-anchor="end" font-size="14" fill="#53666B">15</text><line x1="64" y1="61.0" x2="584" y2="61.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="66.0" text-anchor="end" font-size="14" fill="#53666B">20</text><line x1="64" y1="25.0" x2="584" y2="25.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="30.0" text-anchor="end" font-size="14" fill="#53666B">25</text><text x="64.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">jan</text><text x="194.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">apr</text><text x="324.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">jul</text><text x="454.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">okt</text><text x="584.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">jan</text><polyline points="64.0,133.0 194.0,111.4 324.0,89.8 454.0,68.2" fill="none" stroke="#6698AD" stroke-width="4" stroke-linejoin="round"/><circle cx="64.0" cy="133.0" r="5" fill="#fff" stroke="#6698AD" stroke-width="3"/><circle cx="194.0" cy="111.4" r="5" fill="#fff" stroke="#6698AD" stroke-width="3"/><circle cx="324.0" cy="89.8" r="5" fill="#fff" stroke="#6698AD" stroke-width="3"/><circle cx="454.0" cy="68.2" r="5" fill="#fff" stroke="#6698AD" stroke-width="3"/><line x1="64" y1="205" x2="584" y2="205" stroke="#1E2426" stroke-width="2"/><text x="6" y="14" font-size="13" fill="#53666B">TB</text></svg></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel TB groeit het per maand?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>3 TB per 3 maanden = 1 TB per maand</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Bij hoeveel TB gaat het alarm af?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>80% van 24 = 19,2 TB</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>In welke maand gaat het alarm af?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="In oktober is het 19 TB. Net onder 19,2 TB.">oktober</button><button class="keuze" data-goed data-uitleg="Goed! In november is het 20 TB: boven 19,2 TB.">november</button><button class="keuze" data-uitleg="Dan is het systeem al bijna vol (24 TB).">maart</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Omgaan met kwantitatieve informatie</div>
+          <h2 style="margin-top:6px">Lijndiagrammen</h2>
+          <ol class="onderdelen"><li><span>1</span>Van tabel of staafdiagram naar lijngrafiek</li><li><span>2</span>Aflezen van een lijndiagram</li><li><span>3</span>Tijddiagrammen</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d5/re_mbo4_d5_c03" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Groei per maand = toename : aantal maanden</p><p>Doortrekken van de lijn = voorspellen</p><p style="margin:0">Alarm bij 80% = 0,8 × capaciteit</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

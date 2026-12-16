@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inhoud – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Inhoud · Software Developer · Grootheden en eenheden les 4
+   ffRekenen: MBO niveau 4 › Grootheden en eenheden › Inhoud (https://ffleren.web.app/re_mbo4/re_mbo4_d1/re_mbo4_d1_c04) */
+window.LES = {
+  opleiding: "Software Developer (niveau 4)",
+  wanneer: "Grootheden en eenheden · les 4",
+  titel: "Inhoud",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoeveel kopjes koffie?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Voor een kantine-app reken je uit hoeveel kopjes er uit een koffiekan gaan. De kan is <b>1,5 L</b>, een kopje is <b>125 mL</b>.</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="8 × 125 mL = 1000 mL. Er past meer in de kan.">8</button><button class="keuze" data-goed data-uitleg="Goed! 1500 mL : 125 mL = 12 kopjes.">12</button><button class="keuze" data-uitleg="1,5 L = 1500 mL, niet 15 000 mL.">120</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">2,5 L = … cL</p><p class="zacht">× 100</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>250 cL</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">45 cL = … mL</p><p class="zacht">× 10</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>450 mL</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">0,3 L + 25 cL = … mL</p><p class="zacht">Alles in mL</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>300 + 250 = 550 mL</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Porties omrekenen in een recepten-app</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #4004</span><span>App</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Een recept is voor <b>4 personen</b>. De gebruiker kiest <b>6 personen</b>. Je functie rekent de hoeveelheden om (<i lang="en">scaling</i>) en toont alles in mL.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><ul class="specs"><li><span>Melk</span><b>0,5 L</b></li><li><span>Room</span><b>15 cL</b></li><li><span>Olie</span><b>30 mL</b></li><li><span>Personen</span><b>4 → 6</b></li></ul></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Met welke factor (<i lang="en">factor</i>) vermenigvuldig je?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>6 : 4 = 1,5</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel mL melk voor 6 personen?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>0,5 L = 500 mL × 1,5 = 750 mL</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Hoeveel mL vloeistof is het samen voor 6 personen?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="Dat is voor 4 personen (500 + 150 + 30).">680 mL</button><button class="keuze" data-goed data-uitleg="Goed! (500 + 150 + 30) × 1,5 = 1020 mL.">1020 mL</button><button class="keuze" data-uitleg="1020 mL = 1,02 L, niet 1,02 mL.">1,02 mL</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Grootheden en eenheden</div>
+          <h2 style="margin-top:6px">Inhoud</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Inhoudsmaten</li><li><span>2</span>Omrekenen L > dL > cL</li><li><span>3</span>Omrekenen cL > mL</li><li><span>4</span>Omrekenen L > cL > mL</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d1/re_mbo4_d1_c04" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>L · dL · cL · mL: × 10 per stap</p><p>Eerst alles naar dezelfde eenheid</p><p style="margin:0">EN: <i lang="en">volume</i> · <i lang="en">unit conversion</i> · <i lang="en">scaling</i></p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

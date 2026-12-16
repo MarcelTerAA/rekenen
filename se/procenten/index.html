@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procenten – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Procenten · System Engineer · Procenten gebruiken les 1
+   ffRekenen: MBO niveau 4 › Procenten gebruiken › Procenten (https://ffleren.web.app/re_mbo4/re_mbo4_d4/re_mbo4_d4_c01) */
+window.LES = {
+  opleiding: "System Engineer (niveau 4)",
+  wanneer: "Procenten gebruiken · les 1",
+  titel: "Procenten",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoeveel downtime mag er zijn?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">In het contract staat een uptime van <b>99,9%</b> per jaar. Een jaar heeft <b>8760 uur</b>.<br>Hoeveel uur mag de server per jaar plat liggen?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="Er mag 0,1% plat liggen. 0,1% van 8760 uur = …">0,9 uur</button><button class="keuze" data-goed data-uitleg="Goed! 100% − 99,9% = 0,1%. 0,1% van 8760 = 8,76 uur.">8,76 uur</button><button class="keuze" data-uitleg="Dat is 1%. Het is 0,1%.">87,6 uur</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Een prijs gaat van € 80 naar € 100. Hoeveel % stijging?</p><p class="zacht">20 : 80 × 100</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>25%</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Eerst 20% korting, daarna nog 10%. Hoeveel % korting totaal?</p><p class="zacht">0,8 × 0,9 = …</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>0,72 → 28%</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">€ 1210 incl. 21% btw. Hoeveel excl. btw?</p><p class="zacht">: 1,21</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>€ 1000</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Is de storage groot genoeg?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #3013</span><span>Storage</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">De data groeit <b>25%</b> per jaar. Is een nieuw systeem van <b>60 TB</b> over 2 jaar nog groot genoeg?</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><ul class="specs"><li><span>Nu in gebruik</span><b>40 TB</b></li><li><span>Groei</span><b>25% per jaar</b></li><li><span>Nieuw systeem</span><b>60 TB</b></li><li><span>Moet mee</span><b>2 jaar</b></li></ul></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel TB na 1 jaar?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>40 × 1,25 = 50 TB</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel TB na 2 jaar?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>50 × 1,25 = 62,5 TB</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Is 60 TB genoeg voor 2 jaar?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="Dan reken je 2 × 10 TB groei. Maar 25% van 50 TB is 12,5 TB.">Ja, 10 TB over</button><button class="keuze" data-goed data-uitleg="Goed! 40 × 1,25 × 1,25 = 62,5 TB.">Nee, 2,5 TB tekort</button><button class="keuze" data-uitleg="Na 2 jaar is het 62,5 TB.">Ja, precies</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Procenten gebruiken</div>
+          <h2 style="margin-top:6px">Procenten</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Rekenen met %</li><li><span>2</span>Procenten berekenen</li><li><span>3</span>Meer dan 100%</li><li><span>4</span>Procenten en breuken</li><li><span>5</span>Procenten van procenten</li><li><span>6</span>Rekenen met BTW</li></ol>
+          <p class="zacht" style="margin:6px 0 10px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d4/re_mbo4_d4_c01" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Groei 25% → × 1,25 (meer dan 100%)</p><p>Twee jaar groei: × 1,25 × 1,25</p><p style="margin:0">Excl. btw = incl. : 1,21</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gewicht – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Gewicht · System Engineer · Grootheden en eenheden les 3
+   ffRekenen: MBO niveau 4 › Grootheden en eenheden › Gewicht (https://ffleren.web.app/re_mbo4/re_mbo4_d1/re_mbo4_d1_c03) */
+window.LES = {
+  opleiding: "System Engineer (niveau 4)",
+  wanneer: "Grootheden en eenheden · les 3",
+  titel: "Gewicht",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Houdt de vloer het?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">De vloer van de serverruimte draagt maximaal <b>1000 kg per m²</b>. Een vol rack weegt <b>680 kg</b> en staat op <b>0,6 m × 1,0 m</b>.<br>Kan dat?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="680 kg op maar 0,6 m². Reken uit hoeveel dat per m² is.">Ja, makkelijk</button><button class="keuze" data-goed data-uitleg="Goed! 680 : 0,6 ≈ 1133 kg per m². Te zwaar: verdeel de last met een plaat.">Nee, ± 1133 kg per m²</button><button class="keuze" data-uitleg="Het rack staat niet op 1 m², maar op 0,6 m².">Ja, 680 kg per m²</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">0,045 kg = … g</p><p class="zacht">× 1000</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>45 g</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">1,2 ton = … kg</p><p class="zacht">1 ton = 1000 kg</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1200 kg</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">2500 mg = … g</p><p class="zacht">: 1000</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>2,5 g</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Hoe zwaar mag het rack worden?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #3003</span><span>Datacenter</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Het rack mag maximaal <b>800 kg</b> apparatuur dragen. Hoeveel servers van <b>28,5 kg</b> kunnen er nog bij?</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><ul class="specs"><li><span>Storage</span><b>2 × 62 kg</b></li><li><span>UPS</span><b>45 kg</b></li><li><span>Switches</span><b>2 × 4,8 kg</b></li><li><span>Server</span><b>28,5 kg per stuk</b></li></ul></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel weegt de apparatuur nu?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>124 + 45 + 9,6 = 178,6 kg</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel kg mag er nog bij?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>800 − 178,6 = 621,4 kg</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Hoeveel servers kunnen er nog bij?</b></p>
+            <div class="keuzes"><button class="keuze" data-goed data-uitleg="Goed! 621,4 : 28,5 ≈ 21,8 → 21 servers.">21</button><button class="keuze" data-uitleg="22 × 28,5 = 627 kg. Dat is meer dan 621,4 kg.">22</button><button class="keuze" data-uitleg="28 × 28,5 kg = 798 kg. Er hangt al 178,6 kg in.">28</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Grootheden en eenheden</div>
+          <h2 style="margin-top:6px">Gewicht</h2>
+          <ol class="onderdelen"><li><span>1</span>Wegen en meeteenheden</li><li><span>2</span>kg en g</li><li><span>3</span>g en mg</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d1/re_mbo4_d1_c03" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>kg → g → mg: <b>× 1000</b> per stap</p><p>1 ton = 1000 kg</p><p style="margin:0">Druk = gewicht : oppervlakte (kg per m²)</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

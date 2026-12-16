@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D/3D – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: 2D/3D · Software Developer · Oriëntatie 2D en 3D les 4
+   ffRekenen: MBO niveau 4 › Oriëntatie in de twee- en driedimensionale wereld › 2D/3D (https://ffleren.web.app/re_mbo4/re_mbo4_d2/re_mbo4_d2_c03) */
+window.LES = {
+  opleiding: "Software Developer (niveau 4)",
+  wanneer: "Oriëntatie 2D en 3D · les 4",
+  titel: "2D/3D",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoe ver is de deur?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">In een 2D-game is een <i lang="en">tile</i> <b>32 × 32 px</b> en stelt <b>1 m</b> voor. De speler staat op tile (3, 5), de deur op tile (11, 5).<br>Hoe ver is de deur?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-goed data-uitleg="Goed! 11 − 3 = 8 tiles = 8 m (256 px).">8 m</button><button class="keuze" data-uitleg="Alleen x verandert: 11 − 3 = 8.">16 m</button><button class="keuze" data-uitleg="256 is het aantal pixels, 8 tiles = 8 m.">256 m</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Schaal 1 : 100. 3 cm op de tekening is … echt</p><p class="zacht">3 × 100 cm</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>3 m</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">In het punt (x, y): wat geeft x aan?</p><p class="zacht">Links-rechts of boven-onder?</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>De horizontale positie</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Wat laat een <i lang="en">exploded view</i> zien?</p><p class="zacht">Exploded = …</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>Alle onderdelen uit elkaar getrokken</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Looproute in een indoor-navigatie-app</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #4010</span><span>App</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Op de plattegrond in de app is <b>1 px = 5 cm</b> (<i lang="en">scale</i>). De route loopt eerst horizontaal, dan verticaal. Gemiddelde loopsnelheid: <b>1,4 m/s</b>.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><svg viewBox="0 0 400 270" width="100%" style="max-height:220px" role="img" aria-label="Plattegrond in pixels: lokaal op x 120 y 80, kantine op x 520 y 380. Route eerst horizontaal, dan verticaal."><line x1="30.0" y1="20" x2="30.0" y2="260" stroke="#E4E1DA" stroke-width="1.2"/><text x="30.0" y="14" text-anchor="middle" font-size="11" fill="#53666B">0</text><line x1="90.0" y1="20" x2="90.0" y2="260" stroke="#E4E1DA" stroke-width="1.2"/><text x="90.0" y="14" text-anchor="middle" font-size="11" fill="#53666B">100</text><line x1="150.0" y1="20" x2="150.0" y2="260" stroke="#E4E1DA" stroke-width="1.2"/><text x="150.0" y="14" text-anchor="middle" font-size="11" fill="#53666B">200</text><line x1="210.0" y1="20" x2="210.0" y2="260" stroke="#E4E1DA" stroke-width="1.2"/><text x="210.0" y="14" text-anchor="middle" font-size="11" fill="#53666B">300</text><line x1="270.0" y1="20" x2="270.0" y2="260" stroke="#E4E1DA" stroke-width="1.2"/><text x="270.0" y="14" text-anchor="middle" font-size="11" fill="#53666B">400</text><line x1="330.0" y1="20" x2="330.0" y2="260" stroke="#E4E1DA" stroke-width="1.2"/><text x="330.0" y="14" text-anchor="middle" font-size="11" fill="#53666B">500</text><line x1="390.0" y1="20" x2="390.0" y2="260" stroke="#E4E1DA" stroke-width="1.2"/><text x="390.0" y="14" text-anchor="middle" font-size="11" fill="#53666B">600</text><line x1="30" y1="20.0" x2="390" y2="20.0" stroke="#E4E1DA" stroke-width="1.2"/><text x="24" y="24.0" text-anchor="end" font-size="11" fill="#53666B">0</text><line x1="30" y1="80.0" x2="390" y2="80.0" stroke="#E4E1DA" stroke-width="1.2"/><text x="24" y="84.0" text-anchor="end" font-size="11" fill="#53666B">100</text><line x1="30" y1="140.0" x2="390" y2="140.0" stroke="#E4E1DA" stroke-width="1.2"/><text x="24" y="144.0" text-anchor="end" font-size="11" fill="#53666B">200</text><line x1="30" y1="200.0" x2="390" y2="200.0" stroke="#E4E1DA" stroke-width="1.2"/><text x="24" y="204.0" text-anchor="end" font-size="11" fill="#53666B">300</text><line x1="30" y1="260.0" x2="390" y2="260.0" stroke="#E4E1DA" stroke-width="1.2"/><text x="24" y="264.0" text-anchor="end" font-size="11" fill="#53666B">400</text><path d="M102.0 68.0 H342.0 V248.0" fill="none" stroke="#FF5900" stroke-width="3.5" stroke-dasharray="8 6"/><circle cx="102.0" cy="68.0" r="8" fill="#6698AD"/><text x="102.0" y="92.0" text-anchor="middle" font-size="12" font-weight="700">lokaal (120, 80)</text><circle cx="342.0" cy="248.0" r="8" fill="#26C373"/><text x="336.0" y="270.0" text-anchor="end" font-size="12" font-weight="700">kantine (520, 380)</text></svg></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel meter is het horizontale stuk?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>520 − 120 = 400 px × 5 cm = 2000 cm = 20 m</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel meter is de hele route?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>verticaal 380 − 80 = 300 px = 15 m → 20 + 15 = 35 m</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Welke looptijd toont de app?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="Je hebt alleen het verticale stuk gebruikt, of × gedaan.">± 14 s</button><button class="keuze" data-goed data-uitleg="Goed! 35 : 1,4 = 25 seconden.">± 25 s</button><button class="keuze" data-uitleg="Dat is 35 × 1,4. Tijd = afstand : snelheid.">± 49 s</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Oriëntatie in de twee- en driedimensionale wereld</div>
+          <h2 style="margin-top:6px">2D/3D</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Oriëntatie op 2D/3D</li><li><span>2</span>Doorsnedes en exploded views</li><li><span>3</span>Plattegronden en coördinaten</li><li><span>4</span>Schaal</li><li><span>5</span>Schaalmodellen</li></ol>
+          <p class="zacht" style="margin:6px 0 10px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d2/re_mbo4_d2_c03" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Coördinaat (x, y): eerst horizontaal, dan verticaal</p><p>Echte afstand = pixels × schaal</p><p style="margin:0">EN: <i lang="en">coordinates</i> · <i lang="en">scale</i> · <i lang="en">cross-section</i></p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

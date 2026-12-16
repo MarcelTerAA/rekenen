@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gekoppelde grootheden en formules – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Gekoppelde grootheden en formules · System Engineer · Grootheden en eenheden les 6
+   ffRekenen: MBO niveau 4 › Grootheden en eenheden › Gekoppelde grootheden en formules (https://ffleren.web.app/re_mbo4/re_mbo4_d1/re_mbo4_d1_c06) */
+window.LES = {
+  opleiding: "System Engineer (niveau 4)",
+  wanneer: "Grootheden en eenheden · les 6",
+  titel: "Gekoppelde grootheden en formules",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoe lang duurt de back-up?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Een back-up van <b>1,8 TB</b> (= 1 800 000 MB) gaat over een lijn van <b>125 MB per seconde</b>.<br>Hoe lang duurt het ongeveer?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="1 800 000 : 125 = 14 400 seconden. Hoeveel uur is dat?">± 30 minuten</button><button class="keuze" data-goed data-uitleg="Goed! 14 400 s : 3600 = 4 uur.">± 4 uur</button><button class="keuze" data-uitleg="14 400 is het aantal seconden, geen uren.">± 14 uur</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Formule: kosten = 0,25 × kWh + 12. Wat kost 200 kWh?</p><p class="zacht">Eerst ×, dan +</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>€ 62</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Lineaire formule y = 3x + 5. Wat is y als x = 4?</p><p class="zacht">3 × 4 + 5</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>17</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Kwadratische formule A = z². Wat is A als z = 1,5?</p><p class="zacht">1,5 × 1,5</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>2,25</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Wat kosten de cloudservers?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #3006</span><span>Cloud</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Een klant draait <b>6 VM's</b> in de cloud. De rekening volgt een formule.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><ul class="specs"><li><span>Formule</span><b>kosten = 0,045 × VM-uren + 25</b></li><li><span>Uren per maand (24/7)</span><b>720</b></li><li><span>Aantal VM's</span><b>6</b></li></ul></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel VM-uren per maand bij 24/7?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>6 × 720 = 4320 VM-uren</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Wat kost dat per maand?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>0,045 × 4320 + 25 = 194,40 + 25 = € 219,40</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>De VM's staan alleen 22 werkdagen × 10 uur aan. Wat kost het dan?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="Je bent de vaste € 25 vergeten.">€ 59,40</button><button class="keuze" data-goed data-uitleg="Goed! 6 × 220 = 1320 uur. 0,045 × 1320 + 25 = € 84,40.">€ 84,40</button><button class="keuze" data-uitleg="Dat is het bedrag zonder vaste kosten bij 24/7.">€ 194,40</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Grootheden en eenheden</div>
+          <h2 style="margin-top:6px">Gekoppelde grootheden en formules</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Het woordje per</li><li><span>2</span>Vaste verbanden</li><li><span>3</span>Vuistregels en woordformules</li><li><span>4</span>Lineaire en kwadratische formules</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d1/re_mbo4_d1_c06" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Lineair: y = a × x + b (rechte lijn)</p><p>Kwadratisch: met x² (kromme lijn)</p><p style="margin:0">Tijd = hoeveelheid : snelheid</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

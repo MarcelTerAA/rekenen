@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meten en eenheden – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Meten en eenheden · Software Developer · Grootheden en eenheden les 1
+   ffRekenen: MBO niveau 4 › Grootheden en eenheden › Meten en eenheden (https://ffleren.web.app/re_mbo4/re_mbo4_d1/re_mbo4_d1_c01) */
+window.LES = {
+  opleiding: "Software Developer (niveau 4)",
+  wanneer: "Grootheden en eenheden · les 1",
+  titel: "Meten en eenheden",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoeveel pixels is een knop?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Een knop op een touchscreen moet minimaal <b>9 mm</b> breed zijn. Het scherm heeft <b>160 pixels per inch</b> (<i lang="en">ppi</i>). 1 inch = 25,4 mm.<br>Hoeveel pixels is de knop?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="Millimeters zijn geen pixels. Reken eerst om naar inch.">± 9 px</button><button class="keuze" data-goed data-uitleg="Goed! 9 : 25,4 ≈ 0,354 inch × 160 ≈ 57 px.">± 57 px</button><button class="keuze" data-uitleg="Dat is 9 × 160. Reken eerst mm om naar inch.">± 1440 px</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">1 inch = … cm</p><p class="zacht">Staat ook op een liniaal</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>2,54 cm</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Een laptopscherm is 15,6 inch (diagonaal). Hoeveel cm?</p><p class="zacht">15,6 × 2,54</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>≈ 39,6 cm</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">0,5 inch = … mm</p><p class="zacht">0,5 × 25,4</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>12,7 mm</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>A4 exporteren op 300 <i lang="en">dpi</i></h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #4001</span><span>Front-end</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Een gebruiker wil een rapport als afbeelding exporteren op <b>300 dpi</b> (<i lang="en">dots per inch</i>). Een A4 is <b>210 × 297 mm</b>.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><ul class="specs"><li><span>A4</span><b>210 × 297 mm</b></li><li><span>Resolutie (<i lang="en">resolution</i>)</span><b>300 dpi</b></li><li><span>1 inch</span><b>25,4 mm</b></li></ul></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel inch is 210 mm?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>210 : 25,4 ≈ 8,27 inch</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel pixels is de breedte?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>8,27 × 300 ≈ 2480 px</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Hoeveel pixels is de hoogte (297 mm)?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="Dat is 297 × 3. Reken eerst om naar inch.">891 px</button><button class="keuze" data-goed data-uitleg="Goed! 297 : 25,4 ≈ 11,69 inch × 300 ≈ 3508 px.">3508 px</button><button class="keuze" data-uitleg="Dat is 297 × 300. Mm zijn geen inches.">89 100 px</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Grootheden en eenheden</div>
+          <h2 style="margin-top:6px">Meten en eenheden</h2>
+          <ol class="onderdelen"><li><span>1</span>Meeteenheden</li><li><span>2</span>Meters aflezen</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d1/re_mbo4_d1_c01" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>1 inch = <span class="eenheid">25,4 mm</span></p><p>pixels = inch × dpi (of ppi)</p><p style="margin:0">EN: <i lang="en">resolution</i> · <i lang="en">dots per inch</i> · <i lang="en">unit</i></p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

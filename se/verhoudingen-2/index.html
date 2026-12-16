@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verhoudingen 2 – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Verhoudingen 2 · System Engineer · Verhoudingen les 2
+   ffRekenen: MBO niveau 4 › Verhoudingen herkennen en gebruiken › Verhoudingen 2 (https://ffleren.web.app/re_mbo4/re_mbo4_d3/re_mbo4_d3_c02) */
+window.LES = {
+  opleiding: "System Engineer (niveau 4)",
+  wanneer: "Verhoudingen · les 2",
+  titel: "Verhoudingen 2",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Welke SSD is voordeliger?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Een SSD van <b>3,84 TB</b> kost <b>€ 420</b>. Een SSD van <b>7,68 TB</b> kost <b>€ 760</b>.<br>Welke is per TB goedkoper?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="420 : 3,84 ≈ € 109 per TB. 760 : 7,68 ≈ € 99 per TB.">3,84 TB</button><button class="keuze" data-goed data-uitleg="Goed! ± € 99 per TB tegen ± € 109 per TB.">7,68 TB</button><button class="keuze" data-uitleg="De grote is twee keer zo groot, maar niet twee keer zo duur.">Even duur</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Een lijn van 500 Mbit/s. Hoeveel MB/s? (8 bit = 1 byte)</p><p class="zacht">500 : 8</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>62,5 MB/s</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Een auto rijdt 1 op 16. Hoeveel liter voor 240 km?</p><p class="zacht">240 : 16</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>15 liter</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Je rijdt 100 km/u. Hoe lang over 35 km?</p><p class="zacht">35 : 100 uur</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>0,35 uur = 21 min</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>40 TB naar het nieuwe datacenter</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #3012</span><span>Migratie</span><span class="st">NIEUW</span></div>
+            <p style="margin:0"><b>40 TB</b> moet naar een datacenter op 120 km. Lijn of schijven in de auto?</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><ul class="specs"><li><span>Lijn (effectief)</span><b>1 GB per seconde</b></li><li><span>Kopiëren naar/van schijven</span><b>2 GB per seconde</b></li><li><span>Afstand</span><b>120 km</b></li><li><span>Snelheid auto</span><b>80 km/u</b></li></ul></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoe lang duurt het via de lijn?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>40 000 GB : 1 = 40 000 s ≈ 11,1 uur</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoe lang duurt het met de auto (2 × kopiëren + rijden)?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>2 × kopiëren (2 × 5,6 u) + 1,5 u rijden ≈ 12,6 u</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Wat is sneller?</b></p>
+            <div class="keuzes"><button class="keuze" data-goed data-uitleg="Goed! Ruim een uur sneller.">Lijn</button><button class="keuze" data-uitleg="Je vergeet het kopiëren naar en van de schijven.">Auto</button><button class="keuze" data-uitleg="11,1 uur tegen 12,6 uur.">Even snel</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Verhoudingen herkennen en gebruiken</div>
+          <h2 style="margin-top:6px">Verhoudingen 2</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Prijsinformatie/eenheid</li><li><span>2</span>Brandstofverbruik</li><li><span>3</span>Snelheid</li><li><span>4</span>Wat je ook ziet</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d3/re_mbo4_d3_c02" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Prijs per eenheid = prijs : aantal</p><p>8 bit = 1 byte → Mbit/s : 8 = MB/s</p><p style="margin:0">Tijd = hoeveelheid : snelheid</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

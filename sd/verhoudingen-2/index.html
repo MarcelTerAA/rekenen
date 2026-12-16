@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verhoudingen 2 – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Verhoudingen 2 · Software Developer · Verhoudingen les 2
+   ffRekenen: MBO niveau 4 › Verhoudingen herkennen en gebruiken › Verhoudingen 2 (https://ffleren.web.app/re_mbo4/re_mbo4_d3/re_mbo4_d3_c02) */
+window.LES = {
+  opleiding: "Software Developer (niveau 4)",
+  wanneer: "Verhoudingen · les 2",
+  titel: "Verhoudingen 2",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Welk cloudabonnement is voordeliger?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Cloudopslag (<i lang="en">cloud storage</i>): <b>100 GB</b> voor <b>€ 1,99</b> per maand of <b>2 TB</b> (2000 GB) voor <b>€ 9,99</b> per maand. Welke is per GB goedkoper?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="1,99 : 100 ≈ € 0,020 per GB. 9,99 : 2000 ≈ € 0,005 per GB.">100 GB</button><button class="keuze" data-goed data-uitleg="Goed! ± € 0,005 per GB, vier keer goedkoper per GB.">2 TB</button><button class="keuze" data-uitleg="Reken de prijs per GB uit.">Even duur</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Download 40 MB/s. Hoe lang voor 1,2 GB (1200 MB)?</p><p class="zacht">1200 : 40</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>30 s</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Een e-auto rijdt 16 kWh per 100 km. Hoeveel kWh voor 250 km?</p><p class="zacht">2,5 × 16</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>40 kWh</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">80 km/u. Hoe ver kom je in 20 minuten?</p><p class="zacht">20 min = 1/3 uur</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>± 26,7 km</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Ritkosten-app</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #4012</span><span>App</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Je bouwt een app die ritten van een leasebedrijf berekent. Test je code met deze rit.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><ul class="specs"><li><span>Afstand</span><b>243 km</b></li><li><span>Verbruik</span><b>1 op 18</b></li><li><span>Benzine</span><b>€ 2,05 per liter</b></li><li><span>Reistijd</span><b>2 u 15 min</b></li></ul></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel liter benzine?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>243 : 18 = 13,5 L</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Wat kost de rit?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>13,5 × € 2,05 = € 27,68 (afgerond)</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Welke gemiddelde snelheid (<i lang="en">average speed</i>) toont de app?</b></p>
+            <div class="keuzes"><button class="keuze" data-goed data-uitleg="Goed! 2 u 15 min = 2,25 u. 243 : 2,25 = 108 km/u.">108 km/u</button><button class="keuze" data-uitleg="2 u 15 min is geen 2,15 uur. 15 min = 0,25 uur.">112 km/u</button><button class="keuze" data-uitleg="Dan reken je met 2 uur. Vergeet de 15 minuten niet.">121,5 km/u</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 4 › Verhoudingen herkennen en gebruiken</div>
+          <h2 style="margin-top:6px">Verhoudingen 2</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Prijsinformatie/eenheid</li><li><span>2</span>Brandstofverbruik</li><li><span>3</span>Snelheid</li><li><span>4</span>Wat je ook ziet</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo4/re_mbo4_d3/re_mbo4_d3_c02" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Prijs per eenheid = prijs : aantal</p><p>Snelheid = afstand : tijd (tijd in uren!)</p><p style="margin:0">EN: <i lang="en">unit price</i> · <i lang="en">average speed</i> · <i lang="en">fuel consumption</i></p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>
