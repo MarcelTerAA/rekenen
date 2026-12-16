@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oppervlakte 2 – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Oppervlakte 2 · Support Technician niveau 3 · Oriëntatie 2D en 3D les 2
+   ffRekenen: MBO niveau 3 › Oriëntatie in de twee- en driedimensionale wereld › Oppervlakte 2 (https://ffleren.web.app/re_mbo3/re_mbo3_d2/re_mbo3_d2_c02) */
+window.LES = {
+  opleiding: "Support Technician (niveau 3)",
+  wanneer: "Oriëntatie 2D en 3D · les 2",
+  titel: "Oppervlakte 2",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoe groot is het wifi-bereik?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Een access point heeft een bereik van <b>10 m</b> in een cirkel om zich heen.<br>Hoe groot is dat oppervlak ongeveer? (π ≈ 3,14)</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="Dat is de omtrek: 2 × 3,14 × 10. Oppervlakte is π × r × r.">≈ 63 m²</button><button class="keuze" data-uitleg="Dat is alleen 10 × 10. Vergeet π niet.">≈ 100 m²</button><button class="keuze" data-goed data-uitleg="Goed! 3,14 × 10 × 10 = 314 m².">≈ 314 m²</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Omtrek van een rechthoek van 6 m bij 4 m?</p><p class="zacht">Alle zijden bij elkaar</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>20 m</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Oppervlakte driehoek: basis 8 m, hoogte 5 m?</p><p class="zacht">b × h : 2</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>20 m²</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Oppervlakte cirkel met straal 2 m?</p><p class="zacht">π × r × r</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>3,14 × 2 × 2 ≈ 12,6 m²</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Is één access point genoeg?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #2008</span><span>Netwerk</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">De sporthal (<b>20 m × 15 m</b>) moet overal wifi hebben. Eén access point dekt een cirkel met een straal van <b>8 m</b>.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><svg viewBox="0 0 400 250" width="100%" style="max-height:225px" role="img" aria-label="Hal van 20 bij 15 meter met een access point dat een cirkel met straal 8 meter dekt"><rect x="30" y="20" width="320" height="200" fill="#FBF8F2" stroke="#1E2426" stroke-width="3"/><circle cx="130" cy="120" r="85" fill="#A6EBC7" fill-opacity=".6" stroke="#26C373" stroke-width="2.5" stroke-dasharray="7 5"/><circle cx="130" cy="120" r="9" fill="#1E2426"/><line x1="130" y1="120" x2="215" y2="120" stroke="#1E2426" stroke-width="2.5"/><text x="172" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#1E2426">8 m</text><text x="190" y="244" text-anchor="middle" font-size="16" font-weight="700">20 m</text><text x="378" y="125" text-anchor="middle" font-size="16" font-weight="700">15 m</text></svg></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Wat is de oppervlakte van de hal?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>20 × 15 = 300 m²</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel m² dekt één access point?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>3,14 × 8 × 8 ≈ 201 m²</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Is één access point genoeg?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="201 m² is minder dan 300 m². Er blijft een stuk zonder wifi.">Ja</button><button class="keuze" data-goed data-uitleg="Goed! 300 : 201 ≈ 1,5 → minstens 2 access points.">Nee, minstens 2</button><button class="keuze" data-uitleg="Te veel: 2 × 201 = 402 m² is al meer dan 300 m².">Nee, er zijn er 5 nodig</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 3 › Oriëntatie in de twee- en driedimensionale wereld</div>
+          <h2 style="margin-top:6px">Oppervlakte 2</h2>
+          <ol class="onderdelen"><li><span>1</span>Omtrek en oppervlakte</li><li><span>2</span>Oppervlakte driehoeken</li><li><span>3</span>Oppervlakte cirkel</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo3/re_mbo3_d2/re_mbo3_d2_c02" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Omtrek = de rand rondom (m)</p><p>Driehoek = basis × hoogte : 2</p><p style="margin:0">Cirkel = <span class="eenheid">π × r × r</span> (π ≈ 3,14)</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

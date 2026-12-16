@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D naar 2D – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: 3D naar 2D · Support Technician niveau 3 · Oriëntatie 2D en 3D les 4
+   ffRekenen: MBO niveau 3 › Oriëntatie in de twee- en driedimensionale wereld › 3D naar 2D (https://ffleren.web.app/re_mbo3/re_mbo3_d2/re_mbo3_d2_c04) */
+window.LES = {
+  opleiding: "Support Technician (niveau 3)",
+  wanneer: "Oriëntatie 2D en 3D · les 4",
+  titel: "3D naar 2D",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoe lang is de kabelgoot echt?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Op een plattegrond met schaal <b>1 : 100</b> is een kabelgoot <b>7 cm</b> lang.<br>Hoe lang is hij in het echt?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="7 cm × 100 = 700 cm. Dat is meer dan 70 cm.">70 cm</button><button class="keuze" data-goed data-uitleg="Goed! 7 × 100 = 700 cm = 7 m.">7 m</button><button class="keuze" data-uitleg="700 cm, niet 700 m. 700 cm = 7 m.">700 m</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Schaal 1 : 50. Op papier 4 cm. Echt?</p><p class="zacht">4 × 50 = … cm</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>200 cm = 2 m</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Welke vorm zie je als je recht van boven op een pc-kast kijkt?</p><p class="zacht">Bovenaanzicht</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>Een rechthoek</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Schaal 1 : 1000. 1 cm op de kaart is … echt?</p><p class="zacht">1000 cm</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>10 m</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Een kabel naar de nieuwe werkplek</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #2010</span><span>Netwerk</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Een nieuwe werkplek krijgt een netwerkkabel vanaf de patchkast. De kabel gaat via het plafond: <b>2,5 m</b> omhoog en <b>2,5 m</b> omlaag.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><svg viewBox="0 0 400 230" width="100%" style="max-height:220px" role="img" aria-label="Plattegrond schaal 1 op 200 met kabelroute van patchkast 6,5 centimeter naar rechts en 3 centimeter naar beneden naar de werkplek"><rect x="20" y="15" width="360" height="190" fill="#FBF8F2" stroke="#1E2426" stroke-width="3"/><rect x="40" y="35" width="44" height="34" rx="5" fill="#FFE398" stroke="#53666B" stroke-width="2"/><text x="62" y="57" text-anchor="middle" font-size="12" font-weight="700">patch</text><path d="M84 52 H310 V160" fill="none" stroke="#FF5900" stroke-width="4" stroke-dasharray="9 6"/><rect x="288" y="160" width="44" height="30" rx="5" fill="#A6EBC7" stroke="#53666B" stroke-width="2"/><text x="310" y="180" text-anchor="middle" font-size="12" font-weight="700">pc</text><text x="197" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#D2652A">6,5 cm</text><text x="322" y="110" font-size="15" font-weight="700" fill="#D2652A">3 cm</text><text x="30" y="224" font-size="14" fill="#53666B">schaal 1 : 200</text></svg></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel meter is 6,5 cm op de tekening echt?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>6,5 × 200 = 1300 cm = 13 m</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>En de 3 cm? Hoe lang is de route over de vloer samen?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>3 × 200 = 600 cm = 6 m → 13 + 6 = 19 m</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Welke kabel neem je mee (met omhoog en omlaag)?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="19 m + 2,5 m + 2,5 m = 24 m. 20 m is te kort.">20 m</button><button class="keuze" data-goed data-uitleg="Goed! 19 + 5 = 24 m, dus een kabel van 25 m.">25 m</button><button class="keuze" data-uitleg="Veel te lang. Je hebt 24 m nodig.">100 m</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 3 › Oriëntatie in de twee- en driedimensionale wereld</div>
+          <h2 style="margin-top:6px">3D naar 2D</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Van 3D naar plattegrond</li><li><span>2</span>Plattegronden en coördinaten</li><li><span>3</span>Schaal</li><li><span>4</span>Schaalmodellen</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo3/re_mbo3_d2/re_mbo3_d2_c04" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Schaal 1 : 200 → 1 cm = 200 cm = <span class="eenheid">2 m</span></p><p>Tekening → echt: × schaalgetal</p><p style="margin:0">Echt → tekening: : schaalgetal</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

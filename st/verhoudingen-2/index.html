@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verhoudingen 2 – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Verhoudingen 2 · Support Technician niveau 3 · Verhoudingen les 2
+   ffRekenen: MBO niveau 3 › Verhoudingen herkennen en gebruiken › Verhoudingen 2 (https://ffleren.web.app/re_mbo3/re_mbo3_d3/re_mbo3_d3_c02) */
+window.LES = {
+  opleiding: "Support Technician (niveau 3)",
+  wanneer: "Verhoudingen · les 2",
+  titel: "Verhoudingen 2",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Welke SSD is het voordeligst?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Een SSD van <b>1 TB</b> kost <b>€ 89</b>. Een SSD van <b>2 TB</b> kost <b>€ 159</b>.<br>Welke is per TB het goedkoopst?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="€ 89 per TB. De 2 TB-schijf kost € 159 : 2 = € 79,50 per TB.">1 TB</button><button class="keuze" data-goed data-uitleg="Goed! € 159 : 2 = € 79,50 per TB. Dat is minder dan € 89.">2 TB</button><button class="keuze" data-uitleg="Reken de prijs per TB uit: 159 : 2.">Even duur</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Een auto rijdt 6 liter op 100 km. Hoeveel liter voor 250 km?</p><p class="zacht">2,5 × 6</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>15 liter</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">90 km per uur. Hoe ver in 45 minuten?</p><p class="zacht">45 min = 0,75 uur</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>67,5 km</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">3 stuks kosten € 2,40. Prijs per stuk?</p><p class="zacht">2,40 : 3</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>€ 0,80</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Storing op een andere locatie</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #2012</span><span>Buitendienst</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Je rijdt met de bedrijfsbus naar een vestiging op <b>135 km</b> afstand om een server te vervangen.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><ul class="specs"><li><span>Afstand (enkele reis)</span><b>135 km</b></li><li><span>Verbruik bus</span><b>7,5 l per 100 km</b></li><li><span>Diesel</span><b>€ 1,75 per liter</b></li><li><span>Gemiddelde snelheid</span><b>90 km per uur</b></li></ul></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoe lang rijd je over de heenreis?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>135 : 90 = 1,5 uur = 1 uur 30 min</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel liter diesel voor de heenreis?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>135 × 7,5 : 100 ≈ 10,1 liter</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Wat kost de diesel voor heen én terug?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="Dat is alleen de heenreis. Je moet ook terug.">€ 17,72</button><button class="keuze" data-goed data-uitleg="Goed! 270 km × 7,5 : 100 = 20,25 l × € 1,75 = € 35,44.">€ 35,44</button><button class="keuze" data-uitleg="Je hebt km × prijs gedaan. Reken eerst de liters uit.">€ 472,50</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 3 › Verhoudingen herkennen en gebruiken</div>
+          <h2 style="margin-top:6px">Verhoudingen 2</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Prijsinformatie/eenheid</li><li><span>2</span>Brandstofverbruik</li><li><span>3</span>Snelheid</li><li><span>4</span>Wat je ook ziet</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo3/re_mbo3_d3/re_mbo3_d3_c02" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Prijs per eenheid = prijs : aantal</p><p>Tijd = afstand : snelheid</p><p style="margin:0">Verbruik: liters = km × verbruik : 100</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

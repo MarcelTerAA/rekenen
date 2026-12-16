@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafische informatie – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Grafische informatie · Support Technician niveau 3 · Kwantitatieve informatie les 4
+   ffRekenen: MBO niveau 3 › Omgaan met kwantitatieve informatie › Grafische informatie (https://ffleren.web.app/re_mbo3/re_mbo3_d5/re_mbo3_d5_c04) */
+window.LES = {
+  opleiding: "Support Technician (niveau 3)",
+  wanneer: "Kwantitatieve informatie · les 4",
+  titel: "Grafische informatie",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoe veilig zijn de wachtwoorden?</h1>
+      <div class="twee">
+        <div class="kaart" style="padding:14px 18px"><svg viewBox="0 0 420 112" width="100%" style="max-height:110px" role="img" aria-label="Vijf poppetjes, drie ervan zijn oranje"><circle cx="52" cy="40" r="16" fill="#FF5900"/><path d="M30 104 Q30 62 52 62 Q74 62 74 104 Z" fill="#FF5900"/><circle cx="132" cy="40" r="16" fill="#FF5900"/><path d="M110 104 Q110 62 132 62 Q154 62 154 104 Z" fill="#FF5900"/><circle cx="212" cy="40" r="16" fill="#FF5900"/><path d="M190 104 Q190 62 212 62 Q234 62 234 104 Z" fill="#FF5900"/><circle cx="292" cy="40" r="16" fill="#B2C6D3"/><path d="M270 104 Q270 62 292 62 Q314 62 314 104 Z" fill="#B2C6D3"/><circle cx="372" cy="40" r="16" fill="#B2C6D3"/><path d="M350 104 Q350 62 372 62 Q394 62 394 104 Z" fill="#B2C6D3"/></svg></div>
+        <div>
+          <p style="font-size:1.1em;margin-top:6px">Uit een enquête op een kantoor: <b>3 van de 5</b> medewerkers gebruiken hetzelfde wachtwoord voor meerdere accounts.<br>Hoeveel procent is dat?</p>
+          <p style="font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+          <div class="keuzes"><button class="keuze" data-uitleg="3 van de 5 is meer dan de helft. Dat is veel meer dan 3%.">3%</button><button class="keuze" data-uitleg="1 van de 5 = 20%. Dus 3 van de 5 = …">35%</button><button class="keuze" data-goed data-uitleg="Goed! 1 van de 5 = 20%, dus 3 van de 5 = 60%.">60%</button></div><div class="terug"></div>
+        </div>
+      </div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Weerbericht: min. −3 °C, max. 6 °C. Hoeveel graden verschil?</p><p class="zacht">Van −3 naar 0, dan naar 6</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>9 graden</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">240 van de 400 ondervraagden zegt "ja". Hoeveel procent?</p><p class="zacht">240 : 400 × 100</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>60%</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Een schema toont 3 switches van 48 poorten. Hoeveel poorten samen?</p><p class="zacht">3 × 48</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>144</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Passen er 6 pc's bij?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #2017</span><span>Netwerk</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Op <b>verdieping 2</b> komen <b>6 nieuwe pc's</b>. Let op: elke switch gebruikt <b>1 poort</b> als uplink naar de router.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><svg viewBox="0 0 620 250" width="100%" style="max-height:185px" role="img" aria-label="Netwerkschema: router naar switch 1 met 24 poorten en switch 2 met 48 poorten. Op switch 1: verdieping 1 met 19 pcs en 2 printers. Op switch 2: verdieping 2 met 40 pcs en 3 access points."><path d="M310 54 V75.0 H155 V96" fill="none" stroke="#53666B" stroke-width="2.5"/><path d="M310 54 V75.0 H465 V96" fill="none" stroke="#53666B" stroke-width="2.5"/><path d="M155 150 V172.0 H155 V194" fill="none" stroke="#53666B" stroke-width="2.5"/><path d="M465 150 V172.0 H465 V194" fill="none" stroke="#53666B" stroke-width="2.5"/><rect x="240" y="0" width="140" height="54" rx="10" fill="#E4E1DA" stroke="#53666B" stroke-width="2"/><text x="310.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1E2426">Router</text><text x="310.0" y="43" text-anchor="middle" font-size="13" fill="#1E2426">internet</text><rect x="75" y="96" width="160" height="54" rx="10" fill="#FFE398" stroke="#53666B" stroke-width="2"/><text x="155.0" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#1E2426">Switch 1</text><text x="155.0" y="139" text-anchor="middle" font-size="13" fill="#1E2426">24 poorten</text><rect x="385" y="96" width="160" height="54" rx="10" fill="#FFE398" stroke="#53666B" stroke-width="2"/><text x="465.0" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#1E2426">Switch 2</text><text x="465.0" y="139" text-anchor="middle" font-size="13" fill="#1E2426">48 poorten</text><rect x="40" y="194" width="230" height="54" rx="10" fill="#B2C6D3" stroke="#53666B" stroke-width="2"/><text x="155.0" y="218" text-anchor="middle" font-size="15" font-weight="700" fill="#1E2426">Verdieping 1</text><text x="155.0" y="237" text-anchor="middle" font-size="13" fill="#1E2426">19 pc's · 2 printers</text><rect x="350" y="194" width="230" height="54" rx="10" fill="#B2C6D3" stroke="#53666B" stroke-width="2"/><text x="465.0" y="218" text-anchor="middle" font-size="15" font-weight="700" fill="#1E2426">Verdieping 2</text><text x="465.0" y="237" text-anchor="middle" font-size="13" fill="#1E2426">40 pc's · 3 access points</text></svg></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel poorten zijn nog vrij op switch 1?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>24 − 1 uplink − 19 − 2 = 2 poorten</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel poorten zijn nog vrij op switch 2?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>48 − 1 uplink − 40 − 3 = 4 poorten</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Passen de 6 pc's op switch 2?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="Samen zijn er 6 vrij, maar 2 daarvan zitten op switch 1, op een andere verdieping.">Ja</button><button class="keuze" data-goed data-uitleg="Goed! Op switch 2 zijn maar 4 poorten vrij. Er moet een extra switch bij.">Nee, 2 tekort</button><button class="keuze" data-uitleg="Er zijn er 4 vrij, en je hebt er 6 nodig.">Ja, 4 over</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 3 › Omgaan met kwantitatieve informatie</div>
+          <h2 style="margin-top:6px">Grafische informatie</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Plaatjes met informatie</li><li><span>2</span>Het weer</li><li><span>3</span>Onderzoeksresultaten</li><li><span>4</span>Schema's met informatie</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo3/re_mbo3_d5/re_mbo3_d5_c04" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Lees eerst titel en legenda</p><p>3 van de 5 = 3 : 5 × 100 = 60%</p><p style="margin:0">Schema: tel per apparaat, vergeet de uplink niet</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

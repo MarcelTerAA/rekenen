@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabellen – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Tabellen · Support Technician niveau 3 · Kwantitatieve informatie les 1
+   ffRekenen: MBO niveau 3 › Omgaan met kwantitatieve informatie › Tabellen (https://ffleren.web.app/re_mbo3/re_mbo3_d5/re_mbo3_d5_c01) */
+window.LES = {
+  opleiding: "Support Technician (niveau 3)",
+  wanneer: "Kwantitatieve informatie · les 1",
+  titel: "Tabellen",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Wanneer moet het opgelost zijn?</h1>
+      <div class="twee">
+        <div class="kaart" style="padding:14px 18px"><table class="vtabel klein"><caption>Afspraken servicedesk (SLA)</caption><thead><tr><th>Prioriteit</th><th>Voorbeeld</th><th>Oplossen binnen</th></tr></thead><tbody><tr><th>1</th><td>server plat</td><td>1 uur</td></tr><tr><th>2</th><td>afdeling zonder printer</td><td>4 uur</td></tr><tr><th>3</th><td>één gebruiker</td><td>8 uur</td></tr></tbody></table></div>
+        <div>
+          <p style="font-size:1.1em;margin-top:6px">Een melding met <b>prioriteit 2</b> komt om <b>14:30</b> binnen. De servicedesk werkt 24/7. Wanneer moet het uiterlijk opgelost zijn?</p>
+          <p style="font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+          <div class="keuzes"><button class="keuze" data-uitleg="Dat is de tijd voor prioriteit 1.">15:30</button><button class="keuze" data-goed data-uitleg="Goed! Prioriteit 2: binnen 4 uur. 14:30 + 4 uur = 18:30.">18:30</button><button class="keuze" data-uitleg="Prioriteit 2 is 4 uur, niet 8 uur.">22:30</button></div><div class="terug"></div>
+        </div>
+      </div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Gemiddelde van 12, 15 en 9?</p><p class="zacht">Optellen en delen door 3</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>12</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Zet op volgorde, klein → groot: 1,5 · 1,25 · 1,05</p><p class="zacht">Kijk naar de cijfers achter de komma</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1,05 · 1,25 · 1,5</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Hoeveel tijd zit er tussen 14:50 en 16:15?</p><p class="zacht">Eerst naar 15:00</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1 uur 25 min</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Welk internetabonnement?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #2014</span><span>Inkoop</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Een vestiging heeft minimaal <b>500 Mbit</b> nodig. Het contract duurt <b>2 jaar</b>. Kies het goedkoopste abonnement dat snel genoeg is.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><table class="vtabel klein"><thead><tr><th>Abonnement</th><th>Snelheid</th><th>Per maand</th><th>Eenmalig</th></tr></thead><tbody><tr><th>A</th><td>100 Mbit</td><td>€ 35</td><td>€ 50</td></tr><tr><th>B</th><td>500 Mbit</td><td>€ 45</td><td>€ 0</td></tr><tr><th>C</th><td>1000 Mbit</td><td>€ 60</td><td>€ 25</td></tr></tbody></table></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Welke abonnementen zijn snel genoeg?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>B en C (A is te traag)</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Wat kost B in 2 jaar? En C?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>B: 24 × € 45 = € 1080 · C: 24 × € 60 + € 25 = € 1465</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Welk abonnement kies je?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="A is het goedkoopst, maar met 100 Mbit te traag.">A</button><button class="keuze" data-goed data-uitleg="Goed! Snel genoeg en € 385 goedkoper dan C.">B</button><button class="keuze" data-uitleg="C is snel, maar € 1465 tegen € 1080 voor B.">C</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 3 › Omgaan met kwantitatieve informatie</div>
+          <h2 style="margin-top:6px">Tabellen</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Ordenen met tabellen</li><li><span>2</span>Gebruik van tabellen</li><li><span>3</span>Reistabellen</li><li><span>4</span>Rekenen met tabelgegevens</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo3/re_mbo3_d5/re_mbo3_d5_c01" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Lees eerst de <b>kopjes</b></p><p>Streep weg wat niet voldoet</p><p style="margin:0">Totaal = per maand × maanden + eenmalig</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

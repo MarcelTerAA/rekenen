@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staaf- en cirkeldiagrammen – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Staaf- en cirkeldiagrammen · Support Technician niveau 3 · Kwantitatieve informatie les 2
+   ffRekenen: MBO niveau 3 › Omgaan met kwantitatieve informatie › Staaf- en cirkeldiagrammen (https://ffleren.web.app/re_mbo3/re_mbo3_d5/re_mbo3_d5_c02) */
+window.LES = {
+  opleiding: "Support Technician (niveau 3)",
+  wanneer: "Kwantitatieve informatie · les 2",
+  titel: "Staaf- en cirkeldiagrammen",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Waar gaat het ICT-budget heen?</h1>
+      <div class="twee">
+        <div class="kaart" style="padding:14px 18px"><svg viewBox="0 0 440 230" width="100%" style="max-height:220px" role="img" aria-label="Cirkeldiagram ICT-budget: hardware 45, licenties 30, opleiding 15, overig 10 procent"><path d="M115 115 L115.0 15.0 A100 100 0 0 1 145.9 210.1 Z" fill="#FF996E" stroke="#fff" stroke-width="3"/><text x="176.2" y="111.3" text-anchor="middle" font-size="17" font-weight="700" fill="#1E2426">45%</text><path d="M115 115 L145.9 210.1 A100 100 0 0 1 15.0 115.0 Z" fill="#6698AD" stroke="#fff" stroke-width="3"/><text x="78.6" y="171.2" text-anchor="middle" font-size="17" font-weight="700" fill="#1E2426">30%</text><path d="M115 115 L15.0 115.0 A100 100 0 0 1 56.2 34.1 Z" fill="#26C373" stroke="#fff" stroke-width="3"/><text x="59.8" y="92.9" text-anchor="middle" font-size="17" font-weight="700" fill="#1E2426">15%</text><path d="M115 115 L56.2 34.1 A100 100 0 0 1 115.0 15.0 Z" fill="#D594FF" stroke="#fff" stroke-width="3"/><text x="95.8" y="62.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1E2426">10%</text><rect x="255" y="45" width="22" height="22" rx="5" fill="#FF996E"/><text x="287" y="63" font-size="17" fill="#1E2426">Hardware</text><rect x="255" y="85" width="22" height="22" rx="5" fill="#6698AD"/><text x="287" y="103" font-size="17" fill="#1E2426">Licenties</text><rect x="255" y="125" width="22" height="22" rx="5" fill="#26C373"/><text x="287" y="143" font-size="17" fill="#1E2426">Opleiding</text><rect x="255" y="165" width="22" height="22" rx="5" fill="#D594FF"/><text x="287" y="183" font-size="17" fill="#1E2426">Overig</text></svg></div>
+        <div>
+          <p style="font-size:1.1em;margin-top:6px">Het ICT-budget van de school is <b>€ 80 000</b>.<br>Hoeveel geld gaat er naar hardware?</p>
+          <p style="font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+          <div class="keuzes"><button class="keuze" data-uitleg="Let op de nullen: 45% van 80 000.">€ 3600</button><button class="keuze" data-goed data-uitleg="Goed! 10% = € 8000, dus 45% = 4,5 × 8000 = € 36 000.">€ 36 000</button><button class="keuze" data-uitleg="45% is niet hetzelfde als € 45 000. Reken 45% van € 80 000.">€ 45 000</button></div><div class="terug"></div>
+        </div>
+      </div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">63 van de 210 is …%</p><p class="zacht">63 : 210 × 100</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>30%</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Een hele cirkel is … graden</p><p class="zacht">Een rondje</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>360°</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">25% van een cirkel is … graden</p><p class="zacht">360 : 4</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>90°</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Van staafdiagram naar cirkeldiagram</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #2015</span><span>Teamleider</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">De teamleider wil de tickets van vorige maand in een <b>cirkeldiagram</b>. Reken eerst uit hoe groot elk stuk wordt.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><svg viewBox="0 0 480 230" width="100%" style="max-height:230px" role="img" aria-label="Staafdiagram tickets: wachtwoord 84, printer 42, netwerk 63, software 21"><line x1="60" y1="200.0" x2="460" y2="200.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="50" y="205.0" text-anchor="end" font-size="14" fill="#53666B">0</text><line x1="60" y1="165.0" x2="460" y2="165.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="50" y="170.0" text-anchor="end" font-size="14" fill="#53666B">20</text><line x1="60" y1="130.0" x2="460" y2="130.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="50" y="135.0" text-anchor="end" font-size="14" fill="#53666B">40</text><line x1="60" y1="95.0" x2="460" y2="95.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="50" y="100.0" text-anchor="end" font-size="14" fill="#53666B">60</text><line x1="60" y1="60.0" x2="460" y2="60.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="50" y="65.0" text-anchor="end" font-size="14" fill="#53666B">80</text><line x1="60" y1="25.0" x2="460" y2="25.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="50" y="30.0" text-anchor="end" font-size="14" fill="#53666B">100</text><rect x="84.2" y="53.0" width="66.5" height="147.0" rx="6" fill="#6698AD"/><text x="117.5" y="222" text-anchor="middle" font-size="15" font-weight="600" fill="#1E2426">wachtw.</text><rect x="179.2" y="126.5" width="66.5" height="73.5" rx="6" fill="#6698AD"/><text x="212.5" y="222" text-anchor="middle" font-size="15" font-weight="600" fill="#1E2426">printer</text><rect x="274.2" y="89.8" width="66.5" height="110.2" rx="6" fill="#6698AD"/><text x="307.5" y="222" text-anchor="middle" font-size="15" font-weight="600" fill="#1E2426">netwerk</text><rect x="369.2" y="163.2" width="66.5" height="36.8" rx="6" fill="#6698AD"/><text x="402.5" y="222" text-anchor="middle" font-size="15" font-weight="600" fill="#1E2426">software</text><line x1="60" y1="200" x2="460" y2="200" stroke="#1E2426" stroke-width="2"/><text x="6" y="16" font-size="13" fill="#53666B">tickets</text></svg></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel tickets zijn er in totaal?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>84 + 42 + 63 + 21 = 210</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Welk percentage gaat over netwerk?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>63 : 210 × 100 = 30%</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Hoeveel graden wordt het stuk "netwerk" in de cirkel?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="30 is het percentage. Reken 30% van 360°.">30°</button><button class="keuze" data-uitleg="63 is het aantal tickets. Reken 30% van 360°.">63°</button><button class="keuze" data-goed data-uitleg="Goed! 30% van 360° = 0,3 × 360 = 108°.">108°</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 3 › Omgaan met kwantitatieve informatie</div>
+          <h2 style="margin-top:6px">Staaf- en cirkeldiagrammen</h2>
+          <ol class="onderdelen kolom2"><li><span>1</span>Informatie ordenen</li><li><span>2</span>Het staafdiagram</li><li><span>3</span>Maken van staafdiagram</li><li><span>4</span>Het cirkeldiagram</li><li><span>5</span>Rekenen met gegevens uit cirkeldiagram</li></ol>
+          <p class="zacht" style="margin:6px 0 10px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo3/re_mbo3_d5/re_mbo3_d5_c02" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Percentage = deel : totaal × 100</p><p>Graden = % van <span class="eenheid">360°</span></p><p style="margin:0">Bedrag = % van het totaal</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

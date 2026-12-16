@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gekoppelde grootheden – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Gekoppelde grootheden · Support Technician niveau 3 · Grootheden en eenheden les 6
+   ffRekenen: MBO niveau 3 › Grootheden en eenheden › Gekoppelde grootheden (https://ffleren.web.app/re_mbo3/re_mbo3_d1/re_mbo3_d1_c06) */
+window.LES = {
+  opleiding: "Support Technician (niveau 3)",
+  wanneer: "Grootheden en eenheden · les 6",
+  titel: "Gekoppelde grootheden",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Hoe snel is de download?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Je downloadt met <b>50 MB per seconde</b>. Het bestand is <b>3 GB</b> (= 3000 MB).<br>Hoe lang duurt het?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-goed data-uitleg="Goed! 3000 : 50 = 60 seconden = 1 minuut.">60 seconden</button><button class="keuze" data-uitleg="3 GB = 3000 MB, niet 300 MB.">6 seconden</button><button class="keuze" data-uitleg="Deel 3000 door 50: dat is 60.">150 seconden</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Een bus rijdt 80 km per uur. Hoe ver in 2 uur?</p><p class="zacht">per = elke</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>160 km</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">Stroom kost € 0,25 per kWh. Wat kost 40 kWh?</p><p class="zacht">40 × 0,25</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>€ 10</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Vuistregel: 1 inch ≈ 2,5 cm. Hoe breed is een 24 inch scherm (diagonaal)?</p><p class="zacht">Schatten mag</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>≈ 60 cm</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Wat kost de server per jaar?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #2006</span><span>Beheer</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">De teamleider wil weten wat één server per jaar aan stroom kost. De server staat <b>dag en nacht</b> aan.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><ul class="specs"><li><span>Verbruik server</span><b>400 watt</b></li><li><span>Uren per dag</span><b>24</b></li><li><span>Prijs stroom</span><b>€ 0,30 per kWh</b></li><li><span>Woordformule</span><b>kWh = watt × uren : 1000</b></li></ul></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoeveel kWh per dag?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>400 × 24 : 1000 = 9,6 kWh</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Wat kost dat per dag?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>9,6 × € 0,30 = € 2,88</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Wat kost het ongeveer per jaar (365 dagen)?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="Dat is ongeveer 36 dagen. Reken × 365.">± € 105</button><button class="keuze" data-goed data-uitleg="Goed! € 2,88 × 365 ≈ € 1051.">± € 1050</button><button class="keuze" data-uitleg="Te veel: € 3 × 365 is ongeveer € 1100.">± € 10 500</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 3 › Grootheden en eenheden</div>
+          <h2 style="margin-top:6px">Gekoppelde grootheden</h2>
+          <ol class="onderdelen"><li><span>1</span>Het woordje per</li><li><span>2</span>Vaste verbanden</li><li><span>3</span>Vuistregels en woordformules</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo3/re_mbo3_d1/re_mbo3_d1_c06" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p><b>per</b> = voor elke</p><p>Kosten = verbruik × prijs per eenheid</p><p style="margin:0">Tijd = hoeveelheid : snelheid</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

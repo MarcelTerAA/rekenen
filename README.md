@@ -37,5 +37,23 @@ Startpagina = keuze uit 4 opleidingen (MI niveau 2, ST niveau 3, SE en SD niveau
 | Medewerker ICT (niveau 2) | Kwantitatieve informatie · les 2 | [Staaf- en cirkeldiagrammen](https://marcelteraa.github.io/rekenen/staaf-en-cirkeldiagrammen/) |
 | Medewerker ICT (niveau 2) | Kwantitatieve informatie · les 3 | [Lijndiagrammen](https://marcelteraa.github.io/rekenen/lijndiagrammen/) |
 | Medewerker ICT (niveau 2) | Kwantitatieve informatie · les 4 | [Grafische informatie](https://marcelteraa.github.io/rekenen/grafische-informatie/) |
+| Support Technician (niveau 3) | Grootheden en eenheden · les 1 | [Meten en eenheden](https://marcelteraa.github.io/rekenen/st/meten-en-eenheden/) |
+| Support Technician (niveau 3) | Grootheden en eenheden · les 2 | [Lengte](https://marcelteraa.github.io/rekenen/st/lengte/) |
+| Support Technician (niveau 3) | Grootheden en eenheden · les 3 | [Gewicht](https://marcelteraa.github.io/rekenen/st/gewicht/) |
+| Support Technician (niveau 3) | Grootheden en eenheden · les 4 | [Inhoud](https://marcelteraa.github.io/rekenen/st/inhoud/) |
+| Support Technician (niveau 3) | Grootheden en eenheden · les 5 | [Tijd](https://marcelteraa.github.io/rekenen/st/tijd/) |
+| Support Technician (niveau 3) | Grootheden en eenheden · les 6 | [Gekoppelde grootheden](https://marcelteraa.github.io/rekenen/st/gekoppelde-grootheden/) |
+| Support Technician (niveau 3) | Oriëntatie 2D en 3D · les 1 | [Oppervlakte 1](https://marcelteraa.github.io/rekenen/st/oppervlakte-1/) |
+| Support Technician (niveau 3) | Oriëntatie 2D en 3D · les 2 | [Oppervlakte 2](https://marcelteraa.github.io/rekenen/st/oppervlakte-2/) |
+| Support Technician (niveau 3) | Oriëntatie 2D en 3D · les 3 | [Kubieke inhoud](https://marcelteraa.github.io/rekenen/st/kubieke-inhoud/) |
+| Support Technician (niveau 3) | Oriëntatie 2D en 3D · les 4 | [3D naar 2D](https://marcelteraa.github.io/rekenen/st/3d-naar-2d/) |
+| Support Technician (niveau 3) | Verhoudingen · les 1 | [Verhoudingen 1](https://marcelteraa.github.io/rekenen/st/verhoudingen-1/) |
+| Support Technician (niveau 3) | Verhoudingen · les 2 | [Verhoudingen 2](https://marcelteraa.github.io/rekenen/st/verhoudingen-2/) |
+| Support Technician (niveau 3) | Procenten gebruiken · les 1 | [Procenten](https://marcelteraa.github.io/rekenen/st/procenten/) |
+| Support Technician (niveau 3) | Kwantitatieve informatie · les 1 | [Tabellen](https://marcelteraa.github.io/rekenen/st/tabellen/) |
+| Support Technician (niveau 3) | Kwantitatieve informatie · les 2 | [Staaf- en cirkeldiagrammen](https://marcelteraa.github.io/rekenen/st/staaf-en-cirkeldiagrammen/) |
+| Support Technician (niveau 3) | Kwantitatieve informatie · les 3 | [Lijndiagrammen](https://marcelteraa.github.io/rekenen/st/lijndiagrammen/) |
+| Support Technician (niveau 3) | Kwantitatieve informatie · les 4 | [Grafische informatie](https://marcelteraa.github.io/rekenen/st/grafische-informatie/) |
+| Support Technician (niveau 3) | Kwantitatieve informatie · les 5 | [Schattend rekenen](https://marcelteraa.github.io/rekenen/st/schattend-rekenen/) |
 
 De vorige lesintro's (periode 2, verwijderd 15-12-2026) staan in de git-geschiedenis (commit ae65a58).

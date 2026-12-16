@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lijndiagrammen – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Lijndiagrammen · Support Technician niveau 3 · Kwantitatieve informatie les 3
+   ffRekenen: MBO niveau 3 › Omgaan met kwantitatieve informatie › Lijndiagrammen (https://ffleren.web.app/re_mbo3/re_mbo3_d5/re_mbo3_d5_c03) */
+window.LES = {
+  opleiding: "Support Technician (niveau 3)",
+  wanneer: "Kwantitatieve informatie · les 3",
+  titel: "Lijndiagrammen",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Wanneer wordt de server te warm?</h1>
+      <div class="twee">
+        <div class="kaart" style="padding:14px 18px"><svg viewBox="0 0 610 240" width="100%" style="max-height:235px" role="img" aria-label="Lijndiagram temperatuur server: 8 uur 45, 10 uur 60, 12 uur 85, 14 uur 78, 16 uur 66, 18 uur 50 graden"><line x1="64" y1="205.0" x2="584" y2="205.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="210.0" text-anchor="end" font-size="14" fill="#53666B">0</text><line x1="64" y1="169.0" x2="584" y2="169.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="174.0" text-anchor="end" font-size="14" fill="#53666B">20</text><line x1="64" y1="133.0" x2="584" y2="133.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="138.0" text-anchor="end" font-size="14" fill="#53666B">40</text><line x1="64" y1="97.0" x2="584" y2="97.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="102.0" text-anchor="end" font-size="14" fill="#53666B">60</text><line x1="64" y1="61.0" x2="584" y2="61.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="66.0" text-anchor="end" font-size="14" fill="#53666B">80</text><line x1="64" y1="25.0" x2="584" y2="25.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="30.0" text-anchor="end" font-size="14" fill="#53666B">100</text><text x="64.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">8:00</text><text x="168.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">10:00</text><text x="272.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">12:00</text><text x="376.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">14:00</text><text x="480.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">16:00</text><text x="584.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">18:00</text><polyline points="64.0,124.0 168.0,97.0 272.0,52.0 376.0,64.6 480.0,86.2 584.0,115.0" fill="none" stroke="#FF5900" stroke-width="4" stroke-linejoin="round"/><circle cx="64.0" cy="124.0" r="5" fill="#fff" stroke="#FF5900" stroke-width="3"/><circle cx="168.0" cy="97.0" r="5" fill="#fff" stroke="#FF5900" stroke-width="3"/><circle cx="272.0" cy="52.0" r="5" fill="#fff" stroke="#FF5900" stroke-width="3"/><circle cx="376.0" cy="64.6" r="5" fill="#fff" stroke="#FF5900" stroke-width="3"/><circle cx="480.0" cy="86.2" r="5" fill="#fff" stroke="#FF5900" stroke-width="3"/><circle cx="584.0" cy="115.0" r="5" fill="#fff" stroke="#FF5900" stroke-width="3"/><line x1="64" y1="205" x2="584" y2="205" stroke="#1E2426" stroke-width="2"/><text x="6" y="14" font-size="13" fill="#53666B">°C</text><line x1="64" y1="61" x2="584" y2="61" stroke="#D2652A" stroke-width="2.5" stroke-dasharray="8 6"/><text x="584" y="54" text-anchor="end" font-size="13" font-weight="700" fill="#D2652A">alarm 80 °C</text></svg></div>
+        <div>
+          <p style="font-size:1.1em;margin-top:6px">Dit is de temperatuur van een server op één dag. Boven <b>80 °C</b> gaat er een alarm af.<br>Hoe laat gaat het alarm af?</p>
+          <p style="font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+          <div class="keuzes"><button class="keuze" data-uitleg="Om 10:00 is het 60 °C. Nog geen alarm.">rond 10:00</button><button class="keuze" data-goed data-uitleg="Goed! Om 12:00 is de lijn boven 80 °C: 85 °C.">rond 12:00</button><button class="keuze" data-uitleg="Om 16:00 is het weer afgekoeld naar 66 °C.">rond 16:00</button></div><div class="terug"></div>
+        </div>
+      </div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">Wat staat bij een tijddiagram op de horizontale as?</p><p class="zacht">Van links naar rechts</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>De tijd</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">De lijn loopt steeds steiler omhoog. Wat betekent dat?</p><p class="zacht">Kijk naar de toename</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>Het stijgt steeds sneller</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Van 45 naar 60 in 2 uur. Hoeveel per uur?</p><p class="zacht">15 : 2</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>7,5 per uur</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Wanneer is de download klaar?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #2016</span><span>Werkplekbeheer</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Een update van <b>15 GB</b> wordt gedownload. De grafiek laat zien hoeveel GB er na een aantal minuten binnen is.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><svg viewBox="0 0 610 240" width="100%" style="max-height:235px" role="img" aria-label="Lijndiagram download: na 0 minuten 0, na 10 minuten 3, na 20 minuten 6, na 30 minuten 9 GB"><line x1="64" y1="205.0" x2="584" y2="205.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="210.0" text-anchor="end" font-size="14" fill="#53666B">0</text><line x1="64" y1="169.0" x2="584" y2="169.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="174.0" text-anchor="end" font-size="14" fill="#53666B">3</text><line x1="64" y1="133.0" x2="584" y2="133.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="138.0" text-anchor="end" font-size="14" fill="#53666B">6</text><line x1="64" y1="97.0" x2="584" y2="97.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="102.0" text-anchor="end" font-size="14" fill="#53666B">9</text><line x1="64" y1="61.0" x2="584" y2="61.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="66.0" text-anchor="end" font-size="14" fill="#53666B">12</text><line x1="64" y1="25.0" x2="584" y2="25.0" stroke="#E4E1DA" stroke-width="1.5"/><text x="54" y="30.0" text-anchor="end" font-size="14" fill="#53666B">15</text><text x="64.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">0</text><text x="168.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">10</text><text x="272.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">20</text><text x="376.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">30</text><text x="480.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">40</text><text x="584.0" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1E2426">50</text><polyline points="64.0,205.0 168.0,169.0 272.0,133.0 376.0,97.0" fill="none" stroke="#6698AD" stroke-width="4" stroke-linejoin="round"/><circle cx="64.0" cy="205.0" r="5" fill="#fff" stroke="#6698AD" stroke-width="3"/><circle cx="168.0" cy="169.0" r="5" fill="#fff" stroke="#6698AD" stroke-width="3"/><circle cx="272.0" cy="133.0" r="5" fill="#fff" stroke="#6698AD" stroke-width="3"/><circle cx="376.0" cy="97.0" r="5" fill="#fff" stroke="#6698AD" stroke-width="3"/><line x1="64" y1="205" x2="584" y2="205" stroke="#1E2426" stroke-width="2"/><text x="6" y="14" font-size="13" fill="#53666B">GB</text><text x="584" y="232" text-anchor="end" font-size="12" fill="#53666B">minuten</text></svg></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Lees af: hoeveel GB is er na 20 minuten?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>6 GB</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoeveel GB per minuut gaat de download?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>3 GB per 10 min = 0,3 GB per minuut</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Na hoeveel minuten is de download van 15 GB klaar?</b></p>
+            <div class="keuzes"><button class="keuze" data-uitleg="Na 45 min is het 0,3 × 45 = 13,5 GB.">45 min</button><button class="keuze" data-goed data-uitleg="Goed! 15 : 0,3 = 50 minuten.">50 min</button><button class="keuze" data-uitleg="Na 60 min zou het al 18 GB zijn.">60 min</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 3 › Omgaan met kwantitatieve informatie</div>
+          <h2 style="margin-top:6px">Lijndiagrammen</h2>
+          <ol class="onderdelen"><li><span>1</span>Van tabel/staafdiagram naar lijngrafiek</li><li><span>2</span>Aflezen van een lijndiagram</li><li><span>3</span>Tijddiagrammen</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo3/re_mbo3_d5/re_mbo3_d5_c03" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>Aflezen: recht omhoog, dan recht opzij</p><p>Steile lijn = snelle verandering</p><p style="margin:0">Rechte lijn = elke minuut evenveel</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>

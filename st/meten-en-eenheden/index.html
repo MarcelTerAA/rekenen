@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meten en eenheden – Rekenen Ter AA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/les.css?v=11">
+<link rel="icon" href="../../assets/a.svg" type="image/svg+xml">
+</head>
+<body>
+<noscript>Deze les heeft JavaScript nodig.</noscript>
+<script src="../../assets/logo.js"></script>
+<script>
+/* Les: Meten en eenheden · Support Technician niveau 3 · Grootheden en eenheden les 1
+   ffRekenen: MBO niveau 3 › Grootheden en eenheden › Meten en eenheden (https://ffleren.web.app/re_mbo3/re_mbo3_d1/re_mbo3_d1_c01) */
+window.LES = {
+  opleiding: "Support Technician (niveau 3)",
+  wanneer: "Grootheden en eenheden · les 1",
+  titel: "Meten en eenheden",
+  terug: "../",
+  fases: [
+    { soort: "teaser", naam: "Teaser", html: `
+      <h1>Past de monitor ertussen?</h1>
+      <div class="kaart" style="max-width:780px"><p style="font-size:1.15em;margin:0">Een nieuwe monitor is <b>61,2 cm</b> breed. De ruimte tussen twee kasten is <b>0,6 m</b>.<br>Past de monitor ertussen?</p></div>
+      <p style="margin-top:18px;font-size:1.1em">Wat denk jij? Kies eerst zelf.</p>
+      <div class="keuzes"><button class="keuze" data-uitleg="0,6 m = 60 cm. De monitor is 61,2 cm. Dat is breder!">Ja, ruim</button><button class="keuze" data-goed data-uitleg="Goed! 0,6 m = 60 cm, en 61,2 − 60 = 1,2 cm te breed.">Nee, 1,2 cm te breed</button><button class="keuze" data-uitleg="0,6 m is 60 cm, niet 61,2 cm. Zet eerst alles in dezelfde eenheid.">Precies</button></div><div class="terug"></div>` },
+    { soort: "opwarmen", naam: "Opwarmen", html: `
+      <h1>Opwarmen: 3 vragen</h1>
+      <div class="rij">
+        <div class="kaart vraag"><span class="nr">1</span>
+          <p class="v">1 meter = … millimeter</p><p class="zacht">m → dm → cm → mm</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>1000 mm</div></div>
+        <div class="kaart vraag"><span class="nr">2</span>
+          <p class="v">2,35 m = … cm</p><p class="zacht">× 100</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>235 cm</div></div>
+        <div class="kaart vraag"><span class="nr">3</span>
+          <p class="v">Welke eenheid gebruik je voor de dikte van een netwerkkabel?</p><p class="zacht">Klein, heel klein…</p>
+          <button class="toon">Antwoord</button><div class="antwoord" hidden>mm (ongeveer 6 mm)</div></div>
+      </div>` },
+    { soort: "samen", naam: "Samen oefenen", html: `
+      <h1>Past het serverrack?</h1>
+      <div class="twee">
+        <div>
+          <div class="ticket">
+            <div class="hd"><span>TICKET #2001</span><span>Serverruimte</span><span class="st">NIEUW</span></div>
+            <p style="margin:0">Er komt een nieuw serverrack. Onder de kabelgoot is <b>2,04 m</b> ruimte. Het rack is <b>42U</b> hoog en staat op voetjes van <b>10 cm</b>.</p>
+          </div>
+          <div class="kaart" style="margin-top:12px;padding:12px 16px"><ul class="specs"><li><span>1U (één rackunit)</span><b>44,45 mm</b></li><li><span>Hoogte rack</span><b>42U</b></li><li><span>Voetjes</span><b>10 cm</b></li><li><span>Ruimte tot kabelgoot</span><b>2,04 m</b></li></ul></div>
+        </div>
+        <div>
+          <div class="stap"><span class="nr">1</span><div>
+            <p><b>Hoe hoog is 42U in mm?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>42 × 44,45 = 1866,9 mm</div></div></div>
+          <div class="stap"><span class="nr">2</span><div>
+            <p><b>Hoe hoog is het rack met voetjes, in meter?</b></p>
+            <button class="toon">Antwoord</button><div class="antwoord" hidden>1866,9 mm ≈ 1,87 m + 0,10 m = 1,97 m</div></div></div>
+          <div class="stap"><span class="nr">3</span><div>
+            <p><b>Past het rack onder de kabelgoot?</b></p>
+            <div class="keuzes"><button class="keuze" data-goed data-uitleg="Goed! 2,04 − 1,97 = 0,07 m = 7 cm ruimte.">Ja, 7 cm over</button><button class="keuze" data-uitleg="Reken nog eens: 1,97 m is kleiner dan 2,04 m.">Nee, 17 cm tekort</button><button class="keuze" data-uitleg="Let op de eenheden: 1866,9 mm is bijna 1,87 m, geen 0,87 m.">Ja, 1 m over</button></div><div class="terug"></div></div></div>
+        </div>
+      </div>` },
+    { soort: "ff", naam: "Aan de slag", html: `
+      <h1>Nu zelf oefenen in ffRekenen</h1>
+      <div class="twee" style="grid-template-columns:1.7fr 1fr">
+        <div class="kaart">
+          <div class="pad">ffRekenen MBO niveau 3 › Grootheden en eenheden</div>
+          <h2 style="margin-top:6px">Meten en eenheden</h2>
+          <ol class="onderdelen"><li><span>1</span>Meeteenheden</li><li><span>2</span>Meters aflezen</li></ol>
+          <p class="zacht" style="margin:12px 0 14px;font-size:.85em">Per onderdeel: Introductie → Verdieping → Toets. Lastig? Doe ook Extra oefenen.</p>
+          <a class="knop accent" href="https://ffleren.web.app/re_mbo3/re_mbo3_d1/re_mbo3_d1_c01" target="_blank" rel="noopener">Open ffRekenen ↗</a>
+        </div>
+        <div class="onthoud">
+          <p><b>Onthoud</b></p>
+          <p>km · hm · dam · <b>m</b> · dm · cm · mm</p><p>Elke stap naar rechts: × 10</p><p style="margin:0">Eerst alles in <span class="eenheid">dezelfde eenheid</span>, dan rekenen.</p>
+        </div>
+      </div>` }
+  ]
+};
+</script>
+<script src="../../assets/les.js?v=2"></script>
+<script src="../../colofon.js" data-doel="#fase"></script>
+</body>
+</html>
